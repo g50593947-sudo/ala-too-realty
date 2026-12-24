@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-milk-50 font-sans text-graphite-900 antialiased;
+  }
+  ::selection {
+    @apply bg-gold-300 text-graphite-950;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold-500 ring-offset-2 ring-offset-milk-50;
+  }
+  input[type="number"]::-webkit-inner-spin-button {
+    opacity: 0.4;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold transition duration-300 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-gold {
+    @apply btn bg-gold-500 text-graphite-950 hover:bg-gold-400 hover:shadow-[0_10px_30px_-10px_rgba(194,157,95,0.8)];
+  }
+  .btn-dark {
+    @apply btn bg-graphite-900 text-milk-50 hover:bg-graphite-700;
+  }
+  .btn-outline {
+    @apply btn border border-graphite-900/15 bg-white text-graphite-900 hover:border-gold-500 hover:text-gold-700;
+  }
+  .btn-ghost-light {
+    @apply btn border border-white/30 text-white backdrop-blur hover:border-gold-400 hover:bg-white/10;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.25em] text-gold-600;
+  }
+  .field {
+    @apply block w-full rounded-xl border border-graphite-900/15 bg-white px-4 py-3 text-[15px] text-graphite-900 placeholder:text-graphite-400 transition focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/25 aria-[invalid=true]:border-red-400;
+  }
+  .field-dark {
+    @apply border-white/15 bg-white/5 text-milk-50 placeholder:text-milk-100/40 [&>option]:text-graphite-900;
+  }
+  .filter-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-graphite-500;
+  }
+  .hero-field {
+    @apply flex flex-col rounded-xl px-4 py-2 transition hover:bg-milk-100 md:rounded-none md:border-graphite-900/10 md:px-5;
+  }
+  .hero-label {
+    @apply text-[11px] font-semibold uppercase tracking-wider text-graphite-500;
+  }
+  .hero-input {
+    @apply w-full bg-transparent py-1 text-[15px] font-medium text-graphite-900 outline-none placeholder:text-graphite-400 focus-visible:ring-0 focus-visible:ring-offset-0;
+  }
+  .footer-title {
+    @apply mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-400;
+  }
+  .footer-link {
+    @apply text-milk-100/75 transition hover:text-gold-300;
+  }
+  .footer-social {
+    @apply grid h-10 w-10 place-items-center rounded-full border border-white/15 text-milk-100/80 transition hover:border-gold-400 hover:text-gold-300;
+  }
+  .gallery-nav {
+    @apply absolute top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-graphite-900 shadow transition hover:bg-white;
+  }
+  .card {
+    @apply rounded-2xl bg-white p-6 shadow-card;
+  }
+  .prose-ru p + p {
+    @apply mt-4;
+  }
+  .range {
+    @apply h-1.5 cursor-pointer appearance-none rounded-full;
+  }
+  .range::-webkit-slider-thumb {
+    @apply h-5 w-5 cursor-pointer appearance-none rounded-full border-4 border-white bg-gold-500 shadow-md;
+  }
+  .range::-moz-range-thumb {
+    @apply h-4 w-4 cursor-pointer rounded-full border-4 border-white bg-gold-500 shadow-md;
+  }
+  .admin-input {
+    @apply field !py-2.5 text-sm;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

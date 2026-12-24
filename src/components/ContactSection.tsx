@@ -1,0 +1,55 @@
+import { SITE, instagramLink, whatsappLink } from "@/lib/site";
+import { LeadForm } from "./LeadForm";
+import { MapEmbed } from "./MapEmbed";
+import { SectionHeading } from "./SectionHeading";
+import { ClockIcon, InstagramIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./icons";
+
+export function ContactSection({ withMap = true }: { withMap?: boolean }) {
+  const items = [
+    { icon: PhoneIcon, label: "Телефон", value: SITE.phone, href: SITE.phoneHref },
+    { icon: WhatsAppIcon, label: "WhatsApp", value: `+${SITE.whatsapp}`, href: whatsappLink(), external: true },
+    { icon: InstagramIcon, label: "Instagram", value: `@${SITE.instagram}`, href: instagramLink, external: true },
+    { icon: MailIcon, label: "Электронная почта", value: SITE.email, href: `mailto:${SITE.email}` },
+    { icon: PinIcon, label: "Офис", value: SITE.address },
+  ];
+  return (
+    <section id="kontakty" className="bg-graphite-950 py-20 text-milk-50 md:py-28">
+      <div className="container">
+        <div className="grid gap-14 lg:grid-cols-2">
+          <div>
+            <SectionHeading light eyebrow="Контакты" title="Приходите в гости или оставьте заявку" />
+            <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+              {items.map(({ icon: Icon, label, value, href, external }) => (
+                <li key={label} className="flex gap-4">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 text-gold-400"><Icon className="h-5 w-5" /></span>
+                  <span>
+                    <span className="block text-xs uppercase tracking-wider text-milk-100/50">{label}</span>
+                    {href ? (
+                      <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="mt-0.5 block font-medium hover:text-gold-300">{value}</a>
+                    ) : (
+                      <span className="mt-0.5 block font-medium">{value}</span>
+                    )}
+                  </span>
+                </li>
+              ))}
+              <li className="flex gap-4">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 text-gold-400"><ClockIcon className="h-5 w-5" /></span>
+                <span>
+                  <span className="block text-xs uppercase tracking-wider text-milk-100/50">График работы</span>
+                  {SITE.schedule.map((s) => <span key={s.days} className="mt-0.5 block font-medium">{s.days}: {s.hours}</span>)}
+                </span>
+              </li>
+            </ul>
+            <p className="mt-8 text-xs text-milk-100/40">Контактные данные демонстрационные и заменяются в файле src/lib/site.ts.</p>
+          </div>
+          <div id="forma" className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 md:p-10">
+            <h3 className="font-serif text-3xl">Обратная связь</h3>
+            <p className="mt-2 text-milk-100/60">Ответим на вопросы и подберём варианты под ваш бюджет.</p>
+            <div className="mt-8"><LeadForm kind="contact" dark showEmail submitLabel="Отправить сообщение" /></div>
+          </div>
+        </div>
+        {withMap && <MapEmbed lat={SITE.office.lat} lng={SITE.office.lng} zoom={14} title="Офис агентства на карте Бишкека" className="mt-14 h-[420px] [&>iframe]:h-[372px]" />}
+      </div>
+    </section>
+  );
+}

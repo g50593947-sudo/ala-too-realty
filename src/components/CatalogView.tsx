@@ -1,0 +1,52 @@
+import Link from "next/link";
+import { searchProperties, type CatalogParams } from "@/lib/properties";
+import { PROPERTY_TYPES, typeBySlug } from "@/lib/site";
+import { plural } from "@/lib/format";
+import { CatalogFilters } from "./CatalogFilters";
+import { PropertyCard } from "./PropertyCard";
+
+export async function CatalogView({ params }: { params: CatalogParams }) {
+  const items = await searchProperties(params);
+  const type = typeBySlug(params.tip);
+  const title = type ? type.plural : "Каталог недвижимости";
+
+  return (
+    <div className="pb-24 pt-[112px]">
+      <div className="container">
+        <nav aria-label="Хлебные крошки" className="text-sm text-graphite-500">
+          <Link href="/" className="hover:text-gold-700">Главная</Link> <span className="mx-1.5">/</span>
+          {type ? <><Link href="/katalog" className="hover:text-gold-700">Каталог</Link> <span className="mx-1.5">/</span> {type.plural}</> : "Каталог"}
+        </nav>
+        <h1 className="mt-4 font-serif text-5xl font-medium md:text-6xl">{title} в Бишкеке</h1>
+
+        <div className="mt-6 flex gap-2 overflow-x-auto pb-1">
+          <Link href="/katalog" className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition ${!type ? "border-graphite-900 bg-graphite-900 text-white" : "border-graphite-900/15 bg-white hover:border-gold-500"}`}>Все</Link>
+          {PROPERTY_TYPES.map((t) => (
+            <Link key={t.slug} href={`/katalog/${t.slug}`} className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition ${type?.slug === t.slug ? "border-graphite-900 bg-graphite-900 text-white" : "border-graphite-900/15 bg-white hover:border-gold-500"}`}>{t.plural}</Link>
+          ))}
+        </div>
+
+        <div className="mt-6"><CatalogFilters params={params} /></div>
+
+        <p className="mt-8 text-graphite-600" aria-live="polite">
+          Найдено <strong className="text-graphite-950">{items.length}</strong> {plural(items.length, ["объект", "объекта", "объектов"])}
+        </p>
+
+        {items.length ? (
+          <div className="mt-6 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {items.map((p, i) => <PropertyCard key={p.id} p={p} priority={i < 3} />)}
+          </div>
+        ) : (
+          <div className="mt-6 rounded-2xl bg-white p-10 text-center shadow-card">
+            <p className="font-serif text-3xl">По вашему запросу ничего не найдено</p>
+            <p className="mx-auto mt-3 max-w-md text-graphite-600">Попробуйте изменить фильтры или оставьте заявку — риелтор подберёт варианты, которых ещё нет на сайте.</p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Link href="/katalog" className="btn-outline">Сбросить фильтры</Link>
+              <Link href="/podbor" className="btn-gold">Подобрать недвижимость</Link>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
