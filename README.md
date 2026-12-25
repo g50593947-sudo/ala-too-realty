@@ -1,10 +1,59 @@
+<div align="center">
+
+<img src="public/icon.svg" width="84" alt="Логотип Ала-Тоо Недвижимость">
+
 # Ала-Тоо Недвижимость
 
-Сайт агентства недвижимости в Бишкеке: каталог с фильтрами, страницы объектов, избранное, ипотечный калькулятор, формы заявок и панель администратора.
+**Сайт агентства недвижимости в Бишкеке**
+Каталог с фильтрами · страницы объектов · избранное · ипотечный калькулятор · заявки · панель администратора
 
-**Стек:** Next.js 15 (App Router), TypeScript, Tailwind CSS 3, Prisma 6, SQLite.
+![Next.js](https://img.shields.io/badge/Next.js-15-131416?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-131416?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-131416?logo=typescript&logoColor=3178C6)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-131416?logo=tailwindcss&logoColor=38BDF8)
+![Prisma](https://img.shields.io/badge/Prisma-6-131416?logo=prisma&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-база-131416?logo=sqlite&logoColor=white)
+
+<img src="docs/screenshots/home.jpg" alt="Главная страница" width="100%">
+
+</div>
 
 > Все объявления, отзывы, риелторы, показатели и контакты на сайте — **демонстрационные**. На сайте они помечены. Ниже описано, где их заменить.
+
+## Возможности
+
+| | |
+|---|---|
+| 🏠 **Каталог** | 14 демо-объектов в 5 категориях: квартиры, дома, новостройки, коммерческая недвижимость, участки |
+| 🔎 **Фильтры и поиск** | цена, район, тип, комнаты, площадь, сортировка по цене, поиск по тексту |
+| 💵 **Две валюты** | цены в долларах и сомах, переключатель в шапке |
+| ❤️ **Избранное** | сохраняется в браузере, без регистрации |
+| 🧮 **Ипотечный калькулятор** | аннуитетный платёж, переплата, итоговая сумма |
+| 📝 **Формы заявок** | просмотр объекта, «Продать», «Подобрать», контакты; проверка полей и защита от спама |
+| 🔐 **Панель администратора** | объекты (с загрузкой фото) и заявки; защищённый вход |
+| 📱 **Адаптивность** | от телефона до широкого экрана; кнопка WhatsApp |
+| 🌐 **SEO** | метатеги, Open Graph, sitemap, robots, микроразметка schema.org, понятные адреса |
+
+## Скриншоты
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/catalog.jpg" alt="Каталог с фильтрами"><p align="center"><sub>Каталог с фильтрами</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/property.jpg" alt="Страница объекта"><p align="center"><sub>Страница объекта</sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/mortgage.jpg" alt="Ипотечный калькулятор"><p align="center"><sub>Ипотечный калькулятор</sub></p></td>
+    <td width="50%">
+      <table><tr>
+        <td><img src="docs/screenshots/mobile-home.jpg" alt="Главная на телефоне"></td>
+        <td><img src="docs/screenshots/mobile-catalog.jpg" alt="Каталог на телефоне"></td>
+      </tr></table>
+      <p align="center"><sub>Мобильная версия</sub></p>
+    </td>
+  </tr>
+</table>
+
+**Стек:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 3, Prisma 6, SQLite.
 
 ---
 
