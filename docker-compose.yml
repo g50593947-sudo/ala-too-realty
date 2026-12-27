@@ -1,0 +1,53 @@
+# Продакшен: сайт + Traefik (HTTPS через Let's Encrypt).
+# Запуск на сервере: docker compose up -d --build
+# Секреты (AUTH_SECRET, ADMIN_*) берутся из файла .env рядом с этим файлом.
+
+services:
+  traefik:
+    image: traefik:v3.6
+    restart: unless-stopped
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.le.acme.httpchallenge=true
+      - --certificatesresolvers.le.acme.httpchallenge.entrypoint=web
+      - --certificatesresolvers.le.acme.storage=/letsencrypt/acme.json
+      - --log.level=WARN
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - letsencrypt:/letsencrypt
+
+  app:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: https://${SITE_DOMAIN:-alatoorealty.freeddns.org}
+        NEXT_PUBLIC_USD_KGS_RATE: ${NEXT_PUBLIC_USD_KGS_RATE:-87.3}
+    image: ala-too-realty:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: file:/data/prod.db
+    volumes:
+      - data:/data
+      - uploads:/app/uploads
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.site.rule=Host(`${SITE_DOMAIN:-alatoorealty.freeddns.org}`)
+      - traefik.http.routers.site.entrypoints=websecure
+      - traefik.http.routers.site.tls.certresolver=le
+      - traefik.http.routers.site.middlewares=site-headers
+      - traefik.http.middlewares.site-headers.headers.stsSeconds=31536000
+      - traefik.http.services.site.loadbalancer.server.port=3000
+
+volumes:
+  data:
+  uploads:
+  letsencrypt:

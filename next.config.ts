@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
   poweredByHeader: false,
+  // Админка загружает фото через server actions (до 8 МБ на файл, несколько файлов за раз)
+  experimental: { serverActions: { bodySizeLimit: "50mb" } },
   async headers() {
     return [
       {

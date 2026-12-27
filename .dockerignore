@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+uploads
+docs
+.claude
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
