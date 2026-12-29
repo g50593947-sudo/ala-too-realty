@@ -37,7 +37,8 @@ export default async function PropertyPage({ params }: Props) {
   const type = typeByValue(p.type);
   const agent = p.agent;
   const phones = propertyPhones(p.slug);
-  const waHref = whatsappLink(`Здравствуйте! Интересует объект «${p.title}» (код ${propertyCode(p.id)}).`);
+  const waText = `Здравствуйте! Интересует объект «${p.title}» (код ${propertyCode(p.id)}).`;
+  const waHref = whatsappLink(waText);
 
   const specs: [string, string | null | undefined][] = [
     ["Тип", type?.label],
@@ -88,9 +89,12 @@ export default async function PropertyPage({ params }: Props) {
             <p className="mt-3 inline-flex items-center gap-1.5 text-graphite-600"><PinIcon className="h-5 w-5 text-gold-600" />{p.district}, {p.address}</p>
             {/* На телефоне карточка с кнопками стоит внизу страницы, поэтому несколько номеров показываем и сверху */}
             {phones.length > 1 && (
-              <div className="mt-4 flex flex-wrap gap-2 lg:hidden">
+              <div className="mt-4 grid justify-start gap-2 lg:hidden">
                 {phones.map(({ phone, href }) => (
-                  <a key={href} href={href} className="btn-outline !px-4 !py-2.5 text-sm"><PhoneIcon className="h-4 w-4 text-gold-600" />{phone}</a>
+                  <div key={href} className="flex gap-2">
+                    <a href={href} className="btn-outline !px-4 !py-2.5 text-sm"><PhoneIcon className="h-4 w-4 text-gold-600" />{phone}</a>
+                    <a href={whatsappLink(waText, phone)} target="_blank" rel="noopener noreferrer" aria-label={`Написать в WhatsApp на ${phone}`} className="btn-outline !px-4 !py-2.5 text-sm"><WhatsAppIcon className="h-5 w-5 text-[#1DA851]" />WhatsApp</a>
+                  </div>
                 ))}
               </div>
             )}
@@ -169,7 +173,9 @@ export default async function PropertyPage({ params }: Props) {
                 {phones.map(({ phone, href }) => (
                   <a key={href} href={href} className="btn-gold"><PhoneIcon className="h-4 w-4" />Позвонить {phone}</a>
                 ))}
-                <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn-outline"><WhatsAppIcon className="h-5 w-5 text-[#1DA851]" />Написать в WhatsApp</a>
+                {phones.map(({ phone, href }) => (
+                  <a key={href} href={whatsappLink(waText, phone)} target="_blank" rel="noopener noreferrer" className="btn-outline"><WhatsAppIcon className="h-5 w-5 text-[#1DA851]" />{phones.length > 1 ? `WhatsApp ${phone}` : "Написать в WhatsApp"}</a>
+                ))}
                 <a href="#prosmotr" className="btn-dark">Записаться на просмотр</a>
                 <FavoriteButton id={p.id} variant="full" />
               </div>

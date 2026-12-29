@@ -32,8 +32,8 @@ export const SITE = {
 
 export const USD_KGS_RATE = Number(process.env.NEXT_PUBLIC_USD_KGS_RATE || "87.5");
 
-export const whatsappLink = (text?: string) =>
-  `https://wa.me/${SITE.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+export const whatsappLink = (text?: string, number: string = SITE.whatsapp) =>
+  `https://wa.me/${number.replace(/\D/g, "")}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
 /** Код объекта, который видит клиент и который подставляется в сообщение WhatsApp */
 export const propertyCode = (id: number) => `CC-${String(id).padStart(4, "0")}`;
@@ -43,7 +43,7 @@ const EXTRA_PHONES: Record<string, string[]> = {
   "3-komnatnaya-kvartira-kievskaya-gogolya-134-m2": [SITE.phone2],
 };
 
-/** Все номера для звонка по объекту: общий номер агентства и дополнительные */
+/** Все номера для звонка и WhatsApp по объекту: общий номер агентства и дополнительные */
 export const propertyPhones = (slug: string) =>
   [SITE.phone, ...(EXTRA_PHONES[slug] ?? [])].map((phone) => ({ phone, href: `tel:${phone.replace(/[^\d+]/g, "")}` }));
 
