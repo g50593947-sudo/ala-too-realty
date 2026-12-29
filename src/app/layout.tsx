@@ -22,7 +22,8 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
-  icons: { icon: "/icon.svg?v=2", apple: "/brand/apple-touch-icon.png?v=2" },
+  icons: { icon: "/icon.svg?v=3", apple: "/brand/apple-touch-icon.png?v=3" },
+  appleWebApp: { title: SITE.shortName, capable: false },
 };
 
 export const viewport: Viewport = {

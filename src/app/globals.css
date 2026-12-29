@@ -273,26 +273,14 @@
   to { transform: translate(180px, 120px) scale(1.25); }
 }
 
-/* Эмблема: «C» прорисовывается, башни вырастают; при наведении — ещё раз */
-.emblem-c {
-  transform-origin: 60px 60px;
-  animation: emblem-turn 7s cubic-bezier(0.6, 0, 0.2, 1) infinite;
-}
-.emblem-c2 { animation-direction: reverse; }
-@keyframes emblem-turn { 0%, 55% { transform: none; } 100% { transform: rotate(360deg); } }
-.emblem-t {
-  transform-box: fill-box;
-  transform-origin: bottom;
-  animation: tower 0.6s 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
-}
-.emblem-t:nth-child(2) { animation-delay: 0.75s; }
-.emblem-t:nth-child(3) { animation-delay: 0.9s; }
-.group:hover .emblem-t { animation-name: tower-again; }
-.group:hover .emblem-t:nth-child(1) { animation-delay: 0s; }
-.group:hover .emblem-t:nth-child(2) { animation-delay: 0.08s; }
-.group:hover .emblem-t:nth-child(3) { animation-delay: 0.16s; }
-@keyframes tower { from { transform: scaleY(0); } }
-@keyframes tower-again { from { transform: scaleY(0.2); } }
+/* Логотип: название пишется от руки один раз, дальше оживают только горы и точка над i */
+.logo-ink { animation: ink 0.6s ease-in-out backwards; }
+@keyframes ink { from { opacity: 0; stroke-dasharray: 1 1; stroke-dashoffset: 1; } 1% { opacity: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+.logo-ridge { stroke-dasharray: 1 1; animation: ridge 9s 0.9s ease-in-out infinite backwards; }
+@keyframes ridge { 0% { opacity: 0; stroke-dashoffset: 1; } 1% { opacity: 1; } 16%, 90% { opacity: 1; stroke-dashoffset: 0; } 99% { opacity: 1; stroke-dashoffset: -1; } 100% { opacity: 0; stroke-dashoffset: -1; } }
+.logo-dot { transform-box: fill-box; transform-origin: center bottom; animation: logo-hop 4.5s 1s ease-in-out infinite; }
+@keyframes logo-hop { 0%, 72%, 100% { transform: none; } 82% { transform: translateY(-7px); } 92% { transform: scale(1.12, 0.84); } }
+.group:hover .logo-dot { animation-duration: 1.4s; }
 @keyframes draw-line { from { stroke-dashoffset: 1; } }
 
 .mark-line {
@@ -356,7 +344,9 @@ dialog.ask::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .emblem-c,
+  .logo-ink,
+  .logo-ridge,
+  .logo-dot,
   .aurora::before,
   .aurora::after,
   .ornament::before,
