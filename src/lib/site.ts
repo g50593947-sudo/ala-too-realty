@@ -41,7 +41,8 @@ export const propertyCode = (id: number) => `CC-${String(id).padStart(4, "0")}`;
 /** Дополнительные прямые номера отдельных объявлений: адрес объявления (slug) → номера */
 const EXTRA_PHONES: Record<string, string[]> = {
   "3-komnatnaya-kvartira-kievskaya-gogolya-134-m2": [SITE.phone2],
-  "2-komnatnaya-kvartira-zhk-ala-too-62-m2": ["+996 559 529 529"],
+  "2-komnatnaya-kvartira-zhk-ala-too-62-m2": [SITE.phone2],
+  "2-komnatnaya-kvartira-zhk-zaman-plus-69-m2": [SITE.phone2],
 };
 
 /** Все номера для звонка и WhatsApp по объекту: общий номер агентства и дополнительные */
