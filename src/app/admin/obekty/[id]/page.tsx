@@ -12,7 +12,7 @@ export default async function EditPropertyPage({ params }: { params: Promise<{ i
   if (!p) notFound();
   return (
     <div className="max-w-5xl">
-      <h1 className="mb-6 font-serif text-4xl">Редактирование: {p.title}</h1>
+      <h1 className="mb-6 font-serif text-4xl font-medium md:text-5xl">Редактирование: {p.title}</h1>
       <PropertyForm property={toView(p)} agents={agents} />
     </div>
   );

@@ -5,6 +5,7 @@ import { PROPERTY_TYPES, typeBySlug } from "@/lib/site";
 import { plural } from "@/lib/format";
 import { CatalogFilters } from "./CatalogFilters";
 import { PropertyCard } from "./PropertyCard";
+import { Reveal } from "./Reveal";
 
 export async function CatalogView({ params }: { params: CatalogParams }) {
   const [items, facets] = await Promise.all([searchProperties(params), getFacets(params.tip)]);
@@ -22,9 +23,9 @@ export async function CatalogView({ params }: { params: CatalogParams }) {
         <h1 className="mt-4 font-serif text-5xl font-medium md:text-6xl">{title} в Бишкеке</h1>
 
         <div className="mt-6 flex gap-2 overflow-x-auto pb-1 lg:flex-wrap">
-          <Link href="/katalog" className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition ${!type ? "border-graphite-900 bg-graphite-900 text-white" : "border-graphite-900/15 bg-white hover:border-gold-500"}`}>Все</Link>
+          <Link href="/katalog" className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition duration-300 active:scale-95 ${!type ? "border-graphite-900 bg-graphite-900 text-white" : "border-graphite-900/15 bg-white hover:-translate-y-0.5 hover:border-gold-500 hover:shadow-card"}`}>Все</Link>
           {PROPERTY_TYPES.map((t) => (
-            <Link key={t.slug} href={`/katalog/${t.slug}`} className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition ${type?.slug === t.slug ? "border-graphite-900 bg-graphite-900 text-white" : "border-graphite-900/15 bg-white hover:border-gold-500"}`}>{t.plural}</Link>
+            <Link key={t.slug} href={`/katalog/${t.slug}`} className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition duration-300 active:scale-95 ${type?.slug === t.slug ? "border-graphite-900 bg-graphite-900 text-white" : "border-graphite-900/15 bg-white hover:-translate-y-0.5 hover:border-gold-500 hover:shadow-card"}`}>{t.plural}</Link>
           ))}
         </div>
 
@@ -48,11 +49,13 @@ export async function CatalogView({ params }: { params: CatalogParams }) {
 
         {items.length ? (
           <div className="mt-6 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((p, i) => <PropertyCard key={p.id} p={p} priority={i < 3} />)}
+            {items.map((p, i) => i < 3
+              ? <div key={p.id} className="animate-fade-up" style={{ animationDelay: `${i * 100}ms` }}><PropertyCard p={p} priority /></div>
+              : <Reveal key={p.id} delay={(i % 3) * 100} className="h-full"><PropertyCard p={p} /></Reveal>)}
           </div>
         ) : (
-          <div className="mt-6 rounded-2xl bg-white p-10 text-center shadow-card">
-            <p className="font-serif text-3xl">{active.length ? "По вашему запросу ничего не найдено" : "Здесь скоро появятся объявления"}</p>
+          <div className="mt-6 animate-fade-up rounded-3xl bg-white p-10 text-center shadow-card">
+            <p className="font-serif text-3xl">{active.length ? "По вашему запросу ничего не найдено" : "Пока нет объявлений"}</p>
             <p className="mx-auto mt-3 max-w-md text-graphite-600">{active.length ? "Попробуйте изменить фильтры или оставьте заявку" : "Оставьте заявку"} — риелтор подберёт варианты, которых ещё нет на сайте.</p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link href="/katalog" className="btn-outline">{active.length ? "Сбросить фильтры" : "Весь каталог"}</Link>

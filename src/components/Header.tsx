@@ -45,7 +45,8 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className={`rounded-full px-3.5 py-2 text-[15px] font-medium transition hover:text-gold-500 ${isActive(item.href) ? "text-gold-500" : ""}`}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`nav-link ${isActive(item.href) ? "text-gold-500" : ""}`}
             >
               {item.label}
             </Link>
@@ -57,7 +58,7 @@ export function Header() {
           <Link href="/izbrannoe" aria-label="Избранное" className="relative grid h-10 w-10 place-items-center rounded-full transition hover:text-gold-500">
             <HeartIcon className="h-[22px] w-[22px]" />
             {ready && favorites.length > 0 && (
-              <span className="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-gold-500 px-1 text-[11px] font-bold text-graphite-950">
+              <span key={favorites.length} className="absolute right-0.5 top-0.5 grid animate-pop h-[18px] min-w-[18px] place-items-center rounded-full bg-gold-500 px-1 text-[11px] font-bold text-graphite-950">
                 {favorites.length}
               </span>
             )}
@@ -77,6 +78,7 @@ export function Header() {
           </button>
         </div>
       </div>
+      <span className="scroll-line" aria-hidden />
     </header>
 
       <div
@@ -86,8 +88,8 @@ export function Header() {
         }`}
       >
         <nav aria-label="Мобильное меню" className="container flex h-full flex-col gap-1 overflow-y-auto py-6">
-          {[{ href: "/", label: "Главная" }, ...NAV, { href: "/podbor", label: "Подобрать недвижимость" }, { href: "/izbrannoe", label: "Избранное" }].map((item) => (
-            <Link key={item.href} href={item.href} className="border-b border-graphite-900/10 py-4 font-serif text-2xl">
+          {[{ href: "/", label: "Главная" }, ...NAV, { href: "/podbor", label: "Подобрать недвижимость" }, { href: "/izbrannoe", label: "Избранное" }].map((item, i) => (
+            <Link key={item.href} href={item.href} style={{ transitionDelay: open ? `${60 + i * 40}ms` : "0ms" }} className={`flex items-center justify-between border-b border-graphite-900/10 py-4 font-serif text-2xl transition duration-500 ${open ? "translate-x-0 opacity-100" : "-translate-x-6 opacity-0"}`}>
               {item.label}
             </Link>
           ))}

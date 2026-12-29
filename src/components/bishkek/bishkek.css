@@ -1,0 +1,109 @@
+/* Сцена «Бишкек». Цвета меняются через data-sky: day | evening | night */
+.bk { position: absolute; inset: 0; z-index: -10; overflow: hidden; --px: 0;
+  --ma: #7d9ab5; --mas: #56748f; --mb: #5d8a7b; --mbs: #44705f; --hill: #5f9468; --snow: #fff; --snows: #cfdeea;
+  --b1: #f3eadb; --b1s: #cfc0a6; --b2: #d08f6b; --b2s: #a9694a; --b3: #8fb4c9; --b3s: #5f8aa3; --b4: #b9c6cf; --b4s: #93a5b1;
+  --win: #54728a; --stone: #fbf8f1; --stones: #d5cbb9; --leaf: #4f9a58; --leafs: #37793f; --trunk: #6d5240;
+  --pave: #c9bfae; --road: #4b5058; --curb: #ece4d5; --dash: #f3e9cf; --bronze: #5b4a35; --metal: #dfe6ec; --glass: #bfe0ee;
+  --cloud: #fff; --cloudo: .85; --haze: rgba(214,232,240,.55); --lights: 0; --beam: 0; --ink: 12,34,66; }
+.bk[data-sky="evening"] {
+  --ma: #8f6b93; --mas: #5e4a7c; --mb: #5d4a78; --mbs: #443a66; --hill: #4a3f68; --snow: #ffd8c2; --snows: #b58bab;
+  --b1: #c99a8c; --b1s: #8e6777; --b2: #a4596a; --b2s: #743f58; --b3: #7a6a99; --b3s: #54497b; --b4: #755d86; --b4s: #5b4873;
+  --win: #4b3a60; --stone: #f0cdbb; --stones: #b48b97; --leaf: #4c5a62; --leafs: #374452; --trunk: #3a2f42;
+  --pave: #7c6379; --road: #352f46; --curb: #a98a96; --dash: #d9a987; --bronze: #3a2a3c; --metal: #c9a9b5; --glass: #ffd9a0;
+  --cloud: #ffc3a3; --cloudo: .6; --haze: rgba(247,170,120,.42); --lights: .9; --beam: .5; --ink: 24,16,48; }
+.bk[data-sky="night"] {
+  --ma: #34456f; --mas: #202d52; --mb: #1f2d50; --mbs: #18233f; --hill: #15203b; --snow: #b4c6e8; --snows: #6377a4;
+  --b1: #33426a; --b1s: #232f50; --b2: #3a3558; --b2s: #282440; --b3: #26416a; --b3s: #1a2e4f; --b4: #212d50; --b4s: #1a2442;
+  --win: #131b35; --stone: #c5cbe0; --stones: #7b86ab; --leaf: #1f4144; --leafs: #173235; --trunk: #1a1c2b;
+  --pave: #2a3354; --road: #141a2e; --curb: #46517a; --dash: #8b8567; --bronze: #11162a; --metal: #7f8db5; --glass: #ffe2a3;
+  --cloud: #6d80b0; --cloudo: .3; --haze: rgba(70,96,160,.28); --lights: 1; --beam: 1; --ink: 6,9,24; }
+
+.bk svg * { transition: fill 1.2s, stroke 1.2s; }
+.bk-sky { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s; }
+.bk-sky-day { background: linear-gradient(#174f8c, #3f8ac6 52%, #a9d3e6 78%, #e6eee6); }
+.bk-sky-evening { background: linear-gradient(#171b40, #46356b 38%, #a4547a 60%, #ec8a5f 76%, #ffc777); }
+.bk-sky-night { background: linear-gradient(#050818, #0d1735 50%, #22386b 80%, #3a5288); }
+.bk[data-sky="day"] .bk-sky-day, .bk[data-sky="evening"] .bk-sky-evening, .bk[data-sky="night"] .bk-sky-night { opacity: 1; }
+.bk-scrim { position: absolute; inset: 0; background: linear-gradient(rgba(var(--ink),.45), rgba(var(--ink),.5) 48%, transparent 70%); }
+@media (min-width: 768px) { .bk-scrim { background: linear-gradient(90deg, rgba(var(--ink),.62), rgba(var(--ink),.32) 42%, transparent 66%), linear-gradient(rgba(var(--ink),.35), transparent 22%); } }
+
+.bk-stars { opacity: 0; transition: opacity 1.2s; }
+.bk[data-sky="night"] .bk-stars { opacity: 1; }
+.bk[data-sky="evening"] .bk-stars { opacity: .35; }
+.bk-star circle { fill: #fff; }
+.bk-star { animation: bk-star 5s ease-in-out infinite; }
+@keyframes bk-star { 50% { opacity: .35; } }
+
+.bk-moon { position: absolute; right: 17%; top: 15%; width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 34% 32%, #fffdf2 0 38%, #e9e3c8); box-shadow: 0 0 60px 16px rgba(233,227,200,.35); opacity: 0; transform: translateY(90px); transition: opacity 1.2s, transform 1.6s cubic-bezier(.2,.7,.2,1); }
+.bk-moon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 62% 38%, rgba(160,150,120,.4) 0 9%, transparent 10%), radial-gradient(circle at 40% 66%, rgba(160,150,120,.35) 0 12%, transparent 13%), radial-gradient(circle at 72% 70%, rgba(160,150,120,.3) 0 6%, transparent 7%); }
+.bk[data-sky="night"] .bk-moon { opacity: 1; transform: none; }
+@media (max-width: 767px) { .bk-moon { width: 42px; height: 42px; right: 30px; top: 238px; } }
+
+.bk-stage { position: absolute; bottom: 26px; right: 0; width: max(100%, 1180px); aspect-ratio: 1600 / 660; }
+@media (max-width: 767px) { .bk-stage { right: auto; left: 50%; transform: translateX(-62.5%); } }
+.bk-sun { position: absolute; left: 72%; top: -10%; width: 5.5%; aspect-ratio: 1; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 60px 20px rgba(255,236,170,.6), 0 0 160px 70px rgba(255,220,140,.35); transition: transform 1.8s cubic-bezier(.3,.6,.2,1), background 1.2s, opacity 1.2s; }
+.bk[data-sky="evening"] .bk-sun { transform: translate(-150%, 230%) scale(1.25); background: #ffd27a; box-shadow: 0 0 70px 26px rgba(255,180,90,.65), 0 0 200px 100px rgba(255,140,80,.4); }
+.bk[data-sky="night"] .bk-sun { transform: translate(-260%, 520%); opacity: 0; }
+
+.bk-layer { position: absolute; inset: 0; transform: translate3d(calc(var(--px) * var(--d) * 26px), 0, 0); transition: transform .5s ease-out; }
+.bk-full { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bk-haze { position: absolute; left: -5%; right: -5%; top: 56%; height: 26%; background: linear-gradient(transparent, var(--haze), transparent); }
+
+.bk-ma-lit { fill: var(--ma); } .bk-ma-shade { fill: var(--mas); } .bk-mb-lit { fill: var(--mb); } .bk-mb-shade { fill: var(--mbs); }
+.bk-hill { fill: var(--hill); } .bk-snow { fill: var(--snow); } .bk-snow-shade { fill: var(--snows); }
+.bk-b1 { fill: var(--b1); } .bk-b1-s { fill: var(--b1s); } .bk-b2 { fill: var(--b2); } .bk-b2-s { fill: var(--b2s); }
+.bk-b3 { fill: var(--b3); } .bk-b3-s { fill: var(--b3s); } .bk-b4 { fill: var(--b4); } .bk-b4-s { fill: var(--b4s); }
+.bk-win { fill: var(--win); }
+.bk-lights { fill: #ffd583; opacity: var(--lights); transition: opacity 1.2s; }
+.bk-lit-static { fill: #ffd583; opacity: calc(var(--lights) * .85); }
+.bk-tw { animation: bk-tw 14s steps(1) infinite; }
+.bk-tw1 { animation-duration: 19s; animation-delay: -6s; } .bk-tw2 { animation-duration: 23s; animation-delay: -11s; }
+.bk-star.bk-tw1 { animation-duration: 6.5s; animation-delay: -2s; } .bk-star.bk-tw2 { animation-duration: 8s; animation-delay: -4s; }
+@keyframes bk-tw { 0%, 55% { opacity: 1; } 56%, 80% { opacity: 0; } 81% { opacity: 1; } }
+.bk-stone { fill: var(--stone); } .bk-stone-s { fill: var(--stones); }
+.bk-uplight { fill: #ffcf7d; opacity: calc(var(--lights) * .16); }
+.bk-rib { fill: none; stroke: var(--b2s); stroke-width: 6; stroke-linecap: round; }
+.bk-ring { fill: none; stroke: var(--b2s); stroke-width: 3; }
+.bk-bronze { fill: var(--bronze); color: var(--bronze); }
+.bk-line, .bk-crane { fill: none; stroke: var(--b1s); stroke-width: 1.4; }
+.bk-crane { stroke: #dfa437; } .bk-crane-w { fill: var(--b4s); }
+.bk[data-sky="night"] .bk-crane { stroke: #8d7136; }
+.bk-pole { fill: var(--metal); }
+.bk-wheel { animation: bk-spin 60s linear infinite; }
+.bk-wheel-line { fill: none; stroke: var(--metal); } .bk-wheel-hub { fill: var(--metal); }
+.bk-bulb { fill: #ffe9a8; opacity: var(--lights); }
+@keyframes bk-spin { to { transform: rotate(360deg); } }
+.bk-jib { transform-origin: 31.5% 50%; animation: bk-jib 26s ease-in-out infinite alternate; }
+@keyframes bk-jib { 0%, 12% { transform: scaleX(1); } 88%, 100% { transform: scaleX(.42); } }
+.bk-strip { position: absolute; top: 0; height: 100%; animation: bk-wave 2.4s ease-in-out infinite; }
+.bk-strip::after { content: ""; position: absolute; inset: 0 8.8% 0 0; background: #3a0208; opacity: .05; animation: bk-shade 2.4s ease-in-out infinite; animation-delay: inherit; }
+@keyframes bk-wave { 0%, 100% { transform: translateY(calc(var(--amp) * -1)); } 50% { transform: translateY(var(--amp)); } }
+@keyframes bk-shade { 0%, 100% { opacity: .02; } 45% { opacity: .3; } }
+.bk-flame { transform-origin: 50% 100%; animation: bk-flame .9s ease-in-out infinite alternate; filter: drop-shadow(0 0 6px rgba(255,160,50,.8)); }
+@keyframes bk-flame { 0% { transform: scale(1, 1) skewX(-3deg); } 50% { transform: scale(.9, 1.15) skewX(3deg); } 100% { transform: scale(1.06, .94) skewX(-1deg); } }
+.bk-leaf { fill: var(--leaf); } .bk-leaf-s { fill: var(--leafs); } .bk-trunk { fill: var(--trunk); }
+.bk-tree { transform-origin: 50% 100%; animation: bk-sway 5s ease-in-out infinite alternate; }
+@keyframes bk-sway { from { transform: rotate(-1.3deg); } to { transform: rotate(1.8deg); } }
+.bk-pave { fill: var(--pave); } .bk-road { fill: var(--road); } .bk-curb { fill: var(--curb); }
+.bk-dash { stroke: var(--dash); stroke-width: 2; stroke-dasharray: 26 20; opacity: .7; }
+.bk-glass { fill: var(--glass); }
+.bk-beam { fill: #ffedb0; opacity: calc(var(--beam) * .3); }
+.bk-ride { position: absolute; left: 0; width: 100%; animation: bk-ride linear infinite; }
+.bk-ride-back { animation-name: bk-ride-back; }
+@keyframes bk-ride { from { transform: translateX(-14%); } to { transform: translateX(106%); } }
+@keyframes bk-ride-back { from { transform: translateX(106%); } to { transform: translateX(-14%); } }
+.bk-cloud { position: absolute; fill: var(--cloud); opacity: var(--cloudo); width: 15%; animation: bk-drift 90s linear infinite; }
+.bk-cloud-1 { top: 16%; left: 30%; animation-duration: 120s; animation-delay: -50s; }
+.bk-cloud-2 { top: 34%; left: 0; width: 11%; animation-duration: 95s; animation-delay: -62s; }
+.bk-cloud-3 { top: 4%; left: 0; width: 19%; animation-duration: 150s; animation-delay: -105s; }
+@keyframes bk-drift { from { transform: translateX(-200%); } to { transform: translateX(900%); } }
+.bk-birds { position: absolute; left: 0; top: 30%; width: 100%; height: 6%; animation: bk-ride 48s linear infinite -20s; }
+.bk-bird { position: absolute; width: 1.2%; fill: none; stroke: rgb(var(--ink)); stroke-width: 2; stroke-linecap: round; animation: bk-flap .7s ease-in-out infinite alternate; }
+.bk-bird:nth-child(2) { left: 2.2%; top: 40%; animation-delay: -.3s; } .bk-bird:nth-child(3) { left: 1%; top: 78%; animation-delay: -.5s; }
+.bk[data-sky="night"] .bk-birds { opacity: 0; }
+@keyframes bk-flap { to { transform: scaleY(.35); } }
+.bk-plane { position: absolute; top: 17%; left: 0; width: 100%; animation: bk-ride 70s linear infinite -30s; }
+.bk-plane svg { width: 120px; opacity: .85; transform: rotate(-4deg); } .bk-trail { stroke: #fff; stroke-width: 1.5; opacity: .35; }
+
+.bk-paused *, .bk-paused *::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .bk *, .bk *::after { animation: none !important; } .bk-birds, .bk-plane { display: none; } .bk-ride:nth-of-type(odd) { left: 40%; } }

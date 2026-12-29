@@ -24,10 +24,32 @@
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold transition duration-300 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 relative overflow-hidden text-[15px] font-semibold transition duration-300 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-gold {
     @apply btn bg-gold-500 text-graphite-950 hover:bg-gold-400 hover:shadow-[0_10px_30px_-10px_rgba(194,157,95,0.8)];
+  }
+  /* Блик, который пробегает по золотой кнопке */
+  .btn-gold::after {
+    content: "";
+    @apply pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/45 opacity-0 blur-md;
+  }
+  .btn-gold:hover::after {
+    animation: sheen 0.9s ease-out;
+  }
+  .btn > svg:last-child:not(:first-child) {
+    @apply transition-transform duration-300;
+  }
+  .btn:hover > svg:last-child:not(:first-child) {
+    transform: translateX(4px);
+  }
+  /* Блик по карточке при наведении */
+  .shine {
+    @apply pointer-events-none absolute inset-y-0 -left-full w-2/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent;
+  }
+  .group:hover > .shine {
+    left: 140%;
+    transition: left 1.1s ease-out;
   }
   .btn-dark {
     @apply btn bg-graphite-900 text-milk-50 hover:bg-graphite-700;
@@ -36,13 +58,28 @@
     @apply btn border border-graphite-900/15 bg-white text-graphite-900 hover:border-gold-500 hover:text-gold-700;
   }
   .btn-ghost-light {
-    @apply btn border border-white/30 text-white backdrop-blur hover:border-gold-400 hover:bg-white/10;
+    @apply btn border border-white/35 bg-graphite-950/25 text-white backdrop-blur hover:border-gold-400 hover:bg-white/10;
   }
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.25em] text-gold-600;
+    @apply flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold-600;
   }
   .field {
     @apply block w-full rounded-xl border border-graphite-900/15 bg-white px-4 py-3 text-[15px] text-graphite-900 placeholder:text-graphite-400 transition focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/25 aria-[invalid=true]:border-red-400;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 shrink-0 bg-current;
+  }
+  .nav-link {
+    @apply relative rounded-full px-3.5 py-2 text-[15px] font-medium transition hover:text-gold-500;
+  }
+  .nav-link::after {
+    content: "";
+    @apply absolute inset-x-3.5 bottom-1 h-0.5 origin-left scale-x-0 rounded-full bg-gold-500 transition-transform duration-300;
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current]::after {
+    @apply scale-x-100;
   }
   .field-dark {
     @apply border-white/15 bg-white/5 text-milk-50 placeholder:text-milk-100/40 [&>option]:text-graphite-900;
@@ -72,7 +109,7 @@
     @apply absolute top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-graphite-900 shadow transition hover:bg-white;
   }
   .card {
-    @apply rounded-2xl bg-white p-6 shadow-card;
+    @apply rounded-3xl bg-white p-6 shadow-card;
   }
   .prose-ru p + p {
     @apply mt-4;
@@ -91,7 +128,65 @@
   }
 }
 
+@keyframes sheen {
+  0% { left: -50%; opacity: 0; }
+  25% { opacity: 1; }
+  100% { left: 130%; opacity: 0; }
+}
+
+.ticker {
+  mask-image: linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+}
+.ticker-track {
+  animation: ticker 55s linear infinite;
+}
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+/* Полоска прочтения страницы под шапкой */
+.scroll-line {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-line {
+    @apply absolute inset-x-0 bottom-0 block h-0.5 origin-left bg-gold-500;
+    animation: scroll-line linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes scroll-line {
+    from { transform: scaleX(0); }
+  }
+}
+
+/* Плавное раскрытие ответов */
+@supports (interpolate-size: allow-keywords) {
+  details.faq {
+    interpolate-size: allow-keywords;
+  }
+  details.faq::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: block-size 0.4s ease, opacity 0.4s ease, content-visibility 0.4s allow-discrete;
+  }
+  details.faq[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .ticker-track,
+  .animate-ping,
+  .animate-drift,
+  .animate-pulse {
+    animation: none !important;
+  }
   *,
   *::before,
   *::after {

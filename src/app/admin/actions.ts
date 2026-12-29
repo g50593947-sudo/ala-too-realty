@@ -189,12 +189,12 @@ export async function updateLeadStatusAction(fd: FormData) {
   const id = z.coerce.number().int().positive().parse(fd.get("id"));
   const status = z.enum(["new", "in_progress", "done"]).parse(fd.get("status"));
   await prisma.lead.update({ where: { id }, data: { status } });
-  revalidatePath("/admin/zayavki");
+  revalidatePath("/admin", "layout");
 }
 
 export async function deleteLeadAction(fd: FormData) {
   await requireAdmin();
   const id = z.coerce.number().int().positive().parse(fd.get("id"));
   await prisma.lead.delete({ where: { id } });
-  revalidatePath("/admin/zayavki");
+  revalidatePath("/admin", "layout");
 }

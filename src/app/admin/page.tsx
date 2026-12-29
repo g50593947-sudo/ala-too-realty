@@ -1,14 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
-import { prisma } from "@/lib/prisma";
+import { CountUp } from "@/components/CountUp";
+import { ChatIcon, HomeIcon, KeyIcon, PlusIcon } from "@/components/icons";
 import { requireAdmin } from "@/lib/auth";
-import { toView } from "@/lib/properties";
-import { propertyCode, typeByValue } from "@/lib/site";
 import { objectPrice } from "@/lib/format";
-import { DeleteButton } from "./DeleteButton";
-import { deletePropertyAction } from "./actions";
-
-const STATUS: Record<string, string> = { active: "Опубликован", hidden: "Скрыт", sold: "Продан / сдан" };
+import { prisma } from "@/lib/prisma";
+import { toView } from "@/lib/properties";
+import { isRent, propertyCode, typeByValue } from "@/lib/site";
+import { PropertyList, type Row } from "./PropertyList";
+import { Toast } from "./Toast";
 
 export default async function AdminHome({ searchParams }: { searchParams: Promise<{ saved?: string; deleted?: string }> }) {
   await requireAdmin();
@@ -17,66 +16,61 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
     prisma.property.findMany({ orderBy: { createdAt: "desc" } }),
     prisma.lead.count({ where: { status: "new" } }),
   ]);
-  const list = items.map(toView);
+  const rows = items.map(toView).map((p): Row => ({
+    id: p.id,
+    slug: p.slug,
+    title: p.title,
+    image: p.images[0],
+    type: typeByValue(p.type)?.label ?? p.type,
+    deal: isRent(p.type) ? "rent" : "sale",
+    district: p.district,
+    price: objectPrice(p, p.priceKgs ? "KGS" : "USD"),
+    status: p.status,
+    code: propertyCode(p.id),
+    featured: p.featured,
+    isDemo: p.isDemo,
+  }));
+  const active = rows.filter((r) => r.status === "active");
+  const stats = [
+    { label: "На сайте", value: active.length, icon: HomeIcon },
+    { label: "В аренду", value: active.filter((r) => r.deal === "rent").length, icon: KeyIcon },
+    { label: "Новые заявки", value: newLeads, icon: ChatIcon, href: "/admin/zayavki", hot: newLeads > 0 },
+  ];
+  const tile = "flex h-full flex-col justify-between gap-4 rounded-3xl p-4 shadow-card transition duration-500 sm:p-6";
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-serif text-4xl">Объекты недвижимости</h1>
-          <p className="mt-1 text-graphite-500">Всего: {list.length} · Новых заявок: <Link href="/admin/zayavki" className="font-semibold text-gold-700 underline">{newLeads}</Link></p>
+      {sp.saved && <Toast text="Объект сохранён" />}
+      {sp.deleted && <Toast text="Объект удалён" />}
+      <h1 className="font-serif text-4xl font-medium md:text-5xl">Объекты</h1>
+
+      <div className="mt-6 grid grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-4">
+        {stats.map(({ label, value, icon: Icon, href, hot }, i) => {
+          const body = (
+            <>
+              <Icon className={`h-6 w-6 ${hot ? "text-graphite-950" : "text-gold-600"}`} />
+              <span>
+                <span className="block font-serif text-4xl font-semibold leading-none sm:text-5xl"><CountUp value={String(value)} time={900} /></span>
+                <span className={`mt-1.5 block text-xs sm:text-sm ${hot ? "text-graphite-900" : "text-graphite-500"}`}>{label}</span>
+              </span>
+            </>
+          );
+          const cls = `${tile} ${hot ? "bg-gold-500" : "bg-white"}`;
+          return (
+            <div key={label} className="animate-fade-up" style={{ animationDelay: `${i * 80}ms` }}>
+              {href ? <Link href={href} className={`${cls} hover:-translate-y-1 hover:shadow-lift`}>{body}</Link> : <div className={cls}>{body}</div>}
+            </div>
+          );
+        })}
+        <div className="col-span-3 animate-fade-up [animation-delay:240ms] lg:col-span-1">
+          <Link href="/admin/obekty/novyy" className={`${tile} group bg-graphite-950 text-white hover:-translate-y-1 hover:shadow-lift max-lg:!flex-row max-lg:items-center max-lg:!justify-start`}>
+            <span className="grid h-11 w-11 place-items-center rounded-full bg-gold-500 text-graphite-950 transition duration-500 group-hover:rotate-90"><PlusIcon className="h-6 w-6" /></span>
+            <span className="text-lg font-semibold">Добавить объект</span>
+          </Link>
         </div>
-        <Link href="/admin/obekty/novyy" className="btn-gold">+ Добавить объект</Link>
       </div>
 
-      {sp.saved && <p role="status" className="mt-6 rounded-xl bg-green-50 px-4 py-3 text-sm text-green-800">Объект сохранён.</p>}
-      {sp.deleted && <p role="status" className="mt-6 rounded-xl bg-green-50 px-4 py-3 text-sm text-green-800">Объект удалён.</p>}
-
-      <div className="mt-6 overflow-x-auto rounded-2xl bg-white shadow-card">
-        <table className="w-full min-w-[760px] text-left text-sm">
-          <thead className="border-b border-graphite-900/10 text-xs uppercase tracking-wider text-graphite-500">
-            <tr>
-              <th className="p-4">Объект</th>
-              <th className="p-4">Тип</th>
-              <th className="p-4">Район</th>
-              <th className="p-4">Цена</th>
-              <th className="p-4">Статус</th>
-              <th className="p-4 text-right">Действия</th>
-            </tr>
-          </thead>
-          <tbody>
-            {list.map((p) => (
-              <tr key={p.id} className="border-b border-graphite-900/5 last:border-0">
-                <td className="p-4">
-                  <div className="flex items-center gap-3">
-                    <div className="relative h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-milk-200">
-                      {p.images[0] && <Image src={p.images[0]} alt="" fill sizes="64px" className="object-cover" />}
-                    </div>
-                    <div>
-                      <Link href={`/obekty/${p.slug}`} target="_blank" className="font-semibold hover:text-gold-700">{p.title}</Link>
-                      <div className="text-xs text-graphite-500">
-                        {propertyCode(p.id)} {p.featured && "· ★ Популярный"} {p.isDemo && "· Демо"}
-                      </div>
-                    </div>
-                  </div>
-                </td>
-                <td className="p-4">{typeByValue(p.type)?.label}</td>
-                <td className="p-4">{p.district}</td>
-                <td className="p-4 font-semibold">{objectPrice(p, p.priceKgs ? "KGS" : "USD")}</td>
-                <td className="p-4">
-                  <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${p.status === "active" ? "bg-green-50 text-green-800" : p.status === "sold" ? "bg-gold-300/40 text-gold-700" : "bg-graphite-900/5 text-graphite-600"}`}>{STATUS[p.status]}</span>
-                </td>
-                <td className="p-4">
-                  <div className="flex justify-end gap-2">
-                    <Link href={`/admin/obekty/${p.id}`} className="btn-outline !px-4 !py-2 text-xs">Изменить</Link>
-                    <DeleteButton action={deletePropertyAction} id={p.id} confirmText={`Удалить объект «${p.title}»? Это действие нельзя отменить.`} />
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <PropertyList rows={rows} />
     </div>
   );
 }

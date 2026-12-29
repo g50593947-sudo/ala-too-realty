@@ -73,3 +73,27 @@ const serviceIcons: Record<string, React.ReactNode> = {
 };
 
 export const ServiceIcon = ({ name, ...p }: P & { name: string }) => <svg {...base(p)}>{serviceIcons[name]}</svg>;
+export const SunIcon = (p: P) => (
+  <svg {...base(p)}><circle cx="12" cy="12" r="4" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" /></svg>
+);
+export const SunsetIcon = (p: P) => (
+  <svg {...base(p)}><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 6v4M5 11l1.5 1.5M19 11l-1.5 1.5" /></svg>
+);
+export const MoonIcon = (p: P) => (
+  <svg {...base(p)}><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" /></svg>
+);
+export const PlusIcon = (p: P) => (
+  <svg {...base(p)}><path d="M12 5v14M5 12h14" /></svg>
+);
+export const CheckIcon = (p: P) => (
+  <svg {...base({ strokeWidth: 2.4, ...p })}><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+);
+export const HomeIcon = (p: P) => (
+  <svg {...base(p)}><path d="M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5V11Z" /></svg>
+);
+export const ChatIcon = (p: P) => (
+  <svg {...base(p)}><path d="M4 5h16v11H9l-5 4V5ZM8 9h8M8 12.5h5" /></svg>
+);
+export const KeyIcon = (p: P) => (
+  <svg {...base(p)}><circle cx="8" cy="15" r="4" /><path d="m11 12 8-8M16 7l3 3M13.5 9.5l2 2" /></svg>
+);

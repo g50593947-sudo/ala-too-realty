@@ -3,9 +3,11 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { getByType, getFeatured } from "@/lib/properties";
 import { ADVANTAGES, FAQ, REVIEWS, SERVICES, WHY_US } from "@/lib/content";
-import { IMG, u } from "@/lib/images";
-import { plural } from "@/lib/format";
-import { PROPERTY_TYPES } from "@/lib/site";
+import { IMG } from "@/lib/images";
+import { BishkekScene } from "@/components/bishkek/BishkekScene";
+import { CategoryCards } from "@/components/CategoryCards";
+import { CountUp } from "@/components/CountUp";
+import { DistrictTicker } from "@/components/DistrictTicker";
 import { HeroSearch } from "@/components/HeroSearch";
 import { PropertyCard } from "@/components/PropertyCard";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -20,13 +22,13 @@ import { Price } from "@/components/Price";
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [featured, newbuilds, agents, counts] = await Promise.all([
+  const [featured, newbuilds, agents, counts, districts] = await Promise.all([
     getFeatured(6),
     getByType("newbuild", 3),
     prisma.agent.findMany({ orderBy: { id: "asc" } }),
     prisma.property.groupBy({ by: ["type"], where: { status: "active" }, _count: true }),
+    prisma.property.groupBy({ by: ["district"], where: { status: "active" }, _count: true, orderBy: { district: "asc" } }),
   ]);
-  const countOf = (t: string) => counts.find((c) => c.type === t)?._count ?? 0;
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -38,49 +40,40 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
-      {/* Главный экран */}
-      <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-graphite-950 pb-14 pt-32 text-white md:items-center md:pb-24">
-        <Image src={IMG.hero} alt="Современный дом с панорамными окнами" fill priority sizes="100vw" className="-z-10 animate-slow-zoom object-cover" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-graphite-950/90 via-graphite-950/45 to-graphite-950/30" />
+      {/* Главный экран: живой Бишкек */}
+      <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-graphite-950 pb-[300px] pt-28 text-white md:justify-center md:pb-60 md:pt-32">
+        <BishkekScene />
         <div className="container">
-          <div className="max-w-3xl animate-fade-up">
-            <p className="eyebrow !text-gold-300">Агентство недвижимости в Бишкеке</p>
-            <h1 className="mt-5 font-serif text-[44px] font-medium leading-[1.02] tracking-tight sm:text-6xl lg:text-[84px]">
+          <div className="max-w-3xl">
+            <p className="eyebrow animate-fade-up !text-gold-300">Недвижимость в Бишкеке</p>
+            <h1 className="mt-4 animate-fade-up font-serif text-[44px] font-medium leading-[1.02] tracking-tight [animation-delay:120ms] [text-shadow:0_2px_24px_rgba(10,14,30,.35)] sm:text-6xl lg:text-[80px]">
               Найдём место, которое вы назовёте <em className="font-medium not-italic text-gold-300">домом</em>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
-              Продажа и аренда квартир и домов, новостройки и коммерческие объекты. Проверяем документы и сопровождаем сделку от первого просмотра до ключей.
+            <p className="mt-5 max-w-xl animate-fade-up text-[17px] leading-relaxed text-white/90 [animation-delay:240ms] md:text-lg">
+              Продажа и аренда квартир, домов и новостроек. Проверяем документы и ведём сделку до ключей.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/katalog" className="btn-gold">Смотреть каталог <ArrowIcon className="h-4 w-4" /></Link>
-              <Link href="/podbor" className="btn-ghost-light">Подобрать под мои задачи</Link>
+            <div className="mt-7 flex animate-fade-up flex-wrap gap-3 [animation-delay:360ms]">
+              <Link href="/katalog" className="btn-gold max-sm:!px-5">Смотреть каталог <ArrowIcon className="h-4 w-4" /></Link>
+              <Link href="/podbor" className="btn-ghost-light max-sm:!px-5"><span>Подобрать<span className="max-sm:hidden"> под мои задачи</span></span></Link>
             </div>
           </div>
-          <div className="mt-12 animate-fade-up [animation-delay:200ms] md:mt-16">
-            <HeroSearch />
+        </div>
+      </section>
+      <div className="container relative z-10 -mt-9 animate-fade-up [animation-delay:480ms]">
+        <HeroSearch />
+      </div>
+
+      {/* Категории */}
+      <section aria-label="Категории недвижимости" className="py-14 md:py-20">
+        <div className="container">
+          <SectionHeading eyebrow="Категории" title="Что вы ищете?" />
+          <div className="mt-8 md:mt-10">
+            <CategoryCards counts={Object.fromEntries(counts.map((c) => [c.type, c._count]))} />
           </div>
         </div>
       </section>
 
-      {/* Категории */}
-      <section aria-label="Категории недвижимости" className="border-b border-graphite-900/5 bg-white py-10 md:py-14">
-        <div className="container grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-          {PROPERTY_TYPES.map((t) => {
-            const n = countOf(t.value);
-            return (
-              <Link key={t.slug} href={`/katalog/${t.slug}`} className="group flex flex-col overflow-hidden rounded-2xl bg-milk-100 transition hover:shadow-card">
-                <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl">
-                  <Image src={u(t.photo, 700)} alt="" fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
-                  <span className="absolute bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-graphite-950/75 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur">
-                    {n ? `${n} ${plural(n, ["объект", "объекта", "объектов"])}` : "Скоро"}
-                  </span>
-                </span>
-                <span className="grid flex-1 place-items-center px-2 py-4 text-center font-semibold leading-snug transition group-hover:text-gold-700">{t.plural}</span>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+      <DistrictTicker items={districts.map((d) => ({ district: d.district, count: d._count }))} />
 
       {/* Популярные объекты */}
       <section className="py-20 md:py-28">
@@ -91,7 +84,7 @@ export default async function HomePage() {
           </div>
           <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((p, i) => (
-              <Reveal key={p.id} delay={(i % 3) * 120}><PropertyCard p={p} /></Reveal>
+              <Reveal key={p.id} delay={(i % 3) * 120} className="h-full"><PropertyCard p={p} /></Reveal>
             ))}
           </div>
           <p className="mt-8 text-sm text-graphite-500">Объявления с пометкой «Демо» — демонстрационные примеры для презентации сайта.</p>
@@ -118,14 +111,14 @@ export default async function HomePage() {
             </Reveal>
             <Reveal delay={150}>
               <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
-                <Image src={IMG.city} alt="Современный жилой комплекс" fill sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" />
+                <Image src={IMG.city} alt="Современный жилой комплекс" fill sizes="(max-width: 1024px) 100vw, 55vw" className="animate-drift object-cover" />
               </div>
             </Reveal>
           </div>
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {newbuilds.map((p, i) => (
               <Reveal key={p.id} delay={i * 120}>
-                <Link href={`/obekty/${p.slug}`} className="group block overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition hover:border-gold-500/50">
+                <Link href={`/obekty/${p.slug}`} className="group block overflow-hidden rounded-3xl border border-white/10 bg-white/5 transition duration-500 hover:-translate-y-1.5 hover:border-gold-500/60 hover:bg-white/10">
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Image src={p.images[0]} alt={p.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition duration-700 group-hover:scale-105" />
                     {p.isDemo && <span className="absolute left-3 top-3 rounded-full bg-graphite-950/75 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider">Демо</span>}
@@ -152,8 +145,8 @@ export default async function HomePage() {
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((s, i) => (
               <Reveal key={s.title} delay={(i % 3) * 100}>
-                <div className="group h-full rounded-2xl border border-graphite-900/5 bg-white p-8 transition duration-500 hover:-translate-y-1 hover:shadow-soft">
-                  <div className="grid h-14 w-14 place-items-center rounded-2xl bg-milk-100 text-gold-600 transition group-hover:bg-gold-500 group-hover:text-graphite-950">
+                <div className="group relative h-full overflow-hidden rounded-3xl border border-graphite-900/5 bg-white p-8 transition duration-500 before:absolute before:inset-x-0 before:bottom-0 before:h-1 before:origin-left before:scale-x-0 before:bg-gold-500 before:transition-transform before:duration-500 hover:-translate-y-1.5 hover:shadow-lift hover:before:scale-x-100">
+                  <div className="grid h-14 w-14 place-items-center rounded-2xl bg-milk-100 text-gold-600 transition duration-500 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-gold-500 group-hover:text-graphite-950">
                     <ServiceIcon name={s.icon} className="h-7 w-7" />
                   </div>
                   <h3 className="mt-6 font-serif text-2xl font-semibold">{s.title}</h3>
@@ -171,7 +164,7 @@ export default async function HomePage() {
 
       {/* Преимущества */}
       <section id="preimushchestva" className="relative isolate overflow-hidden py-20 md:py-28">
-        <Image src={IMG.mountains} alt="Горный хребет" fill sizes="100vw" className="-z-10 object-cover" />
+        <Image src={IMG.mountains} alt="Горный хребет" fill sizes="100vw" className="-z-10 animate-drift object-cover" />
         <div className="absolute inset-0 -z-10 bg-graphite-950/80" />
         <div className="container text-milk-50">
           <div className="grid gap-14 lg:grid-cols-2">
@@ -179,7 +172,7 @@ export default async function HomePage() {
             <div className="grid grid-cols-2 gap-8">
               {ADVANTAGES.map((a) => (
                 <div key={a.label} className="border-l border-gold-500/50 pl-5">
-                  <p className="font-serif text-4xl font-medium text-gold-300 md:text-5xl">{a.value}</p>
+                  <p className="font-serif text-4xl font-medium text-gold-300 md:text-5xl"><CountUp value={a.value} /></p>
                   <p className="mt-2 text-sm text-milk-100/70">{a.label}</p>
                 </div>
               ))}
@@ -188,7 +181,7 @@ export default async function HomePage() {
           <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {WHY_US.map((w, i) => (
               <Reveal key={w.title} delay={i * 100}>
-                <div className="h-full rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+                <div className="h-full rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur transition duration-500 hover:-translate-y-1.5 hover:border-gold-500/60 hover:bg-white/10">
                   <span className="font-serif text-lg text-gold-400">0{i + 1}</span>
                   <h3 className="mt-3 text-lg font-semibold">{w.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-milk-100/70">{w.text}</p>
@@ -223,7 +216,7 @@ export default async function HomePage() {
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {REVIEWS.map((r, i) => (
               <Reveal key={r.name} delay={i * 120}>
-                <figure className="flex h-full flex-col rounded-2xl bg-white p-8 shadow-card">
+                <figure className="flex h-full flex-col rounded-3xl bg-white p-8 shadow-card transition duration-500 hover:-translate-y-1.5 hover:shadow-lift">
                   <div className="flex gap-1 text-gold-500" aria-label={`Оценка ${r.rating} из 5`}>
                     {Array.from({ length: r.rating }).map((_, k) => <StarIcon key={k} className="h-4 w-4" />)}
                   </div>

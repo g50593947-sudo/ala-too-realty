@@ -29,7 +29,7 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
     <div>
       <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-milk-200">
         <button type="button" className="absolute inset-0 cursor-zoom-in" onClick={() => setOpen(true)} aria-label="Открыть фото на весь экран">
-          <Image src={images[active]} alt={`${title} — фото ${active + 1}`} fill priority sizes="(max-width: 1024px) 100vw, 66vw" className="object-cover" />
+          <Image key={active} src={images[active]} alt={`${title} — фото ${active + 1}`} fill priority sizes="(max-width: 1024px) 100vw, 66vw" className="animate-page object-cover" />
         </button>
         {count > 1 && (
           <>

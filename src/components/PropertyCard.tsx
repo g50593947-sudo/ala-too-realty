@@ -39,42 +39,39 @@ export function DemoBadge({ className = "" }: { className?: string }) {
 export function PropertyCard({ p, priority = false }: { p: PropertyView; priority?: boolean }) {
   const type = typeByValue(p.type);
   const href = `/obekty/${p.slug}`;
+  const sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw";
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-card transition duration-500 hover:-translate-y-1 hover:shadow-soft">
-      <div className="relative aspect-[4/3] overflow-hidden">
-        <Link href={href} tabIndex={-1} aria-hidden>
-          <Image
-            src={p.images[0]}
-            alt={p.title}
-            fill
-            priority={priority}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition duration-700 group-hover:scale-105"
-          />
-        </Link>
-        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-3">
-          <div className="flex flex-wrap gap-1.5">
-            <span className="rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-graphite-900 backdrop-blur">{type?.label}</span>
-            {p.status === "sold" && <span className="rounded-full bg-gold-500 px-2.5 py-1 text-xs font-semibold text-graphite-950">{isRent(p.type) ? "Сдано" : "Продано"}</span>}
-            {p.isDemo && <DemoBadge />}
-          </div>
-          <div className="pointer-events-auto"><FavoriteButton id={p.id} /></div>
+    <article className="group relative flex h-full flex-col rounded-[28px] bg-white p-2.5 shadow-card ring-1 ring-graphite-900/[.04] transition duration-500 hover:-translate-y-1.5 hover:shadow-lift hover:ring-gold-500/50">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-milk-200">
+        <Image src={p.images[0]} alt={p.title} fill priority={priority} sizes={sizes} className="object-cover transition duration-[1.2s] ease-out group-hover:scale-110" />
+        {/* Второе фото проявляется при наведении */}
+        {p.images[1] && <Image src={p.images[1]} alt="" fill sizes={sizes} className="scale-105 object-cover opacity-0 transition duration-700 group-hover:scale-100 group-hover:opacity-100 max-lg:hidden" />}
+        <span className="absolute inset-0 bg-gradient-to-t from-graphite-950/85 via-graphite-950/5 to-graphite-950/20" />
+        <span className="absolute left-3 top-3 flex max-w-[75%] flex-wrap gap-1.5">
+          <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-graphite-900 backdrop-blur">{type?.label}</span>
+          {p.status === "sold" && <span className="rounded-full bg-gold-500 px-3 py-1 text-xs font-semibold text-graphite-950">{isRent(p.type) ? "Сдано" : "Продано"}</span>}
+          {p.isDemo && <DemoBadge />}
+        </span>
+        <div className="absolute inset-x-4 bottom-3.5 flex items-end justify-between gap-3 text-white">
+          <Price p={p} className="font-serif text-[30px] font-semibold leading-none" secondaryClassName="mt-1.5 !text-white/75" />
+          {p.images.length > 1 && <span className="shrink-0 rounded-full bg-graphite-950/45 px-2.5 py-1 text-xs backdrop-blur">{p.images.length} фото</span>}
         </div>
-        {p.images.length > 1 && (
-          <span className="absolute bottom-3 right-3 rounded-full bg-graphite-950/60 px-2 py-0.5 text-xs text-white backdrop-blur">{p.images.length} фото</span>
-        )}
       </div>
+      <div className="absolute right-5 top-5 z-10"><FavoriteButton id={p.id} /></div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <Price p={p} className="font-serif text-[26px] font-semibold leading-tight text-graphite-950" />
-        <h3 className="mt-2 line-clamp-2 text-[17px] font-semibold leading-snug text-graphite-900">
-          <Link href={href} className="hover:text-gold-700">{p.title}</Link>
+      <div className="flex flex-1 flex-col px-3 pb-2.5 pt-4">
+        <h3 className="line-clamp-2 text-[17px] font-semibold leading-snug text-graphite-900">
+          {/* Ссылка растянута на всю карточку */}
+          <Link href={href} className="transition after:absolute after:inset-0 after:rounded-[28px] group-hover:text-gold-700">{p.title}</Link>
         </h3>
         <p className="mt-1.5 inline-flex items-center gap-1.5 text-sm text-graphite-500">
-          <PinIcon className="h-4 w-4 shrink-0" /> {p.district}
+          <PinIcon className="h-4 w-4 shrink-0 text-gold-600" /> {p.district}
         </p>
-        <PropertyMeta p={p} className="mt-4 border-t border-graphite-900/5 pt-4" />
-        <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
+        <PropertyMeta p={p} className="mt-4 [&>li]:rounded-full [&>li]:bg-milk-100 [&>li]:px-3 [&>li]:py-1.5 !gap-1.5" />
+        <div className="relative z-10 mt-auto grid grid-cols-2 gap-2 pt-5">
+          <a href={SITE.phoneHref} className="btn-gold !px-3 !py-2.5 text-sm" aria-label={`Позвонить по объекту «${p.title}»`}>
+            <PhoneIcon className="h-4 w-4" />Позвонить
+          </a>
           <a
             href={whatsappLink(`Здравствуйте! Интересует объект «${p.title}» (код ${propertyCode(p.id)}).`)}
             target="_blank"
@@ -84,10 +81,6 @@ export function PropertyCard({ p, priority = false }: { p: PropertyView; priorit
           >
             <WhatsAppIcon className="h-5 w-5 text-[#1DA851]" />WhatsApp
           </a>
-          <a href={SITE.phoneHref} className="btn-gold !px-3 !py-2.5 text-sm" aria-label={`Позвонить по объекту «${p.title}»`}>
-            <PhoneIcon className="h-4 w-4" />Позвонить
-          </a>
-          <Link href={href} className="btn-dark col-span-2 !py-2.5 text-sm">Подробнее</Link>
         </div>
       </div>
     </article>

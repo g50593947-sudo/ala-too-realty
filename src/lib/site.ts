@@ -67,14 +67,14 @@ type TypeInfo = {
 
 /** Категории в том порядке, в котором их видят клиенты и риелторы */
 export const PROPERTY_TYPES: TypeInfo[] = [
-  { value: "apartment", slug: "kvartiry", label: "Квартира", plural: "Квартиры", deal: "sale", photo: "1545324418-cc1a3fa10c00" },
-  { value: "house", slug: "doma", label: "Дом", plural: "Дома", deal: "sale", photo: "1580587771525-78b9dba3b914" },
-  { value: "rent_apartment", slug: "arenda-kvartir", label: "Аренда квартиры", plural: "Аренда квартир", deal: "rent", unit: "мес.", photo: "1522708323590-d24dbb6b0267" },
-  { value: "rent_house", slug: "arenda-domov", label: "Аренда дома", plural: "Аренда домов", deal: "rent", unit: "мес.", photo: "1568605114967-8130f3a36994" },
-  { value: "daily", slug: "posutochno", label: "Посуточная аренда", plural: "Посуточная аренда", deal: "rent", unit: "сутки", photo: "1505693416388-ac5ce068fe85" },
-  { value: "commercial", slug: "kommercheskaya", label: "Коммерческая", plural: "Коммерческая недвижимость", deal: "sale", photo: "1486406146926-c627a92ad1ab" },
-  { value: "land", slug: "uchastki", label: "Земельный участок", plural: "Земельные участки", deal: "sale", photo: "1500382017468-9049fed747ef" },
-  { value: "newbuild", slug: "novostroyki", label: "Новостройка", plural: "Новостройки от застройщика", deal: "sale", photo: "1504307651254-35680f356dfd" },
+  { value: "apartment", slug: "kvartiry", label: "Квартира", plural: "Квартиры", deal: "sale", photo: "1600607687939-ce8a6c25118c" },
+  { value: "house", slug: "doma", label: "Дом", plural: "Дома", deal: "sale", photo: "1600585154340-be6161a56a0c" },
+  { value: "rent_apartment", slug: "arenda-kvartir", label: "Аренда квартиры", plural: "Аренда квартир", deal: "rent", unit: "мес.", photo: "1502672260266-1c1ef2d93688" },
+  { value: "rent_house", slug: "arenda-domov", label: "Аренда дома", plural: "Аренда домов", deal: "rent", unit: "мес.", photo: "1570129477492-45c003edd2be" },
+  { value: "daily", slug: "posutochno", label: "Посуточная аренда", plural: "Посуточная аренда", deal: "rent", unit: "сутки", photo: "1582719478250-c89cae4dc85b" },
+  { value: "commercial", slug: "kommercheskaya", label: "Коммерческая", plural: "Коммерческая недвижимость", deal: "sale", photo: "1497366754035-f200968a6e72" },
+  { value: "land", slug: "uchastki", label: "Земельный участок", plural: "Земельные участки", deal: "sale", photo: "1501854140801-50d01698950b" },
+  { value: "newbuild", slug: "novostroyki", label: "Новостройка", plural: "Новостройки от застройщика", deal: "sale", photo: "1460317442991-0ec209397118" },
 ];
 
 export const typeBySlug = (slug?: string) => PROPERTY_TYPES.find((t) => t.slug === slug);

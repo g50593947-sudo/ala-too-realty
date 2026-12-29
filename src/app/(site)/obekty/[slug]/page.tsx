@@ -6,6 +6,7 @@ import { getBySlug, getSimilar } from "@/lib/properties";
 import { SITE, isRent, propertyCode, propertyPhones, typeByValue, whatsappLink } from "@/lib/site";
 import { floorLabel, formatNumber, objectPrice } from "@/lib/format";
 import { Gallery } from "@/components/Gallery";
+import { Reveal } from "@/components/Reveal";
 import { Price } from "@/components/Price";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { MapEmbed } from "@/components/MapEmbed";
@@ -121,7 +122,7 @@ export default async function PropertyPage({ params }: Props) {
 
             <PropertyMeta p={p} className="mt-8 rounded-2xl bg-white p-5 text-base shadow-card" />
 
-            <section className="mt-12">
+            <Reveal><section className="mt-12">
               <h2 className="font-serif text-3xl">Описание</h2>
               <div className="prose-ru mt-4 text-lg leading-relaxed text-graphite-700">
                 {p.description.split(/\n+/).map((para, i) => <p key={i}>{para}</p>)}
@@ -131,9 +132,9 @@ export default async function PropertyPage({ params }: Props) {
                   {p.features.map((f) => <li key={f} className="rounded-full border border-gold-500/40 bg-white px-3.5 py-1.5 text-sm">{f}</li>)}
                 </ul>
               )}
-            </section>
+            </section></Reveal>
 
-            <section className="mt-12">
+            <Reveal><section className="mt-12">
               <h2 className="font-serif text-3xl">Характеристики</h2>
               <dl className="mt-5 grid overflow-hidden rounded-2xl bg-white shadow-card sm:grid-cols-2">
                 {specs.filter(([, v]) => v).map(([k, v]) => (
@@ -143,19 +144,19 @@ export default async function PropertyPage({ params }: Props) {
                   </div>
                 ))}
               </dl>
-            </section>
+            </section></Reveal>
 
-            <section className="mt-12">
+            <Reveal><section className="mt-12">
               <h2 className="font-serif text-3xl">Расположение</h2>
               <p className="mt-2 text-graphite-600">{p.district}, {p.address}. Точный адрес сообщим при записи на просмотр.</p>
               <MapEmbed lat={p.lat} lng={p.lng} title={`Расположение объекта: ${p.title}`} className="mt-5 [&>iframe]:h-[380px]" />
-            </section>
+            </section></Reveal>
 
             {!rent && p.type !== "commercial" && (
-              <section className="mt-12">
+              <Reveal><section className="mt-12">
                 <h2 className="font-serif text-3xl">Расчёт ипотеки</h2>
                 <div className="mt-5 rounded-2xl bg-white p-6 shadow-card md:p-8"><MortgageCalculator defaultPrice={p.priceUsd} /></div>
-              </section>
+              </section></Reveal>
             )}
 
             <section id="prosmotr" className="mt-12 rounded-3xl bg-white p-6 shadow-card md:p-10">
@@ -217,7 +218,7 @@ export default async function PropertyPage({ params }: Props) {
           <section className="mt-24">
             <h2 className="font-serif text-4xl">Похожие объекты</h2>
             <div className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-              {similar.map((s) => <PropertyCard key={s.id} p={s} />)}
+              {similar.map((s, i) => <Reveal key={s.id} delay={i * 100} className="h-full"><PropertyCard p={s} /></Reveal>)}
             </div>
           </section>
         )}

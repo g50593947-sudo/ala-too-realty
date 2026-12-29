@@ -6,7 +6,7 @@ import { PhoneIcon, WhatsAppIcon } from "./icons";
 
 export function AgentCard({ agent }: { agent: Agent }) {
   return (
-    <article className="group overflow-hidden rounded-2xl bg-white shadow-card">
+    <article className="group overflow-hidden rounded-3xl bg-white shadow-card transition duration-500 hover:-translate-y-1.5 hover:shadow-lift">
       <div className="relative aspect-[4/5] overflow-hidden bg-milk-200">
         <Image src={agent.photo} alt={agent.name} fill sizes="(max-width: 640px) 100vw, 25vw" className="object-cover grayscale-[25%] transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
       </div>
