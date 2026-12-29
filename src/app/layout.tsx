@@ -43,7 +43,7 @@ const orgJsonLd = {
   email: SITE.email,
   address: { "@type": "PostalAddress", streetAddress: SITE.streetAddress, addressLocality: "Бишкек", addressCountry: "KG" },
   hasMap: SITE.mapUrl,
-  openingHours: ["Mo-Fr 09:00-19:00", "Sa 10:00-16:00"],
+  openingHours: ["Mo-Fr 09:30-18:00", "Sa 10:00-15:00"],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

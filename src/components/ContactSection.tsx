@@ -40,7 +40,7 @@ export function ContactSection({ withMap = true }: { withMap?: boolean }) {
                 </span>
               </li>
             </ul>
-            <p className="mt-8 text-xs text-milk-100/40">Электронная почта и график работы указаны для примера.</p>
+            <p className="mt-8 text-xs text-milk-100/40">Электронная почта указана для примера.</p>
           </div>
           <div id="forma" className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 md:p-10">
             <h3 className="font-serif text-3xl">Обратная связь</h3>
