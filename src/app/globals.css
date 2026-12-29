@@ -275,9 +275,11 @@
 
 /* Эмблема: «C» прорисовывается, башни вырастают; при наведении — ещё раз */
 .emblem-c {
-  stroke-dasharray: 1;
-  animation: draw-line 1s 0.15s ease-out backwards;
+  transform-origin: 60px 60px;
+  animation: emblem-turn 7s cubic-bezier(0.6, 0, 0.2, 1) infinite;
 }
+.emblem-c2 { animation-direction: reverse; }
+@keyframes emblem-turn { 0%, 55% { transform: none; } 100% { transform: rotate(360deg); } }
 .emblem-t {
   transform-box: fill-box;
   transform-origin: bottom;
@@ -342,7 +344,6 @@ main { overflow-x: clip; }
 @keyframes lamp { 0%, 60% { fill-opacity: 1; } 61%, 82% { fill-opacity: 0.25; } 83% { fill-opacity: 1; } }
 .smoke { animation: smoke 3.2s ease-out infinite; }
 @keyframes smoke { from { opacity: 0.8; transform: translateY(6px); } to { opacity: 0; transform: translateY(-10px); } }
-.emblem-r { animation: fade 0.4s backwards; }
 
 /* Окно подтверждения */
 dialog.ask[open] {
@@ -355,6 +356,7 @@ dialog.ask::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .emblem-c,
   .aurora::before,
   .aurora::after,
   .ornament::before,

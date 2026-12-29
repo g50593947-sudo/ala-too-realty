@@ -1,19 +1,14 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 
-const RAYS = Array.from({ length: 17 }, (_, i) => 150 + i * 15);
-
-/** Эмблема: буква «C» с городом внутри и лучами солнца с флага Кыргызстана. Тот же рисунок лежит в public/brand */
+/** Эмблема: две буквы «C» (City и Center) вращаются навстречу и сходятся вокруг домов. Тот же рисунок лежит в public/brand и public/icon.svg */
 export function Emblem({ className = "h-11 w-11" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 64 64" className={`emblem shrink-0 ${className}`} aria-hidden>
-      <defs>
-        <linearGradient id="cc-emblem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#3F7BFF" /><stop offset="1" stopColor="#1B3FC4" /></linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="16" fill="url(#cc-emblem)" />
-      <g fill="#FFC93C">{RAYS.map((a, i) => <path key={a} d="M32 3.5l2 5.2h-4z" transform={`rotate(${a} 32 32)`} className="emblem-r" style={{ animationDelay: `${0.5 + i * 0.04}s` }} />)}</g>
-      <path d="M45.1 45.1A18.5 18.5 0 1 1 45.1 18.9" fill="none" stroke="#fff" strokeWidth="6" pathLength={1} className="emblem-c" />
-      <g fill="#fff"><path d="M24 41.5V32.5h4.3v9z" className="emblem-t" /><path d="M30 43V24l5-3v22z" className="emblem-t" /><path d="M36.7 41.5V30H41v11.5z" className="emblem-t" /></g>
+    <svg viewBox="0 0 120 120" className={`shrink-0 ${className}`} aria-hidden>
+      <rect width="120" height="120" rx="28" fill="#1C41B0" />
+      <path d="M88.3 88.3A40 40 0 1 1 88.3 31.7" fill="none" stroke="#fff" strokeWidth="9" className="emblem-c" />
+      <path d="M78.4 78.4A26 26 0 1 1 78.4 41.6" fill="none" stroke="#FFC93C" strokeWidth="7" className="emblem-c emblem-c2" />
+      <g fill="#fff"><path d="M47 72V58h7v14z" className="emblem-t" /><path d="M56 72V46l8 5v21z" className="emblem-t" /><path d="M66 72V56h7v16z" className="emblem-t" /></g>
     </svg>
   );
 }
