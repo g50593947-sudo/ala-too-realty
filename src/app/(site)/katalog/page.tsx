@@ -7,8 +7,14 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 
 const pick = (sp: Record<string, string | string[] | undefined>): CatalogParams => {
   const g = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : undefined);
+  const many = (k: string) => {
+    const v = [sp[k] ?? []].flat().filter(Boolean);
+    return v.length ? v : undefined;
+  };
   return {
-    q: g("q"), tip: g("tip"), rayon: g("rayon"), komnaty: g("komnaty"), cenaOt: g("cenaOt"), cenaDo: g("cenaDo"),
+    q: g("q"), tip: g("tip"), rayon: many("rayon"), komnaty: many("komnaty"), etazh: many("etazh"), klass: many("klass"),
+    seriya: many("seriya"), remont: many("remont"), nePervyy: g("nePervyy"), nePosledniy: g("nePosledniy"),
+    etazheyOt: g("etazheyOt"), etazheyDo: g("etazheyDo"), cenaOt: g("cenaOt"), cenaDo: g("cenaDo"),
     ploshchadOt: g("ploshchadOt"), ploshchadDo: g("ploshchadDo"), sort: g("sort"),
   };
 };
@@ -17,7 +23,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const t = typeBySlug(pick(await searchParams).tip);
   return {
     title: t ? `${t.plural} в Бишкеке` : "Каталог недвижимости в Бишкеке",
-    description: "Квартиры, частные дома, новостройки, коммерческая недвижимость и земельные участки в Бишкеке. Фильтры по цене, району, площади и количеству комнат.",
+    description: "Квартиры, частные дома, новостройки, коммерческая недвижимость и земельные участки в Бишкеке. Фильтры по цене, району, площади, комнатам, этажу, серии и ремонту.",
     alternates: { canonical: t ? `/katalog/${t.slug}` : "/katalog" },
   };
 }

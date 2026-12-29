@@ -1,4 +1,5 @@
 import { DISTRICTS, PROPERTY_TYPES } from "@/lib/site";
+import { ROOM_OPTIONS } from "@/lib/options";
 import { SearchIcon } from "./icons";
 
 /** Поиск на главном экране: обычная GET-форма, работает даже без JavaScript */
@@ -28,10 +29,7 @@ export function HeroSearch() {
           <span className="hero-label">Комнаты</span>
           <select name="komnaty" className="hero-input" defaultValue="">
             <option value="">Любое</option>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4+</option>
+            {ROOM_OPTIONS.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
           </select>
         </label>
         <label className="hero-field">

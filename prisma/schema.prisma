@@ -9,42 +9,49 @@ datasource db {
 
 /// Объект недвижимости
 model Property {
-  id          Int      @id @default(autoincrement())
-  slug        String   @unique
-  title       String
+  id           Int      @id @default(autoincrement())
+  slug         String   @unique
+  title        String
   /// apartment | house | newbuild | commercial | land
-  type        String
-  district    String
-  address     String
-  priceUsd    Int
-  rooms       Int?
-  area        Float
+  type         String
+  district     String
+  address      String
+  priceUsd     Int
+  /// 0 — студия
+  rooms        Int?
+  area         Float
   /// Площадь участка в сотках (для домов и участков)
-  landArea    Float?
-  floor       Int?
-  floorsTotal Int?
-  yearBuilt   Int?
-  condition   String?
+  landArea     Float?
+  floor        Int?
+  floorsTotal  Int?
+  yearBuilt    Int?
+  /// Ремонт
+  condition    String?
+  /// Цокольный | Пентхаус | Мансарда
+  floorType    String?
+  housingClass String?
+  /// Серия дома
+  series       String?
   /// Для новостроек: название ЖК и срок сдачи
-  complex     String?
-  completion  String?
-  description String
+  complex      String?
+  completion   String?
+  description  String
   /// JSON-массив строк
-  features    String   @default("[]")
+  features     String   @default("[]")
   /// JSON-массив URL изображений
-  images      String   @default("[]")
-  lat         Float
-  lng         Float
-  featured    Boolean  @default(false)
+  images       String   @default("[]")
+  lat          Float
+  lng          Float
+  featured     Boolean  @default(false)
   /// Демонстрационное объявление
-  isDemo      Boolean  @default(true)
+  isDemo       Boolean  @default(true)
   /// active | hidden | sold
-  status      String   @default("active")
-  agentId     Int?
-  agent       Agent?   @relation(fields: [agentId], references: [id], onDelete: SetNull)
-  leads       Lead[]
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  status       String   @default("active")
+  agentId      Int?
+  agent        Agent?   @relation(fields: [agentId], references: [id], onDelete: SetNull)
+  leads        Lead[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   @@index([type])
   @@index([district])

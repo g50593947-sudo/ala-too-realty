@@ -1,35 +1,48 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import type { CatalogParams } from "@/lib/properties";
-import { DISTRICTS, PROPERTY_TYPES } from "@/lib/site";
+import { FLOOR_OPTIONS, HOUSING_CLASSES, REPAIRS, ROOM_OPTIONS, SERIES, hasField, type Facets } from "@/lib/options";
+import { DISTRICTS, PROPERTY_TYPES, typeBySlug } from "@/lib/site";
+import { OptionPicker } from "./OptionPicker";
 import { SearchIcon } from "./icons";
 
-const KEYS: (keyof CatalogParams)[] = ["q", "tip", "rayon", "komnaty", "cenaOt", "cenaDo", "ploshchadOt", "ploshchadDo", "sort"];
+const same = (list: readonly string[]) => list.map((v) => ({ value: v, label: v }));
+const DISTRICT_OPTIONS = same(DISTRICTS);
+const CLASS_OPTIONS = same(HOUSING_CLASSES);
+const SERIES_OPTIONS = same(SERIES);
+const REPAIR_OPTIONS = same(REPAIRS);
 
-export function CatalogFilters({ params }: { params: CatalogParams }) {
+type Props = { params: CatalogParams; facets: Facets; activeCount: number };
+
+export function CatalogFilters(props: Props) {
+  // «Сбросить» очищает и то, что выбрали, но ещё не применили
+  const [resetKey, setResetKey] = useState(0);
+  return <FiltersForm key={`${resetKey}-${JSON.stringify(props.params)}`} {...props} onReset={() => setResetKey((k) => k + 1)} />;
+}
+
+function FiltersForm({ params, facets, activeCount, onReset }: Props & { onReset: () => void }) {
   const router = useRouter();
-  const formRef = useRef<HTMLFormElement>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [tip, setTip] = useState(params.tip ?? "");
+  const has = (f: Parameters<typeof hasField>[1]) => hasField(typeBySlug(tip)?.value, f);
+  // Счётчики посчитаны для типа из адресной строки; при смене типа до применения они были бы неверными
+  const counts = tip === (params.tip ?? "") ? facets : undefined;
 
   function apply(form: HTMLFormElement) {
-    const fd = new FormData(form);
     const qs = new URLSearchParams();
-    for (const k of KEYS) {
-      const v = String(fd.get(k) ?? "").trim();
-      if (v) qs.set(k, v);
+    for (const [k, v] of new FormData(form)) {
+      const s = String(v).trim();
+      if (s) qs.append(k, s);
     }
     const s = qs.toString();
     router.push(s ? `/katalog?${s}` : "/katalog", { scroll: false });
     setMobileOpen(false);
   }
 
-  const activeCount = KEYS.filter((k) => k !== "sort" && params[k]).length;
-
   return (
     <form
-      ref={formRef}
       action="/katalog"
       method="get"
       onSubmit={(e) => {
@@ -37,7 +50,6 @@ export function CatalogFilters({ params }: { params: CatalogParams }) {
         apply(e.currentTarget);
       }}
       className="rounded-2xl bg-white p-5 shadow-card"
-      key={JSON.stringify(params)}
     >
       <div className="flex gap-2">
         <label className="relative flex-1">
@@ -51,45 +63,71 @@ export function CatalogFilters({ params }: { params: CatalogParams }) {
         <button type="submit" className="btn-dark hidden lg:inline-flex">Найти</button>
       </div>
 
-      <div id="filters-panel" className={`mt-4 gap-4 sm:grid-cols-2 lg:grid lg:grid-cols-3 ${mobileOpen ? "grid" : "hidden"}`}>
+      <div id="filters-panel" className={`mt-4 gap-4 sm:grid-cols-2 lg:grid lg:grid-cols-4 ${mobileOpen ? "grid" : "hidden"}`}>
         <label className="block">
           <span className="filter-label">Тип недвижимости</span>
-          <select name="tip" defaultValue={params.tip ?? ""} className="field">
+          <select name="tip" value={tip} onChange={(e) => setTip(e.target.value)} className="field">
             <option value="">Все типы</option>
             {PROPERTY_TYPES.map((t) => <option key={t.slug} value={t.slug}>{t.plural}</option>)}
           </select>
         </label>
-        <label className="block">
+        <div>
           <span className="filter-label">Район</span>
-          <select name="rayon" defaultValue={params.rayon ?? ""} className="field">
-            <option value="">Весь Бишкек</option>
-            {DISTRICTS.map((d) => <option key={d} value={d}>{d}</option>)}
-          </select>
-        </label>
-        <label className="block">
-          <span className="filter-label">Комнат</span>
-          <select name="komnaty" defaultValue={params.komnaty ?? ""} className="field">
-            <option value="">Любое</option>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4 и более</option>
-          </select>
-        </label>
+          <OptionPicker name="rayon" title="Район Бишкека" placeholder="Весь Бишкек" options={DISTRICT_OPTIONS} defaultValue={params.rayon} counts={counts?.rayon} />
+        </div>
+        {has("rooms") && (
+          <div>
+            <span className="filter-label">Комнат</span>
+            <OptionPicker name="komnaty" title="Количество комнат" placeholder="Любое" options={ROOM_OPTIONS} defaultValue={params.komnaty} counts={counts?.komnaty} />
+          </div>
+        )}
         <fieldset className="block">
           <legend className="filter-label">Цена, $</legend>
           <div className="flex gap-2">
-            <input name="cenaOt" type="number" min={0} step={1000} defaultValue={params.cenaOt} placeholder="от" aria-label="Цена от, $" className="field" />
-            <input name="cenaDo" type="number" min={0} step={1000} defaultValue={params.cenaDo} placeholder="до" aria-label="Цена до, $" className="field" />
+            <input name="cenaOt" type="number" min={0} step="any" inputMode="numeric" defaultValue={params.cenaOt} placeholder="от" aria-label="Цена от, $" className="field" />
+            <input name="cenaDo" type="number" min={0} step="any" inputMode="numeric" defaultValue={params.cenaDo} placeholder="до" aria-label="Цена до, $" className="field" />
           </div>
         </fieldset>
         <fieldset className="block">
           <legend className="filter-label">Площадь, м²</legend>
           <div className="flex gap-2">
-            <input name="ploshchadOt" type="number" min={0} defaultValue={params.ploshchadOt} placeholder="от" aria-label="Площадь от, м²" className="field" />
-            <input name="ploshchadDo" type="number" min={0} defaultValue={params.ploshchadDo} placeholder="до" aria-label="Площадь до, м²" className="field" />
+            <input name="ploshchadOt" type="number" min={0} step="any" inputMode="decimal" defaultValue={params.ploshchadOt} placeholder="от" aria-label="Площадь от, м²" className="field" />
+            <input name="ploshchadDo" type="number" min={0} step="any" inputMode="decimal" defaultValue={params.ploshchadDo} placeholder="до" aria-label="Площадь до, м²" className="field" />
           </div>
         </fieldset>
+        {has("floor") && (
+          <div>
+            <span className="filter-label">Этаж</span>
+            <OptionPicker name="etazh" title="Этаж" placeholder="Любой" options={FLOOR_OPTIONS} defaultValue={params.etazh} counts={counts?.etazh} grid />
+          </div>
+        )}
+        {has("floorsTotal") && (
+          <fieldset className="block">
+            <legend className="filter-label">Этажей в доме</legend>
+            <div className="flex gap-2">
+              <input name="etazheyOt" type="number" min={1} inputMode="numeric" defaultValue={params.etazheyOt} placeholder="от" aria-label="Этажей в доме от" className="field" />
+              <input name="etazheyDo" type="number" min={1} inputMode="numeric" defaultValue={params.etazheyDo} placeholder="до" aria-label="Этажей в доме до" className="field" />
+            </div>
+          </fieldset>
+        )}
+        {has("condition") && (
+          <div>
+            <span className="filter-label">Ремонт</span>
+            <OptionPicker name="remont" title="Ремонт" placeholder="Любой" options={REPAIR_OPTIONS} defaultValue={params.remont} counts={counts?.remont} />
+          </div>
+        )}
+        {has("series") && (
+          <div>
+            <span className="filter-label">Серия</span>
+            <OptionPicker name="seriya" title="Серия" placeholder="Любая" options={SERIES_OPTIONS} defaultValue={params.seriya} counts={counts?.seriya} />
+          </div>
+        )}
+        {has("housingClass") && (
+          <div>
+            <span className="filter-label">Класс жилья</span>
+            <OptionPicker name="klass" title="Класс жилья" placeholder="Любой" options={CLASS_OPTIONS} defaultValue={params.klass} counts={counts?.klass} />
+          </div>
+        )}
         <label className="block">
           <span className="filter-label">Сортировка</span>
           <select
@@ -104,9 +142,19 @@ export function CatalogFilters({ params }: { params: CatalogParams }) {
             <option value="area_desc">По площади</option>
           </select>
         </label>
-        <div className="flex gap-2 sm:col-span-2 lg:col-span-3 lg:justify-end">
-          <button type="button" onClick={() => router.push("/katalog", { scroll: false })} className="btn-outline flex-1 lg:flex-none">Сбросить</button>
-          <button type="submit" className="btn-gold flex-1 lg:flex-none">Показать</button>
+        <div className="flex flex-col gap-3 sm:col-span-2 lg:col-span-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            {has("floor") && (
+              <>
+                <label className="flex items-center gap-2.5 py-1"><input type="checkbox" name="nePervyy" value="1" defaultChecked={!!params.nePervyy} className="h-5 w-5 accent-gold-500" />Не первый этаж</label>
+                <label className="flex items-center gap-2.5 py-1"><input type="checkbox" name="nePosledniy" value="1" defaultChecked={!!params.nePosledniy} className="h-5 w-5 accent-gold-500" />Не последний этаж</label>
+              </>
+            )}
+          </div>
+          <div className="flex gap-2">
+            <button type="button" onClick={() => { onReset(); router.push("/katalog", { scroll: false }); }} className="btn-outline flex-1 lg:flex-none">Сбросить</button>
+            <button type="submit" className="btn-gold flex-1 lg:flex-none">Показать</button>
+          </div>
         </div>
       </div>
     </form>

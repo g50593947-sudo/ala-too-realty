@@ -21,7 +21,13 @@ export function plural(n: number, forms: [string, string, string]) {
 }
 
 export const roomsLabel = (rooms?: number | null) =>
-  rooms ? `${rooms} ${plural(rooms, ["комната", "комнаты", "комнат"])}` : "";
+  rooms === 0 ? "Студия" : rooms ? `${rooms} ${plural(rooms, ["комната", "комнаты", "комнат"])}` : "";
+
+/** «13 из 14», «Мансарда, 5 из 5», «Цокольный» */
+export function floorLabel(p: { floor: number | null; floorsTotal: number | null; floorType: string | null }) {
+  const n = p.floor ? `${p.floor}${p.floorsTotal ? ` из ${p.floorsTotal}` : ""}` : "";
+  return [p.floorType, n].filter(Boolean).join(", ") || null;
+}
 
 export function formatDate(d: Date) {
   return new Intl.DateTimeFormat("ru-RU", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Bishkek" }).format(d);

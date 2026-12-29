@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { FLOOR_TYPES, HOUSING_CLASSES, SERIES } from "./options";
 
 export const phoneSchema = z
   .string()
@@ -59,6 +60,9 @@ export const propertySchema = z.object({
   floorsTotal: z.coerce.number().int().min(1).max(200).optional(),
   yearBuilt: z.coerce.number().int().min(1900).max(2100).optional(),
   condition: z.string().trim().max(120).optional(),
+  floorType: z.enum(FLOOR_TYPES).optional(),
+  housingClass: z.enum(HOUSING_CLASSES).optional(),
+  series: z.enum(SERIES).optional(),
   complex: z.string().trim().max(120).optional(),
   completion: z.string().trim().max(120).optional(),
   description: z.string().trim().min(20, "Опишите объект подробнее (минимум 20 символов)").max(8000),
@@ -78,6 +82,9 @@ export const propertySchema = z.object({
   isDemo: z.boolean(),
   status: z.enum(["active", "hidden", "sold"]),
   agentId: z.coerce.number().int().positive().optional(),
+}).refine((d) => !d.floor || !d.floorsTotal || d.floor <= d.floorsTotal, {
+  path: ["floor"],
+  message: "Этаж не может быть выше, чем этажей в доме",
 });
 
 export type PropertyInput = z.infer<typeof propertySchema>;

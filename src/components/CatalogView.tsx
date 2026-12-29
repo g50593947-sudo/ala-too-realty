@@ -1,12 +1,14 @@
 import Link from "next/link";
-import { searchProperties, type CatalogParams } from "@/lib/properties";
+import { activeFilters } from "@/lib/active-filters";
+import { getFacets, searchProperties, type CatalogParams } from "@/lib/properties";
 import { PROPERTY_TYPES, typeBySlug } from "@/lib/site";
 import { plural } from "@/lib/format";
 import { CatalogFilters } from "./CatalogFilters";
 import { PropertyCard } from "./PropertyCard";
 
 export async function CatalogView({ params }: { params: CatalogParams }) {
-  const items = await searchProperties(params);
+  const [items, facets] = await Promise.all([searchProperties(params), getFacets(params.tip)]);
+  const active = activeFilters(params);
   const type = typeBySlug(params.tip);
   const title = type ? type.plural : "Каталог недвижимости";
 
@@ -26,7 +28,19 @@ export async function CatalogView({ params }: { params: CatalogParams }) {
           ))}
         </div>
 
-        <div className="mt-6"><CatalogFilters params={params} /></div>
+        <div className="mt-6"><CatalogFilters params={params} facets={facets} activeCount={active.length} /></div>
+
+        {active.length > 0 && (
+          <ul aria-label="Выбранные фильтры" className="mt-5 flex flex-wrap gap-2">
+            {active.map((f) => (
+              <li key={f.text}>
+                <Link href={f.href} scroll={false} aria-label={`Убрать фильтр: ${f.text}`} className="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-white px-3.5 py-2 text-sm transition hover:border-gold-500">
+                  {f.text}<span aria-hidden className="text-graphite-400">✕</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
 
         <p className="mt-8 text-graphite-600" aria-live="polite">
           Найдено <strong className="text-graphite-950">{items.length}</strong> {plural(items.length, ["объект", "объекта", "объектов"])}

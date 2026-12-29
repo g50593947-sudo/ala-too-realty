@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBySlug, getSimilar } from "@/lib/properties";
 import { SITE, propertyCode, propertyPhones, typeByValue, whatsappLink } from "@/lib/site";
-import { formatNumber, formatPrice } from "@/lib/format";
+import { floorLabel, formatNumber, formatPrice } from "@/lib/format";
 import { Gallery } from "@/components/Gallery";
 import { Price } from "@/components/Price";
 import { FavoriteButton } from "@/components/FavoriteButton";
@@ -44,12 +44,14 @@ export default async function PropertyPage({ params }: Props) {
     ["Тип", type?.label],
     ["Район", p.district],
     ["Адрес", p.address],
-    ["Комнат", p.rooms ? String(p.rooms) : null],
+    ["Комнат", p.rooms === 0 ? "Студия" : p.rooms ? String(p.rooms) : null],
     ["Общая площадь", p.type === "land" ? null : `${formatNumber(p.area, 1)} м²`],
     ["Участок", p.landArea ? `${formatNumber(p.landArea, 1)} сот.` : null],
-    ["Этаж", p.floor ? `${p.floor}${p.floorsTotal ? ` из ${p.floorsTotal}` : ""}` : p.floorsTotal ? `${p.floorsTotal} эт. в доме` : null],
+    ["Этаж", floorLabel(p) ?? (p.floorsTotal ? `${p.floorsTotal} эт. в доме` : null)],
     ["Год постройки", p.yearBuilt ? String(p.yearBuilt) : null],
-    ["Состояние", p.condition],
+    ["Класс жилья", p.housingClass],
+    ["Серия", p.series],
+    ["Ремонт", p.condition],
     ["Жилой комплекс", p.complex],
     ["Срок сдачи", p.completion],
     ["Цена за м²", p.type === "land" ? null : `$${formatNumber(Math.round(p.priceUsd / p.area))}`],

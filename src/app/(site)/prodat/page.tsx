@@ -3,6 +3,7 @@ import Image from "next/image";
 import { LeadForm } from "@/components/LeadForm";
 import { IMG } from "@/lib/images";
 import { DISTRICTS, PROPERTY_TYPES } from "@/lib/site";
+import { REPAIRS, ROOM_OPTIONS, SERIES } from "@/lib/options";
 
 export const metadata: Metadata = {
   title: "Продать недвижимость в Бишкеке",
@@ -49,7 +50,10 @@ export default function SellPage() {
                 { name: "type", label: "Тип недвижимости", type: "select", options: PROPERTY_TYPES.map((t) => t.label), required: true },
                 { name: "district", label: "Район", type: "select", options: [...DISTRICTS] , required: true },
                 { name: "address", label: "Адрес", placeholder: "Улица, дом или микрорайон" },
-                { name: "rooms", label: "Количество комнат", type: "number" },
+                { name: "rooms", label: "Количество комнат", type: "select", options: ROOM_OPTIONS.map((r) => r.label) },
+                { name: "floor", label: "Этаж", placeholder: "Например, 5 из 9" },
+                { name: "series", label: "Серия дома", type: "select", options: [...SERIES] },
+                { name: "condition", label: "Ремонт", type: "select", options: [...REPAIRS] },
                 { name: "area", label: "Площадь, м²", type: "number", required: true },
                 { name: "price", label: "Желаемая цена, $", type: "number" },
               ]}

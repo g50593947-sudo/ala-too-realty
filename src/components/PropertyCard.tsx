@@ -10,14 +10,16 @@ import { AreaIcon, BedIcon, PhoneIcon, PinIcon, StairsIcon, WhatsAppIcon } from 
 export function PropertyMeta({ p, className = "" }: { p: PropertyView; className?: string }) {
   return (
     <ul className={`flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-graphite-600 ${className}`}>
-      {p.rooms ? (
+      {p.rooms !== null ? (
         <li className="inline-flex items-center gap-1.5"><BedIcon className="h-4 w-4 text-gold-600" />{roomsLabel(p.rooms)}</li>
       ) : null}
       <li className="inline-flex items-center gap-1.5">
         <AreaIcon className="h-4 w-4 text-gold-600" />
         {p.type === "land" ? `${formatNumber(p.landArea ?? p.area / 100, 1)} сот.` : `${formatNumber(p.area, 1)} м²`}
       </li>
-      {p.floor ? (
+      {p.floorType && !p.floor ? (
+        <li className="inline-flex items-center gap-1.5"><StairsIcon className="h-4 w-4 text-gold-600" />{p.floorType}</li>
+      ) : p.floor ? (
         <li className="inline-flex items-center gap-1.5"><StairsIcon className="h-4 w-4 text-gold-600" />{p.floor}{p.floorsTotal ? ` / ${p.floorsTotal}` : ""} эт.</li>
       ) : p.floorsTotal && p.type === "house" ? (
         <li className="inline-flex items-center gap-1.5"><StairsIcon className="h-4 w-4 text-gold-600" />{p.floorsTotal} эт.</li>

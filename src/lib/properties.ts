@@ -2,6 +2,7 @@ import "server-only";
 import type { Prisma, Property, Agent } from "@prisma/client";
 import { prisma } from "./prisma";
 import { typeBySlug } from "./site";
+import { TOP_FLOOR, type Facets } from "./options";
 
 export type PropertyView = Omit<Property, "features" | "images"> & {
   features: string[];
@@ -25,8 +26,17 @@ export function toView<T extends Property & { agent?: Agent | null }>(p: T): Pro
 export type CatalogParams = {
   q?: string;
   tip?: string;
-  rayon?: string;
-  komnaty?: string;
+  /** В этих фильтрах можно выбрать несколько вариантов */
+  rayon?: string[];
+  komnaty?: string[];
+  etazh?: string[];
+  klass?: string[];
+  seriya?: string[];
+  remont?: string[];
+  nePervyy?: string;
+  nePosledniy?: string;
+  etazheyOt?: string;
+  etazheyDo?: string;
   cenaOt?: string;
   cenaDo?: string;
   ploshchadOt?: string;
@@ -44,13 +54,27 @@ export async function searchProperties(params: CatalogParams) {
   const where: Prisma.PropertyWhereInput = { status: "active" };
   const type = typeBySlug(params.tip);
   if (type) where.type = type.value;
-  if (params.rayon) where.district = params.rayon;
+  if (params.rayon?.length) where.district = { in: params.rayon };
+  if (params.klass?.length) where.housingClass = { in: params.klass };
+  if (params.seriya?.length) where.series = { in: params.seriya };
+  if (params.remont?.length) where.condition = { in: params.remont };
 
-  if (params.komnaty) {
-    const r = Number(params.komnaty);
-    if (r >= 4) where.rooms = { gte: 4 };
-    else if (r > 0) where.rooms = r;
+  const and: Prisma.PropertyWhereInput[] = [];
+  const rooms = (params.komnaty ?? []).map(Number).filter((n) => Number.isInteger(n) && n >= 0);
+  if (rooms.length) and.push({ OR: rooms.map((r) => ({ rooms: r >= 6 ? { gte: 6 } : r })) });
+  if (params.etazh?.length) {
+    and.push({
+      OR: params.etazh.map((v) => {
+        const n = Number(v);
+        return Number.isInteger(n) ? { floor: n >= TOP_FLOOR ? { gte: TOP_FLOOR } : n } : { floorType: v };
+      }),
+    });
   }
+  if (and.length) where.AND = and;
+
+  const floorsFrom = num(params.etazheyOt);
+  const floorsTo = num(params.etazheyDo);
+  if (floorsFrom !== undefined || floorsTo !== undefined) where.floorsTotal = { gte: floorsFrom, lte: floorsTo };
 
   const priceFrom = num(params.cenaOt);
   const priceTo = num(params.cenaDo);
@@ -71,16 +95,42 @@ export async function searchProperties(params: CatalogParams) {
 
   let items = (await prisma.property.findMany({ where, orderBy })).map(toView);
 
+  const top = (p: PropertyView) => p.floorType === "Пентхаус" || p.floorType === "Мансарда";
+  if (params.nePervyy) items = items.filter((p) => p.floorType !== "Цокольный" && (top(p) || (p.floor ?? 0) > 1));
+  if (params.nePosledniy) items = items.filter((p) => !top(p) && p.floor !== null && p.floorsTotal !== null && p.floor < p.floorsTotal);
+
   // Полнотекстовый поиск выполняем в приложении: SQLite не умеет регистронезависимо сравнивать кириллицу
   const q = params.q?.trim().toLowerCase();
   if (q) {
     const words = q.split(/\s+/).filter(Boolean);
     items = items.filter((p) => {
-      const hay = [p.title, p.district, p.address, p.description, p.complex ?? "", ...p.features].join(" ").toLowerCase();
+      const hay = [p.title, p.district, p.address, p.description, p.complex ?? "", p.series ?? "", p.condition ?? "", p.housingClass ?? "", ...p.features].join(" ").toLowerCase();
       return words.every((w) => hay.includes(w));
     });
   }
   return items;
+}
+
+/** Количество активных объектов по каждому варианту фильтра (с учётом выбранного типа) */
+export async function getFacets(tip?: string): Promise<Facets> {
+  const rows = await prisma.property.findMany({
+    where: { status: "active", type: typeBySlug(tip)?.value },
+    select: { district: true, rooms: true, floor: true, floorType: true, housingClass: true, series: true, condition: true },
+  });
+  const f: Facets = { rayon: {}, komnaty: {}, etazh: {}, klass: {}, seriya: {}, remont: {} };
+  const add = (k: keyof Facets, v: string | number | null) => {
+    if (v !== null) f[k][v] = (f[k][v] ?? 0) + 1;
+  };
+  for (const r of rows) {
+    add("rayon", r.district);
+    add("komnaty", r.rooms === null ? null : Math.min(r.rooms, 6));
+    add("etazh", r.floor === null ? null : Math.min(r.floor, TOP_FLOOR));
+    add("etazh", r.floorType);
+    add("klass", r.housingClass);
+    add("seriya", r.series);
+    add("remont", r.condition);
+  }
+  return f;
 }
 
 export async function getFeatured(limit = 6) {
