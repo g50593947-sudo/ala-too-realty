@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Политика конфиденц�
 export default function PolicyPage() {
   return (
     <div className="pb-24 pt-[112px]">
-      <article className="container max-w-3xl space-y-5 leading-relaxed text-graphite-700">
+      <article className="stagger container max-w-3xl space-y-5 leading-relaxed text-graphite-700">
         <h1 className="font-serif text-5xl font-medium text-graphite-950">Политика конфиденциальности</h1>
         <p className="text-sm text-graphite-500">Шаблон политики для демонстрационного сайта. Перед запуском согласуйте текст с юристом.</p>
         <h2 className="pt-4 font-serif text-2xl text-graphite-950">1. Какие данные мы собираем</h2>
@@ -15,8 +15,9 @@ export default function PolicyPage() {
         <p>Только для связи с вами по заявке: консультации, подбора, записи на просмотр или продажи недвижимости. Мы не передаём данные третьим лицам без вашего согласия, за исключением случаев, предусмотренных законодательством Кыргызской Республики.</p>
         <h2 className="pt-4 font-serif text-2xl text-graphite-950">3. Хранение данных</h2>
         <p>Заявки хранятся в защищённой базе данных агентства и доступны только сотрудникам. Список избранных объектов хранится в вашем браузере и не передаётся на сервер.</p>
+        <p>При голосовом поиске речь превращает в текст служба вашего браузера, например Google или Apple. Мы получаем только текст запроса, аудиозапись сайт не сохраняет.</p>
         <h2 className="pt-4 font-serif text-2xl text-graphite-950">4. Ваши права</h2>
-        <p>Вы можете запросить изменение или удаление своих данных, написав на <a className="text-gold-700 underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+        <p>Вы можете запросить изменение или удаление своих данных, написав на <a className="text-brand-700 underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
       </article>
     </div>
   );

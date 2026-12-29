@@ -8,6 +8,8 @@ import { BishkekScene } from "@/components/bishkek/BishkekScene";
 import { CategoryCards } from "@/components/CategoryCards";
 import { CountUp } from "@/components/CountUp";
 import { DistrictTicker } from "@/components/DistrictTicker";
+import { HomeStory } from "@/components/HomeStory";
+import { Tunduk } from "@/components/Tunduk";
 import { HeroSearch } from "@/components/HeroSearch";
 import { PropertyCard } from "@/components/PropertyCard";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -45,15 +47,15 @@ export default async function HomePage() {
         <BishkekScene />
         <div className="container">
           <div className="max-w-3xl">
-            <p className="eyebrow animate-fade-up !text-gold-300">Недвижимость в Бишкеке</p>
+            <p className="eyebrow animate-fade-up !text-sun">Недвижимость в Бишкеке</p>
             <h1 className="mt-4 animate-fade-up font-serif text-[44px] font-medium leading-[1.02] tracking-tight [animation-delay:120ms] [text-shadow:0_2px_24px_rgba(10,14,30,.35)] sm:text-6xl lg:text-[80px]">
-              Найдём место, которое вы назовёте <em className="font-medium not-italic text-gold-300">домом</em>
+              Найдём место, которое вы назовёте <em className="font-medium not-italic text-sun">домом</em>
             </h1>
             <p className="mt-5 max-w-xl animate-fade-up text-[17px] leading-relaxed text-white/90 [animation-delay:240ms] md:text-lg">
               Продажа и аренда квартир, домов и новостроек. Проверяем документы и ведём сделку до ключей.
             </p>
             <div className="mt-7 flex animate-fade-up flex-wrap gap-3 [animation-delay:360ms]">
-              <Link href="/katalog" className="btn-gold max-sm:!px-5">Смотреть каталог <ArrowIcon className="h-4 w-4" /></Link>
+              <Link href="/katalog" className="btn-brand max-sm:!px-5">Смотреть каталог <ArrowIcon className="h-4 w-4" /></Link>
               <Link href="/podbor" className="btn-ghost-light max-sm:!px-5"><span>Подобрать<span className="max-sm:hidden"> под мои задачи</span></span></Link>
             </div>
           </div>
@@ -91,8 +93,11 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <HomeStory />
+
       {/* Новостройки */}
-      <section className="bg-graphite-950 py-20 text-milk-50 md:py-28">
+      <section className="aurora bg-graphite-950 py-20 text-mist-50 md:py-28">
+        <Tunduk className="absolute -right-40 -top-40 -z-10 h-[560px] w-[560px] text-brand-400/15" />
         <div className="container">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <Reveal>
@@ -102,14 +107,14 @@ export default async function HomePage() {
                 title="Квартиры в новых ЖК от надёжных застройщиков"
                 text="Проверяем разрешительную документацию, темпы строительства и репутацию застройщика. Помогаем получить рассрочку без переплат и скидку при полной оплате."
               />
-              <ul className="mt-8 grid gap-3 text-milk-100/80 sm:grid-cols-2">
+              <ul className="mt-8 grid gap-3 text-mist-100/80 sm:grid-cols-2">
                 {["Рассрочка до 24 месяцев", "Проверка разрешений на строительство", "Подбор планировки и этажа", "Контроль сдачи и приёмки"].map((x) => (
-                  <li key={x} className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-gold-400" />{x}</li>
+                  <li key={x} className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-brand-400" />{x}</li>
                 ))}
               </ul>
-              <Link href="/katalog/novostroyki" className="btn-gold mt-10">Все новостройки <ArrowIcon className="h-4 w-4" /></Link>
+              <Link href="/katalog/novostroyki" className="btn-brand mt-10">Все новостройки <ArrowIcon className="h-4 w-4" /></Link>
             </Reveal>
-            <Reveal delay={150}>
+            <Reveal delay={150} from="right">
               <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
                 <Image src={IMG.city} alt="Современный жилой комплекс" fill sizes="(max-width: 1024px) 100vw, 55vw" className="animate-drift object-cover" />
               </div>
@@ -118,17 +123,17 @@ export default async function HomePage() {
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {newbuilds.map((p, i) => (
               <Reveal key={p.id} delay={i * 120}>
-                <Link href={`/obekty/${p.slug}`} className="group block overflow-hidden rounded-3xl border border-white/10 bg-white/5 transition duration-500 hover:-translate-y-1.5 hover:border-gold-500/60 hover:bg-white/10">
+                <Link data-tilt href={`/obekty/${p.slug}`} className="group block overflow-hidden rounded-3xl border border-white/10 bg-white/5 transition duration-500 hover:-translate-y-1.5 hover:border-brand-500/60 hover:bg-white/10">
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Image src={p.images[0]} alt={p.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition duration-700 group-hover:scale-105" />
                     {p.isDemo && <span className="absolute left-3 top-3 rounded-full bg-graphite-950/75 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider">Демо</span>}
                   </div>
                   <div className="p-5">
-                    <p className="text-sm text-gold-400">{p.complex}</p>
+                    <p className="text-sm text-brand-400">{p.complex}</p>
                     <h3 className="mt-1 font-semibold">{p.title}</h3>
                     <div className="mt-4 flex items-end justify-between gap-3">
-                      <Price p={p} className="font-serif text-2xl text-milk-50" secondaryClassName="!text-milk-100/50" />
-                      <span className="text-right text-sm text-milk-100/60">Сдача:<br />{p.completion}</span>
+                      <Price p={p} className="font-serif text-2xl text-mist-50" secondaryClassName="!text-mist-100/50" />
+                      <span className="text-right text-sm text-mist-100/60">Сдача:<br />{p.completion}</span>
                     </div>
                   </div>
                 </Link>
@@ -145,9 +150,9 @@ export default async function HomePage() {
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((s, i) => (
               <Reveal key={s.title} delay={(i % 3) * 100}>
-                <div className="group relative h-full overflow-hidden rounded-3xl border border-graphite-900/5 bg-white p-8 transition duration-500 before:absolute before:inset-x-0 before:bottom-0 before:h-1 before:origin-left before:scale-x-0 before:bg-gold-500 before:transition-transform before:duration-500 hover:-translate-y-1.5 hover:shadow-lift hover:before:scale-x-100">
-                  <div className="grid h-14 w-14 place-items-center rounded-2xl bg-milk-100 text-gold-600 transition duration-500 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-gold-500 group-hover:text-graphite-950">
-                    <ServiceIcon name={s.icon} className="h-7 w-7" />
+                <div data-tilt className="group relative h-full overflow-hidden rounded-3xl border border-graphite-900/5 bg-white p-8 transition duration-500 before:absolute before:inset-x-0 before:bottom-0 before:h-1 before:origin-left before:scale-x-0 before:bg-brand-500 before:transition-transform before:duration-500 hover:-translate-y-1.5 hover:shadow-lift hover:before:scale-x-100">
+                  <div className="grid h-14 w-14 place-items-center rounded-2xl bg-mist-100 text-brand-600 transition duration-500 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-brand-500 group-hover:text-white">
+                    <ServiceIcon name={s.icon} className="draw h-7 w-7" />
                   </div>
                   <h3 className="mt-6 font-serif text-2xl font-semibold">{s.title}</h3>
                   <p className="mt-3 leading-relaxed text-graphite-600">{s.text}</p>
@@ -166,30 +171,31 @@ export default async function HomePage() {
       <section id="preimushchestva" className="relative isolate overflow-hidden py-20 md:py-28">
         <Image src={IMG.mountains} alt="Горный хребет" fill sizes="100vw" className="-z-10 animate-drift object-cover" />
         <div className="absolute inset-0 -z-10 bg-graphite-950/80" />
-        <div className="container text-milk-50">
+        <Tunduk className="absolute -left-48 top-1/3 -z-10 h-[620px] w-[620px] text-sun/15" />
+        <div className="container text-mist-50">
           <div className="grid gap-14 lg:grid-cols-2">
             <SectionHeading light eyebrow="Почему мы" title="Работаем так, как хотели бы, чтобы работали с нами" />
             <div className="grid grid-cols-2 gap-8">
               {ADVANTAGES.map((a) => (
-                <div key={a.label} className="border-l border-gold-500/50 pl-5">
-                  <p className="font-serif text-4xl font-medium text-gold-300 md:text-5xl"><CountUp value={a.value} /></p>
-                  <p className="mt-2 text-sm text-milk-100/70">{a.label}</p>
-                </div>
+                <Reveal key={a.label} from="left" className="border-l border-brand-500/50 pl-5">
+                  <p className="font-serif text-4xl font-medium text-brand-300 md:text-5xl"><CountUp value={a.value} /></p>
+                  <p className="mt-2 text-sm text-mist-100/70">{a.label}</p>
+                </Reveal>
               ))}
             </div>
           </div>
           <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {WHY_US.map((w, i) => (
               <Reveal key={w.title} delay={i * 100}>
-                <div className="h-full rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur transition duration-500 hover:-translate-y-1.5 hover:border-gold-500/60 hover:bg-white/10">
-                  <span className="font-serif text-lg text-gold-400">0{i + 1}</span>
+                <div className="h-full rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur transition duration-500 hover:-translate-y-1.5 hover:border-brand-500/60 hover:bg-white/10">
+                  <span className="font-serif text-lg text-brand-400">0{i + 1}</span>
                   <h3 className="mt-3 text-lg font-semibold">{w.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-milk-100/70">{w.text}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-mist-100/70">{w.text}</p>
                 </div>
               </Reveal>
             ))}
           </div>
-          <p className="mt-8 text-xs text-milk-100/40">Показатели приведены для демонстрации и заменяются реальными данными агентства.</p>
+          <p className="mt-8 text-xs text-mist-100/40">Показатели приведены для демонстрации и заменяются реальными данными агентства.</p>
         </div>
       </section>
 
@@ -207,17 +213,17 @@ export default async function HomePage() {
       </section>
 
       {/* Отзывы */}
-      <section id="otzyvy" className="bg-milk-100 py-20 md:py-28">
+      <section id="otzyvy" className="bg-mist-100 py-20 md:py-28">
         <div className="container">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <SectionHeading eyebrow="Отзывы" title="Что говорят клиенты" />
-            <span className="inline-flex w-fit rounded-full border border-gold-600/40 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-700">Демонстрационные отзывы</span>
+            <span className="inline-flex w-fit rounded-full border border-brand-600/40 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-700">Демонстрационные отзывы</span>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {REVIEWS.map((r, i) => (
               <Reveal key={r.name} delay={i * 120}>
                 <figure className="flex h-full flex-col rounded-3xl bg-white p-8 shadow-card transition duration-500 hover:-translate-y-1.5 hover:shadow-lift">
-                  <div className="flex gap-1 text-gold-500" aria-label={`Оценка ${r.rating} из 5`}>
+                  <div className="flex gap-1 text-sun" aria-label={`Оценка ${r.rating} из 5`}>
                     {Array.from({ length: r.rating }).map((_, k) => <StarIcon key={k} className="h-4 w-4" />)}
                   </div>
                   <blockquote className="mt-5 flex-1 font-serif text-xl leading-relaxed text-graphite-800">«{r.text}»</blockquote>
@@ -236,9 +242,9 @@ export default async function HomePage() {
       <section id="ipoteka" className="py-20 md:py-28">
         <div className="container">
           <SectionHeading eyebrow="Ипотечный калькулятор" title="Рассчитайте ежемесячный платёж" text="Подберите взнос, ставку и срок — расчёт обновляется мгновенно." />
-          <div className="mt-12 rounded-3xl bg-white p-6 shadow-card md:p-10">
+          <Reveal from="zoom"><div className="mt-12 rounded-3xl bg-white p-6 shadow-card md:p-10">
             <MortgageCalculator defaultPrice={90000} />
-          </div>
+          </div></Reveal>
         </div>
       </section>
 
@@ -249,7 +255,7 @@ export default async function HomePage() {
             <SectionHeading eyebrow="Вопросы и ответы" title="Часто задаваемые вопросы" text="Не нашли ответ? Задайте вопрос риелтору — ответим в течение рабочего дня." />
             <Link href="/kontakty#forma" className="btn-dark mt-8">Задать вопрос</Link>
           </div>
-          <FaqList items={FAQ} />
+          <Reveal from="right"><FaqList items={FAQ} /></Reveal>
         </div>
       </section>
 

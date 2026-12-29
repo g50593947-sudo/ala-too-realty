@@ -16,7 +16,7 @@ export function Price({ p, className = "", secondaryClassName = "", showSecondar
   const other = currency === "USD" ? "KGS" : "USD";
   return (
     <span className="inline-flex flex-col">
-      <span className={className}>{objectPrice(p, currency)}</span>
+      <span key={currency} className={`${currencyChosen ? "animate-drop" : ""} ${className}`}>{objectPrice(p, currency)}</span>
       {showSecondary && <span className={`text-sm text-graphite-500 ${secondaryClassName}`}>{other === "KGS" && p.priceKgs ? "" : "≈ "}{objectPrice(p, other, false)}</span>}
     </span>
   );
@@ -32,7 +32,7 @@ export function CurrencyToggle({ className = "" }: { className?: string }) {
           type="button"
           onClick={() => setCurrency(c)}
           aria-pressed={currency === c}
-          className={`rounded-full px-3 py-1.5 transition ${currency === c ? "bg-gold-500 text-graphite-950" : "opacity-70 hover:opacity-100"}`}
+          className={`rounded-full px-3 py-1.5 transition ${currency === c ? "bg-brand-500 text-white" : "opacity-70 hover:opacity-100"}`}
         >
           {c === "USD" ? "$" : "сом"}
         </button>

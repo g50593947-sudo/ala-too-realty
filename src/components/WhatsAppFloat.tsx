@@ -16,7 +16,7 @@ export function WhatsAppFloat() {
       className={`group fixed bottom-5 right-5 z-40 flex ${hasOwnBar ? "max-lg:hidden" : ""} items-center gap-2 rounded-full bg-[#25D366] p-3.5 text-white shadow-soft transition hover:scale-105 md:bottom-7 md:right-7`}
     >
       <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-[#25D366]/40 [animation-duration:2.5s]" />
-      <WhatsAppIcon className="h-7 w-7" />
+      <WhatsAppIcon className="h-7 w-7 transition duration-500 group-hover:rotate-[14deg] group-hover:scale-110" />
       <span className="hidden max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold transition-all duration-300 group-hover:max-w-[160px] group-hover:pr-1 md:inline">
         Написать нам
       </span>

@@ -15,8 +15,8 @@ export function LoginForm() {
         <label htmlFor="password" className="mb-1.5 block text-sm font-medium">Пароль</label>
         <input id="password" name="password" type="password" required autoComplete="current-password" className="field" />
       </div>
-      {state.error && <p role="alert" className="text-sm text-red-600">{state.error}</p>}
-      <button type="submit" disabled={pending} className="btn-dark w-full">{pending ? "Проверяем…" : "Войти"}</button>
+      {state.error && <p role="alert" className="animate-shake text-sm text-red-600">{state.error}</p>}
+      <button type="submit" disabled={pending} className="btn-brand w-full">{pending ? "Проверяем…" : "Войти"}</button>
     </form>
   );
 }

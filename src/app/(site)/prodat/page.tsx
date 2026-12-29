@@ -20,7 +20,7 @@ const benefits = [
 export default function SellPage() {
   return (
     <div className="pb-24 pt-[112px]">
-      <div className="container grid gap-12 lg:grid-cols-[1fr_1.1fr]">
+      <div className="stagger container grid gap-12 lg:grid-cols-[1fr_1.1fr]">
         <div>
           <p className="eyebrow">Собственникам</p>
           <h1 className="mt-3 font-serif text-5xl font-medium leading-tight md:text-6xl">Продать или сдать недвижимость</h1>
@@ -31,7 +31,7 @@ export default function SellPage() {
           <ul className="mt-8 space-y-5">
             {benefits.map(([t, d]) => (
               <li key={t} className="flex gap-4">
-                <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-gold-500" />
+                <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-brand-500" />
                 <span><strong className="block">{t}</strong><span className="text-graphite-600">{d}</span></span>
               </li>
             ))}

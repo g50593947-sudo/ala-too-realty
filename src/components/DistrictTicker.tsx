@@ -11,10 +11,10 @@ export function DistrictTicker({ items }: { items: { district: string; count: nu
           <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0">
             {row.map((d, i) => (
               <li key={i} aria-hidden={i >= items.length || undefined} className="flex items-center">
-                <Link href={`/katalog?${new URLSearchParams({ rayon: d.district })}`} tabIndex={copy || i >= items.length ? -1 : undefined} prefetch={false} className="whitespace-nowrap px-6 font-serif text-2xl text-graphite-700 transition hover:text-gold-600">
-                  {d.district} <sup className="font-sans text-xs font-semibold text-gold-600">{d.count}</sup>
+                <Link href={`/katalog?${new URLSearchParams({ rayon: d.district })}`} tabIndex={copy || i >= items.length ? -1 : undefined} prefetch={false} className="whitespace-nowrap px-6 font-serif text-2xl text-graphite-700 transition hover:text-brand-600">
+                  {d.district} <sup className="font-sans text-xs font-semibold text-brand-600">{d.count}</sup>
                 </Link>
-                <span aria-hidden className="h-1.5 w-1.5 rotate-45 bg-gold-400" />
+                <span aria-hidden className="h-1.5 w-1.5 rotate-45 bg-brand-400" />
               </li>
             ))}
           </ul>

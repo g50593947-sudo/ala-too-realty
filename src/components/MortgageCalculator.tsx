@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { formatPrice } from "@/lib/format";
 import { useApp } from "./Providers";
@@ -31,10 +31,34 @@ function Slider({ id, label, value, min, max, step, onChange, display }: {
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         className="range mt-3 w-full"
-        style={{ background: `linear-gradient(to right, #C29D5F ${pct}%, #E6DDCC ${pct}%)` }}
+        style={{ background: `linear-gradient(to right, #2F62F2 ${pct}%, #DCE6FA ${pct}%)` }}
       />
     </div>
   );
+}
+
+/** Плавно ведёт число к новому значению, пока двигают ползунок */
+function useTween(target: number) {
+  const [v, setV] = useState(target);
+  const cur = useRef(target);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setV((cur.current = target));
+      return;
+    }
+    const from = cur.current;
+    let raf = 0;
+    let start = 0;
+    const tick = (t: number) => {
+      start ||= t;
+      const k = Math.min(1, (t - start) / 350);
+      setV((cur.current = from + (target - from) * (1 - (1 - k) ** 3)));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target]);
+  return v;
 }
 
 export function MortgageCalculator({ defaultPrice = 90000, compact = false }: { defaultPrice?: number; compact?: boolean }) {
@@ -53,6 +77,7 @@ export function MortgageCalculator({ defaultPrice = 90000, compact = false }: { 
     return { monthly, loan, total, overpay: total - loan };
   }, [price, downPct, rate, years]);
 
+  const shownMonthly = useTween(monthly);
   const fmt = (usd: number) => formatPrice(Math.round(usd), currency);
   const maxPrice = Math.max(1_000_000, defaultPrice * 2);
 
@@ -77,19 +102,20 @@ export function MortgageCalculator({ defaultPrice = 90000, compact = false }: { 
         <Slider id="mc-years" label="Срок кредита" value={years} min={1} max={25} step={1} onChange={setYears} display={`${years} ${years % 10 === 1 && years !== 11 ? "год" : years % 10 >= 2 && years % 10 <= 4 && (years < 10 || years > 20) ? "года" : "лет"}`} />
       </div>
 
-      <div className="flex flex-col justify-between rounded-2xl bg-graphite-950 p-7 text-milk-50">
+      <div className="flex flex-col justify-between aurora rounded-3xl bg-graphite-950 p-7 text-mist-50">
         <div>
-          <p className="text-sm text-milk-100/60">Ежемесячный платёж</p>
-          <p className="mt-1 font-serif text-5xl font-medium text-gold-400" aria-live="polite">{fmt(monthly)}</p>
+          <p className="text-sm text-mist-100/60">Ежемесячный платёж</p>
+          <p className="mt-1 font-serif text-5xl font-medium text-brand-400" ><span aria-hidden className="tabular-nums">{fmt(shownMonthly)}</span><span className="sr-only" aria-live="polite">{fmt(monthly)}</span></p>
+          <div aria-hidden className="mt-5 flex h-2.5 gap-1 overflow-hidden rounded-full"><span className="rounded-full bg-brand-500 transition-[width] duration-500" style={{ width: `${(loan / total) * 100}%` }} /><span className="flex-1 rounded-full bg-sun" /></div>
           <dl className="mt-7 space-y-3 text-sm">
-            <div className="flex justify-between gap-4 border-b border-white/10 pb-3"><dt className="text-milk-100/60">Сумма кредита</dt><dd className="font-semibold">{fmt(loan)}</dd></div>
-            <div className="flex justify-between gap-4 border-b border-white/10 pb-3"><dt className="text-milk-100/60">Переплата по процентам</dt><dd className="font-semibold">{fmt(overpay)}</dd></div>
-            <div className="flex justify-between gap-4"><dt className="text-milk-100/60">Общая сумма выплат</dt><dd className="font-semibold">{fmt(total)}</dd></div>
+            <div className="flex justify-between gap-4 border-b border-white/10 pb-3"><dt className="text-mist-100/60"><i className="mr-2 inline-block h-2 w-2 rounded-full bg-brand-500" />Сумма кредита</dt><dd className="font-semibold">{fmt(loan)}</dd></div>
+            <div className="flex justify-between gap-4 border-b border-white/10 pb-3"><dt className="text-mist-100/60"><i className="mr-2 inline-block h-2 w-2 rounded-full bg-sun" />Переплата по процентам</dt><dd className="font-semibold">{fmt(overpay)}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-mist-100/60">Общая сумма выплат</dt><dd className="font-semibold">{fmt(total)}</dd></div>
           </dl>
         </div>
         <div className="mt-8">
-          <Link href="/kontakty#forma" className="btn-gold w-full">Получить консультацию по ипотеке</Link>
-          <p className="mt-3 text-xs leading-relaxed text-milk-100/50">Расчёт предварительный, аннуитетный платёж. Точные условия зависят от банка и вашей кредитной истории.</p>
+          <Link href="/kontakty#forma" className="btn-brand w-full">Получить консультацию по ипотеке</Link>
+          <p className="mt-3 text-xs leading-relaxed text-mist-100/50">Расчёт предварительный, аннуитетный платёж. Точные условия зависят от банка и вашей кредитной истории.</p>
         </div>
       </div>
     </div>

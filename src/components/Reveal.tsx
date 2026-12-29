@@ -2,8 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Плавное появление блока при прокрутке */
-export function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+const FROM = {
+  up: "translate-y-8",
+  left: "-translate-x-10",
+  right: "translate-x-10",
+  zoom: "scale-90",
+};
+
+/** Плавное появление блока при прокрутке. Внутри работают .words, .draw и .settle */
+export function Reveal({ children, className = "", delay = 0, from = "up" }: { children: React.ReactNode; className?: string; delay?: number; from?: keyof typeof FROM }) {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
 
@@ -30,8 +37,9 @@ export function Reveal({ children, className = "", delay = 0 }: { children: Reac
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-[900ms] ease-[cubic-bezier(.2,.7,.2,1)] ${shown ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"} ${className}`}
+      data-shown={shown}
+      style={{ transitionDelay: `${delay}ms`, ["--rd" as string]: `${delay}ms` }}
+      className={`transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(.2,.7,.2,1)] ${shown ? "opacity-100" : `${FROM[from]} opacity-0`} ${className}`}
     >
       {children}
     </div>

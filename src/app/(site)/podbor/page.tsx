@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function PickPage() {
   return (
     <div className="pb-24 pt-[112px]">
-      <div className="container max-w-4xl">
+      <div className="stagger container max-w-4xl">
         <p className="eyebrow">Индивидуальный подбор</p>
         <h1 className="mt-3 font-serif text-5xl font-medium leading-tight md:text-6xl">Подобрать недвижимость</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-graphite-600">

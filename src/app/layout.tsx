@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/site";
+import { MotionFx } from "@/components/MotionFx";
 import { Providers } from "@/components/Providers";
 import { IMG } from "@/lib/images";
 
@@ -24,11 +25,11 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
-  icons: { icon: "/icon.svg" },
+  icons: { icon: "/icon.svg", apple: "/brand/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1B1C1F",
+  themeColor: "#0B1020",
   width: "device-width",
   initialScale: 1,
 };
@@ -51,12 +52,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ru" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <noscript>
-          <style>{`[class*="opacity-0"]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[class*="opacity-0"],.words>span{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
           Перейти к содержимому
         </a>
+        <MotionFx />
         <Providers>
           {children}
         </Providers>

@@ -1,6 +1,7 @@
 import { DISTRICTS } from "@/lib/site";
 import { ROOM_OPTIONS } from "@/lib/options";
 import { TypeOptions } from "./TypeOptions";
+import { VoiceSearch } from "./VoiceSearch";
 import { SearchIcon } from "./icons";
 
 /** Поиск на главном экране: обычная GET-форма, работает даже без JavaScript */
@@ -8,10 +9,13 @@ export function HeroSearch() {
   return (
     <form action="/katalog" method="get" role="search" aria-label="Поиск недвижимости" className="rounded-2xl bg-white/95 p-3 text-graphite-900 shadow-soft backdrop-blur md:rounded-full md:p-2">
       <div className="grid gap-2 md:grid-cols-[1.3fr_1fr_1fr_0.8fr_1fr_auto] md:items-center md:gap-0">
-        <label className="hero-field md:border-r">
-          <span className="hero-label">Поиск</span>
-          <input name="q" placeholder="ЖК, улица, район…" className="hero-input" />
-        </label>
+        <div className="flex items-center gap-2 pr-3 md:border-r md:border-graphite-900/10">
+          <label className="hero-field min-w-0 flex-1 md:!border-r-0">
+            <span className="hero-label">Поиск</span>
+            <input name="q" placeholder="ЖК, улица, район…" className="hero-input" />
+          </label>
+          <VoiceSearch />
+        </div>
         <label className="hero-field md:border-r">
           <span className="hero-label">Категория</span>
           <select name="tip" className="hero-input" defaultValue="">
@@ -43,7 +47,7 @@ export function HeroSearch() {
             </select>
           </span>
         </div>
-        <button type="submit" className="btn-gold h-14 md:ml-2 md:h-[58px] md:rounded-full md:px-7">
+        <button type="submit" className="btn-brand h-14 md:ml-2 md:h-[58px] md:rounded-full md:px-7">
           <SearchIcon className="h-5 w-5" /> Найти
         </button>
       </div>

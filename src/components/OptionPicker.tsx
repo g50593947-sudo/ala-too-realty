@@ -97,17 +97,17 @@ export function OptionPicker({ name, title, placeholder, options, defaultValue =
 
       {open && (
         <>
-          <div className="fixed inset-0 z-[60] bg-graphite-950/50 sm:hidden" onClick={close} aria-hidden />
+          <div className="fixed inset-0 z-[60] animate-fade bg-graphite-950/50 sm:hidden" onClick={close} aria-hidden />
           <div
             id={panelId}
             role="dialog"
             aria-label={title}
-            className={`fixed inset-x-0 bottom-0 z-[61] flex max-h-[80dvh] flex-col rounded-t-3xl bg-white shadow-soft sm:absolute sm:bottom-auto sm:top-full sm:z-30 sm:mt-2 sm:max-h-[420px] sm:w-full sm:min-w-[320px] sm:rounded-2xl sm:border sm:border-graphite-900/10 ${alignRight ? "sm:left-auto sm:right-0" : "sm:left-0 sm:right-auto"}`}
+            className={`fixed inset-x-0 bottom-0 z-[61] flex animate-sheet sm:animate-drop max-h-[80dvh] flex-col rounded-t-3xl bg-white shadow-soft sm:absolute sm:bottom-auto sm:top-full sm:z-30 sm:mt-2 sm:max-h-[420px] sm:w-full sm:min-w-[320px] sm:rounded-2xl sm:border sm:border-graphite-900/10 ${alignRight ? "sm:left-auto sm:right-0" : "sm:left-0 sm:right-auto"}`}
           >
             <div className="flex items-center justify-between gap-3 px-5 pb-2 pt-4">
               <p className="font-semibold">{title}</p>
               {!single && (
-                <button type="button" onClick={() => setSelected([])} disabled={!selected.length} className="py-1 text-sm font-semibold text-gold-700 disabled:opacity-40">Очистить</button>
+                <button type="button" onClick={() => setSelected([])} disabled={!selected.length} className="py-1 text-sm font-semibold text-brand-700 disabled:opacity-40">Очистить</button>
               )}
             </div>
             {options.length > 12 && !grid && (
@@ -139,7 +139,7 @@ export function OptionPicker({ name, title, placeholder, options, defaultValue =
                     type="button"
                     aria-pressed={on}
                     onClick={() => toggle(o.value)}
-                    className={`rounded-xl border px-2 py-2.5 text-sm font-medium transition ${o.label.length > 3 ? "col-span-2" : ""} ${on ? "border-graphite-900 bg-graphite-900 text-white" : "border-graphite-900/15 hover:border-gold-500"} ${dim ? "text-graphite-400" : ""}`}
+                    className={`rounded-xl border px-2 py-2.5 text-sm font-medium transition ${o.label.length > 3 ? "col-span-2" : ""} ${on ? "border-graphite-900 bg-graphite-900 text-white" : "border-graphite-900/15 hover:border-brand-500"} ${dim ? "text-graphite-400" : ""}`}
                   >
                     {o.label}
                   </button>
@@ -150,11 +150,11 @@ export function OptionPicker({ name, title, placeholder, options, defaultValue =
                     role={single ? "radio" : "checkbox"}
                     aria-checked={on}
                     onClick={() => toggle(o.value)}
-                    className="flex w-full items-center gap-3 rounded-xl px-2 py-3 text-left text-[15px] transition hover:bg-milk-100 sm:py-2 sm:text-sm"
+                    className="flex w-full items-center gap-3 rounded-xl px-2 py-3 text-left text-[15px] transition hover:bg-mist-100 sm:py-2 sm:text-sm"
                   >
                     <span className={`flex-1 ${dim ? "text-graphite-400" : ""}`}>{o.label}</span>
                     {counts && <span className="text-xs text-graphite-400">{n}</span>}
-                    <span aria-hidden className={`grid h-5 w-5 shrink-0 place-items-center border text-xs ${single ? "rounded-full" : "rounded-md"} ${on ? "border-gold-500 bg-gold-500 text-graphite-950" : "border-graphite-900/25"}`}>{on ? "✓" : ""}</span>
+                    <span aria-hidden className={`grid h-5 w-5 shrink-0 place-items-center border text-xs ${single ? "rounded-full" : "rounded-md"} ${on ? "border-brand-500 bg-brand-500 text-white" : "border-graphite-900/25"}`}>{on ? <span className="animate-pop">✓</span> : ""}</span>
                   </button>
                 );
               })}

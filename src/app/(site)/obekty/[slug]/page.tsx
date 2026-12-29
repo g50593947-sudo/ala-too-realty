@@ -87,27 +87,27 @@ export default async function PropertyPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="container">
         <nav aria-label="Хлебные крошки" className="text-sm text-graphite-500">
-          <Link href="/" className="hover:text-gold-700">Главная</Link><span className="mx-1.5">/</span>
-          <Link href="/katalog" className="hover:text-gold-700">Каталог</Link><span className="mx-1.5">/</span>
-          {type && <><Link href={`/katalog/${type.slug}`} className="hover:text-gold-700">{type.plural}</Link><span className="mx-1.5">/</span></>}
+          <Link href="/" className="hover:text-brand-700">Главная</Link><span className="mx-1.5">/</span>
+          <Link href="/katalog" className="hover:text-brand-700">Каталог</Link><span className="mx-1.5">/</span>
+          {type && <><Link href={`/katalog/${type.slug}`} className="hover:text-brand-700">{type.plural}</Link><span className="mx-1.5">/</span></>}
           <span className="text-graphite-700">{p.title}</span>
         </nav>
 
         <div className="mt-5 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <div className="flex flex-wrap gap-2">
-              <span className="rounded-full bg-milk-200 px-3 py-1 text-xs font-semibold">{type?.label}</span>
-              {p.status === "sold" && <span className="rounded-full bg-gold-500 px-3 py-1 text-xs font-semibold">{rent ? "Сдано" : "Продано"}</span>}
-              {p.isDemo && <span className="rounded-full bg-graphite-900 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-milk-50">Демонстрационное объявление</span>}
+              <span className="rounded-full bg-mist-200 px-3 py-1 text-xs font-semibold">{type?.label}</span>
+              {p.status === "sold" && <span className="rounded-full bg-brand-500 px-3 py-1 text-xs font-semibold">{rent ? "Сдано" : "Продано"}</span>}
+              {p.isDemo && <span className="rounded-full bg-graphite-900 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-mist-50">Демонстрационное объявление</span>}
             </div>
             <h1 className="mt-3 max-w-3xl font-serif text-4xl font-medium leading-tight md:text-5xl">{p.title}</h1>
-            <p className="mt-3 inline-flex items-center gap-1.5 text-graphite-600"><PinIcon className="h-5 w-5 text-gold-600" />{p.district}, {p.address}</p>
+            <p className="mt-3 inline-flex items-center gap-1.5 text-graphite-600"><PinIcon className="h-5 w-5 text-brand-600" />{p.district}, {p.address}</p>
             {/* На телефоне карточка с кнопками стоит внизу страницы, поэтому несколько номеров показываем и сверху */}
             {phones.length > 1 && (
               <div className="mt-4 grid justify-start gap-2 lg:hidden">
                 {phones.map(({ phone, href }) => (
                   <div key={href} className="flex gap-2">
-                    <a href={href} className="btn-outline !px-4 !py-2.5 text-sm"><PhoneIcon className="h-4 w-4 text-gold-600" />{phone}</a>
+                    <a href={href} className="btn-outline !px-4 !py-2.5 text-sm"><PhoneIcon className="h-4 w-4 text-brand-600" />{phone}</a>
                     <a href={whatsappLink(waText, phone)} target="_blank" rel="noopener noreferrer" aria-label={`Написать в WhatsApp на ${phone}`} className="btn-outline !px-4 !py-2.5 text-sm"><WhatsAppIcon className="h-5 w-5 text-[#1DA851]" />WhatsApp</a>
                   </div>
                 ))}
@@ -129,7 +129,7 @@ export default async function PropertyPage({ params }: Props) {
               </div>
               {p.features.length > 0 && (
                 <ul className="mt-6 flex flex-wrap gap-2">
-                  {p.features.map((f) => <li key={f} className="rounded-full border border-gold-500/40 bg-white px-3.5 py-1.5 text-sm">{f}</li>)}
+                  {p.features.map((f) => <li key={f} className="rounded-full border border-brand-500/40 bg-white px-3.5 py-1.5 text-sm">{f}</li>)}
                 </ul>
               )}
             </section></Reveal>
@@ -186,7 +186,7 @@ export default async function PropertyPage({ params }: Props) {
               {showM2 && <p className="mt-2 text-sm text-graphite-500">${formatNumber(Math.round(p.priceUsd / p.area))} за м²</p>}
               <div className="mt-6 grid gap-2">
                 {phones.map(({ phone, href }) => (
-                  <a key={href} href={href} className="btn-gold"><PhoneIcon className="h-4 w-4" />Позвонить {phone}</a>
+                  <a key={href} href={href} className="btn-brand"><PhoneIcon className="h-4 w-4" />Позвонить {phone}</a>
                 ))}
                 {phones.map(({ phone, href }) => (
                   <a key={href} href={whatsappLink(waText, phone)} target="_blank" rel="noopener noreferrer" className="btn-outline"><WhatsAppIcon className="h-5 w-5 text-[#1DA851]" />{phones.length > 1 ? `WhatsApp ${phone}` : "Написать в WhatsApp"}</a>
@@ -197,18 +197,18 @@ export default async function PropertyPage({ params }: Props) {
             </div>
 
             {agent && (
-              <div className="mt-5 rounded-2xl bg-graphite-950 p-6 text-milk-50">
-                <p className="text-xs uppercase tracking-wider text-gold-400">Риелтор объекта</p>
+              <div className="mt-5 rounded-2xl bg-graphite-950 p-6 text-mist-50">
+                <p className="text-xs uppercase tracking-wider text-brand-400">Риелтор объекта</p>
                 <div className="mt-4 flex items-center gap-4">
                   <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full">
                     <Image src={agent.photo} alt={agent.name} fill sizes="64px" className="object-cover" />
                   </div>
                   <div>
                     <p className="font-serif text-xl">{agent.name}</p>
-                    <p className="text-sm text-milk-100/60">{agent.role}</p>
+                    <p className="text-sm text-mist-100/60">{agent.role}</p>
                   </div>
                 </div>
-                <p className="mt-4 text-xs text-milk-100/40">Карточка риелтора — пример</p>
+                <p className="mt-4 text-xs text-mist-100/40">Карточка риелтора — пример</p>
               </div>
             )}
           </aside>
@@ -225,9 +225,9 @@ export default async function PropertyPage({ params }: Props) {
       </div>
 
       {/* Закреплённая панель связи на телефоне */}
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-3 border-t border-graphite-900/10 bg-milk-50/95 px-4 pt-3 backdrop-blur [padding-bottom:calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-3 border-t border-graphite-900/10 bg-mist-50/95 px-4 pt-3 backdrop-blur [padding-bottom:calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
         <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn-outline !px-3"><WhatsAppIcon className="h-5 w-5 text-[#1DA851]" />Написать</a>
-        <a href={SITE.phoneHref} className="btn-gold !px-3"><PhoneIcon className="h-4 w-4" />Позвонить</a>
+        <a href={SITE.phoneHref} className="btn-brand !px-3"><PhoneIcon className="h-4 w-4" />Позвонить</a>
       </div>
     </div>
   );

@@ -34,7 +34,7 @@ export function Header() {
     <>
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        overHero ? "bg-transparent text-white" : "border-b border-graphite-900/5 bg-milk-50/90 text-graphite-900 shadow-sm backdrop-blur-md"
+        overHero ? "bg-transparent text-white" : "border-b border-graphite-900/5 bg-mist-50/90 text-graphite-900 shadow-sm backdrop-blur-md"
       }`}
     >
       <div className="container flex h-[72px] items-center justify-between gap-4">
@@ -46,7 +46,7 @@ export function Header() {
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`nav-link ${isActive(item.href) ? "text-gold-500" : ""}`}
+              className={`nav-link ${isActive(item.href) ? "text-brand-500" : ""}`}
             >
               {item.label}
             </Link>
@@ -55,15 +55,15 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <CurrencyToggle className="hidden sm:inline-flex" />
-          <Link href="/izbrannoe" aria-label="Избранное" className="relative grid h-10 w-10 place-items-center rounded-full transition hover:text-gold-500">
+          <Link href="/izbrannoe" aria-label="Избранное" className="relative grid h-10 w-10 place-items-center rounded-full transition hover:text-brand-500">
             <HeartIcon className="h-[22px] w-[22px]" />
             {ready && favorites.length > 0 && (
-              <span key={favorites.length} className="absolute right-0.5 top-0.5 grid animate-pop h-[18px] min-w-[18px] place-items-center rounded-full bg-gold-500 px-1 text-[11px] font-bold text-graphite-950">
+              <span key={favorites.length} className="absolute right-0.5 top-0.5 grid animate-pop h-[18px] min-w-[18px] place-items-center rounded-full bg-brand-500 px-1 text-[11px] font-bold text-white">
                 {favorites.length}
               </span>
             )}
           </Link>
-          <a href={SITE.phoneHref} className="btn-gold hidden !py-2.5 md:inline-flex">
+          <a href={SITE.phoneHref} className="btn-brand hidden !py-2.5 md:inline-flex">
             <PhoneIcon className="h-4 w-4" /> Связаться
           </a>
           <button
@@ -83,7 +83,7 @@ export function Header() {
 
       <div
         id="mobile-menu"
-        className={`fixed inset-x-0 bottom-0 top-[72px] z-[45] bg-milk-50 text-graphite-900 transition-all duration-300 xl:hidden ${
+        className={`fixed inset-x-0 bottom-0 top-[72px] z-[45] bg-mist-50 text-graphite-900 transition-all duration-300 xl:hidden ${
           open ? "visible opacity-100" : "invisible -translate-y-2 opacity-0"
         }`}
       >
@@ -97,7 +97,7 @@ export function Header() {
             <span className="text-sm text-graphite-500">Валюта цен</span>
             <CurrencyToggle />
           </div>
-          <a href={SITE.phoneHref} className="btn-gold mt-6">
+          <a href={SITE.phoneHref} className="btn-brand mt-6">
             <PhoneIcon className="h-4 w-4" /> {SITE.phone}
           </a>
         </nav>

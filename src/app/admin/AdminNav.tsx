@@ -13,8 +13,12 @@ export function AdminNav({ newLeads, mobile = false }: { newLeads: number; mobil
     { href: "/admin/zayavki", label: "Заявки", icon: ChatIcon, on: path === "/admin/zayavki", badge: newLeads },
     { href: "/", label: mobile ? "Сайт" : "Открыть сайт", icon: AreaIcon, on: false, blank: true },
   ];
+  const at = items.findIndex((x) => x.on);
   return (
-    <nav aria-label="Меню админки" className={mobile ? "grid grid-cols-4" : "grid gap-1.5"}>
+    <nav aria-label="Меню админки" className={`relative grid ${mobile ? "grid-cols-4" : "gap-1.5"}`}>
+      {at >= 0 && (mobile
+        ? <span aria-hidden className="absolute -top-1.5 left-0 h-[3px] w-1/4 px-7 transition-transform duration-500 ease-out" style={{ transform: `translateX(${at * 100}%)` }}><span className="block h-full rounded-full bg-sun" /></span>
+        : <span aria-hidden className="absolute inset-x-0 top-0 h-12 rounded-2xl bg-brand-500 shadow-[0_10px_30px_-12px_rgba(47,98,242,.9)] transition-transform duration-500 ease-[cubic-bezier(.3,1.3,.5,1)]" style={{ transform: `translateY(${at * 54}px)` }} />)}
       {items.map(({ href, label, icon: Icon, on, badge, blank }) => (
         <Link
           key={href}
@@ -22,8 +26,8 @@ export function AdminNav({ newLeads, mobile = false }: { newLeads: number; mobil
           target={blank ? "_blank" : undefined}
           aria-current={on ? "page" : undefined}
           className={mobile
-            ? `relative flex flex-col items-center gap-1 rounded-2xl py-2 text-[11px] font-semibold transition duration-300 active:scale-90 ${on ? "text-gold-400" : "text-milk-100/60"}`
-            : `group relative flex items-center gap-3 rounded-2xl px-4 py-3 text-[15px] font-medium transition duration-300 ${on ? "bg-gold-500 text-graphite-950 shadow-[0_10px_30px_-12px_rgba(194,157,95,.9)]" : "text-milk-100/70 hover:translate-x-1 hover:bg-white/5 hover:text-white"}`}
+            ? `relative flex flex-col items-center gap-1 rounded-2xl py-2 text-[11px] font-semibold transition duration-300 active:scale-90 ${on ? "text-sun" : "text-mist-100/60"}`
+            : `group relative flex items-center gap-3 rounded-2xl h-12 px-4 text-[15px] font-medium transition duration-300 ${on ? "text-white" : "text-mist-100/70 hover:translate-x-1 hover:bg-white/5 hover:text-white"}`}
         >
           <Icon className="h-[22px] w-[22px] shrink-0" />
           {label}

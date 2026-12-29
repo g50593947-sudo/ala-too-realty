@@ -30,18 +30,18 @@ export default async function LeadsPage() {
           {leads.map((l, i) => {
             const details = l.details ? (JSON.parse(l.details) as Record<string, string>) : {};
             return (
-              <article key={l.id} style={{ animationDelay: `${Math.min(i, 10) * 50}ms` }} className={`card animate-fade-up border-l-4 transition duration-300 hover:shadow-soft ${l.status === "new" ? "border-red-500" : l.status === "done" ? "border-green-600" : "border-gold-500"}`}>
+              <article key={l.id} style={{ animationDelay: `${Math.min(i, 10) * 50}ms` }} className={`card animate-fade-up border-l-4 transition duration-300 hover:shadow-soft ${l.status === "new" ? "border-red-500" : l.status === "done" ? "border-green-600" : "border-brand-500"}`}>
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="rounded-full bg-graphite-900 px-2.5 py-1 font-semibold text-milk-50">{LEAD_KIND_LABELS[l.kind as LeadKind] ?? l.kind}</span>
+                      <span className="rounded-full bg-graphite-900 px-2.5 py-1 font-semibold text-mist-50">{LEAD_KIND_LABELS[l.kind as LeadKind] ?? l.kind}</span>
                       <span className="text-graphite-500">{formatDate(l.createdAt)}</span>
                     </div>
                     <h2 className="mt-2 text-lg font-semibold">{l.name}</h2>
                     <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-                      <a href={`tel:${l.phone.replace(/[^\d+]/g, "")}`} className="btn-gold !px-4 !py-2 text-sm"><PhoneIcon className="h-4 w-4" />{l.phone}</a>
+                      <a href={`tel:${l.phone.replace(/[^\d+]/g, "")}`} className="btn-brand !px-4 !py-2 text-sm"><PhoneIcon className="h-4 w-4" />{l.phone}</a>
                       <a href={whatsappLink(`Здравствуйте, ${l.name}! Вы оставляли заявку на сайте City Center.`, intlPhone(l.phone))} target="_blank" rel="noopener noreferrer" className="btn-outline !px-4 !py-2 text-sm"><WhatsAppIcon className="h-5 w-5 text-[#1DA851]" />WhatsApp</a>
-                      {l.email && <a href={`mailto:${l.email}`} className="text-gold-700 underline">{l.email}</a>}
+                      {l.email && <a href={`mailto:${l.email}`} className="text-brand-700 underline">{l.email}</a>}
                     </div>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">

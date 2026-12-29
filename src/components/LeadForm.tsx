@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { SuccessMark } from "./SuccessMark";
 import { leadSchema, type LeadKind } from "@/lib/validation";
 
 export type ExtraField = {
@@ -103,10 +104,10 @@ export function LeadForm({
   }
 
   const field = dark ? "field field-dark" : "field";
-  const label = `mb-1.5 block text-sm font-medium ${dark ? "text-milk-100/80" : "text-graphite-700"}`;
+  const label = `mb-1.5 block text-sm font-medium ${dark ? "text-mist-100/80" : "text-graphite-700"}`;
   const err = (k: string) =>
     errors[k] ? (
-      <p id={`${kind}-${k}-err`} className="mt-1.5 text-sm text-red-500">{errors[k]}</p>
+      <p id={`${kind}-${k}-err`} className="mt-1.5 animate-shake text-sm text-red-500">{errors[k]}</p>
     ) : null;
   const a11y = (k: string) => ({
     "aria-invalid": errors[k] ? ("true" as const) : ("false" as const),
@@ -115,11 +116,11 @@ export function LeadForm({
 
   if (state === "done") {
     return (
-      <div role="status" className={`rounded-2xl p-8 text-center ${dark ? "bg-white/5" : "bg-milk-100"}`}>
-        <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-gold-500 text-2xl text-graphite-950">✓</div>
-        <p className={`mt-4 font-serif text-2xl ${dark ? "text-milk-50" : "text-graphite-950"}`}>Заявка отправлена</p>
-        <p className={`mt-2 ${dark ? "text-milk-100/70" : "text-graphite-600"}`}>{successText}</p>
-        <button type="button" className="mt-6 text-sm font-semibold text-gold-600 hover:text-gold-500" onClick={() => setState("idle")}>
+      <div role="status" className={`animate-fade-up rounded-3xl p-8 text-center ${dark ? "bg-white/5" : "bg-mist-100"}`}>
+        <SuccessMark />
+        <p className={`mt-4 font-serif text-2xl ${dark ? "text-mist-50" : "text-graphite-950"}`}>Заявка отправлена</p>
+        <p className={`mt-2 ${dark ? "text-mist-100/70" : "text-graphite-600"}`}>{successText}</p>
+        <button type="button" className="mt-6 text-sm font-semibold text-brand-600 hover:text-brand-500" onClick={() => setState("idle")}>
           Отправить ещё одну заявку
         </button>
       </div>
@@ -184,20 +185,20 @@ export function LeadForm({
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
       <div className="sm:col-span-2">
-        <label className={`flex items-start gap-3 text-sm ${dark ? "text-milk-100/70" : "text-graphite-600"}`}>
-          <input type="checkbox" name="consent" className="mt-0.5 h-4 w-4 shrink-0 accent-gold-500" {...a11y("consent")} />
+        <label className={`flex items-start gap-3 text-sm ${dark ? "text-mist-100/70" : "text-graphite-600"}`}>
+          <input type="checkbox" name="consent" className="mt-0.5 h-4 w-4 shrink-0 accent-brand-500" {...a11y("consent")} />
           <span>
             Даю согласие на обработку персональных данных в соответствии с{" "}
-            <Link href="/politika" className="underline underline-offset-2 hover:text-gold-500">политикой конфиденциальности</Link>
+            <Link href="/politika" className="underline underline-offset-2 hover:text-brand-500">политикой конфиденциальности</Link>
           </span>
         </label>
         {err("consent")}
       </div>
 
-      {state === "error" && <p role="alert" className="text-sm text-red-500 sm:col-span-2">{serverMsg}</p>}
+      {state === "error" && <p role="alert" className="animate-shake text-sm text-red-500 sm:col-span-2">{serverMsg}</p>}
 
       <div className="sm:col-span-2">
-        <button type="submit" disabled={state === "sending"} className="btn-gold w-full sm:w-auto">
+        <button type="submit" disabled={state === "sending"} className="btn-brand w-full sm:w-auto">
           {state === "sending" ? "Отправляем…" : submitLabel}
         </button>
       </div>

@@ -4,14 +4,14 @@ import { useOptimistic, useTransition } from "react";
 import { updateLeadStatusAction } from "../actions";
 
 const STATUSES = { new: "Новая", in_progress: "В работе", done: "Завершена" } as const;
-const TONE: Record<string, string> = { new: "bg-red-500 text-white", in_progress: "bg-gold-500 text-graphite-950", done: "bg-green-600 text-white" };
+const TONE: Record<string, string> = { new: "bg-red-500 text-white", in_progress: "bg-brand-500 text-white", done: "bg-green-600 text-white" };
 
 /** Статус заявки меняется одним нажатием и сохраняется сразу */
 export function LeadStatus({ id, status }: { id: number; status: string }) {
   const [current, setCurrent] = useOptimistic(status);
   const [pending, start] = useTransition();
   return (
-    <div role="group" aria-label="Статус заявки" className={`flex rounded-full bg-milk-100 p-1 transition ${pending ? "opacity-70" : ""}`}>
+    <div role="group" aria-label="Статус заявки" className={`flex rounded-full bg-mist-100 p-1 transition ${pending ? "opacity-70" : ""}`}>
       {Object.entries(STATUSES).map(([v, label]) => (
         <button
           key={v}

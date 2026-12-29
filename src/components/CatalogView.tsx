@@ -17,15 +17,15 @@ export async function CatalogView({ params }: { params: CatalogParams }) {
     <div className="pb-24 pt-[112px]">
       <div className="container">
         <nav aria-label="Хлебные крошки" className="text-sm text-graphite-500">
-          <Link href="/" className="hover:text-gold-700">Главная</Link> <span className="mx-1.5">/</span>
-          {type ? <><Link href="/katalog" className="hover:text-gold-700">Каталог</Link> <span className="mx-1.5">/</span> {type.plural}</> : "Каталог"}
+          <Link href="/" className="hover:text-brand-700">Главная</Link> <span className="mx-1.5">/</span>
+          {type ? <><Link href="/katalog" className="hover:text-brand-700">Каталог</Link> <span className="mx-1.5">/</span> {type.plural}</> : "Каталог"}
         </nav>
-        <h1 className="mt-4 font-serif text-5xl font-medium md:text-6xl">{title} в Бишкеке</h1>
+        <h1 className="mt-4 animate-fade-up font-serif text-5xl font-medium md:text-6xl">{title} в Бишкеке</h1>
 
         <div className="mt-6 flex gap-2 overflow-x-auto pb-1 lg:flex-wrap">
-          <Link href="/katalog" className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition duration-300 active:scale-95 ${!type ? "border-graphite-900 bg-graphite-900 text-white" : "border-graphite-900/15 bg-white hover:-translate-y-0.5 hover:border-gold-500 hover:shadow-card"}`}>Все</Link>
-          {PROPERTY_TYPES.map((t) => (
-            <Link key={t.slug} href={`/katalog/${t.slug}`} className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition duration-300 active:scale-95 ${type?.slug === t.slug ? "border-graphite-900 bg-graphite-900 text-white" : "border-graphite-900/15 bg-white hover:-translate-y-0.5 hover:border-gold-500 hover:shadow-card"}`}>{t.plural}</Link>
+          <Link href="/katalog" className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition duration-300 active:scale-95 ${!type ? "border-graphite-900 bg-graphite-900 text-white" : "border-graphite-900/15 bg-white hover:-translate-y-0.5 hover:border-brand-500 hover:shadow-card"}`}>Все</Link>
+          {PROPERTY_TYPES.map((t, i) => (
+            <Link key={t.slug} href={`/katalog/${t.slug}`} style={{ animationDelay: `${i * 45}ms` }} className={`animate-fade-up shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition duration-300 active:scale-95 ${type?.slug === t.slug ? "border-graphite-900 bg-graphite-900 text-white" : "border-graphite-900/15 bg-white hover:-translate-y-0.5 hover:border-brand-500 hover:shadow-card"}`}>{t.plural}</Link>
           ))}
         </div>
 
@@ -34,8 +34,8 @@ export async function CatalogView({ params }: { params: CatalogParams }) {
         {active.length > 0 && (
           <ul aria-label="Выбранные фильтры" className="mt-5 flex flex-wrap gap-2">
             {active.map((f) => (
-              <li key={f.text}>
-                <Link href={f.href} scroll={false} aria-label={`Убрать фильтр: ${f.text}`} className="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-white px-3.5 py-2 text-sm transition hover:border-gold-500">
+              <li key={f.text} className="animate-pop">
+                <Link href={f.href} scroll={false} aria-label={`Убрать фильтр: ${f.text}`} className="inline-flex items-center gap-2 rounded-full border border-brand-500/40 bg-white px-3.5 py-2 text-sm transition hover:border-brand-500">
                   {f.text}<span aria-hidden className="text-graphite-400">✕</span>
                 </Link>
               </li>
@@ -59,7 +59,7 @@ export async function CatalogView({ params }: { params: CatalogParams }) {
             <p className="mx-auto mt-3 max-w-md text-graphite-600">{active.length ? "Попробуйте изменить фильтры или оставьте заявку" : "Оставьте заявку"} — риелтор подберёт варианты, которых ещё нет на сайте.</p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link href="/katalog" className="btn-outline">{active.length ? "Сбросить фильтры" : "Весь каталог"}</Link>
-              <Link href="/podbor" className="btn-gold">Подобрать недвижимость</Link>
+              <Link href="/podbor" className="btn-brand">Подобрать недвижимость</Link>
             </div>
           </div>
         )}

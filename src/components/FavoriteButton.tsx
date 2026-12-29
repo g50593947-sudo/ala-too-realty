@@ -10,7 +10,7 @@ export function FavoriteButton({ id, variant = "icon" }: { id: number; variant?:
   if (variant === "full") {
     return (
       <button type="button" onClick={() => toggleFavorite(id)} aria-pressed={active} className="btn-outline w-full">
-        <HeartIcon key={String(active)} className={`h-5 w-5 ${active ? "animate-pop fill-gold-500 text-gold-500" : ""}`} />
+        <HeartIcon key={String(active)} className={`h-5 w-5 ${active ? "animate-pop fill-brand-500 text-brand-500" : ""}`} />
         {active ? "В избранном" : "В избранное"}
       </button>
     );
@@ -26,7 +26,7 @@ export function FavoriteButton({ id, variant = "icon" }: { id: number; variant?:
       aria-pressed={active}
       aria-label={label}
       title={label}
-      className={`grid h-10 w-10 place-items-center rounded-full backdrop-blur transition hover:scale-110 active:scale-90 ${active ? "bg-gold-500 text-graphite-950" : "bg-white/85 text-graphite-900 hover:bg-white"}`}
+      className={`grid h-10 w-10 place-items-center rounded-full backdrop-blur transition hover:scale-110 active:scale-90 ${active ? "bg-brand-500 text-white" : "bg-white/85 text-graphite-900 hover:bg-white"}`}
     >
       <HeartIcon key={String(active)} className={`h-5 w-5 ${active ? "animate-pop fill-current" : ""}`} />
     </button>

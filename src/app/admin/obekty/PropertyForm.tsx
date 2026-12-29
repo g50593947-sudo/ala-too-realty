@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useState, useEffect } from "react";
+import { startTransition, useActionState, useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import type { Agent } from "@prisma/client";
 import type { PropertyView } from "@/lib/properties";
@@ -18,7 +18,7 @@ function Field({ name, label, children, hint, wide, errors }: FieldProps) {
       <label htmlFor={`f-${name}`} className="mb-1.5 block text-sm font-medium">{label}</label>
       {children}
       {hint && !errors[name] && <p className="mt-1 text-xs text-graphite-500">{hint}</p>}
-      {errors[name] && <p className="mt-1 text-sm text-red-600">{errors[name]}</p>}
+      {errors[name] && <p className="mt-1 animate-shake text-sm text-red-600">{errors[name]}</p>}
     </div>
   );
 }
@@ -49,7 +49,7 @@ function Select({ name, value, options, empty = "Не указано" }: { name:
 function Step({ n, title, className }: { n: number; title: string; className: string }) {
   return (
     <h2 className={`flex items-center gap-3 font-serif text-2xl font-semibold ${className}`}>
-      <span className="grid h-9 w-9 place-items-center rounded-full bg-gold-500 font-sans text-sm font-bold text-graphite-950">{n}</span>{title}
+      <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-500 font-sans text-sm font-bold text-white">{n}</span>{title}
     </h2>
   );
 }
@@ -74,10 +74,25 @@ export function PropertyForm({ property, agents }: { property?: PropertyView; ag
   useEffect(() => () => files.forEach((f) => URL.revokeObjectURL(f)), [files]);
   const thumbs = [...links, ...files];
 
+  // Кольцо внизу показывает, сколько обязательных полей уже заполнено
+  const formRef = useRef<HTMLFormElement>(null);
+  const [filled, setFilled] = useState(0);
+  const count = () => setTimeout(() => {
+    if (!formRef.current) return;
+    const fd = new FormData(formRef.current);
+    const text = (k: string) => String(fd.get(k) ?? "").trim();
+    const photo = !!text("images") || fd.getAll("upload").some((f) => f instanceof File && f.size > 0);
+    setFilled(["title", "district", "address", "price", "area", "description"].filter(text).length + (photo ? 1 : 0));
+  });
+  useEffect(() => { count(); }, []);
+
   const inv = (n: string) => (e[n] ? ("true" as const) : undefined);
 
   return (
     <form
+      ref={formRef}
+      onInput={count}
+      onClick={count}
       className="space-y-8"
       onSubmit={(ev) => {
         // Отправляем вручную, чтобы React не сбрасывал введённые значения при ошибках валидации
@@ -165,15 +180,15 @@ export function PropertyForm({ property, agents }: { property?: PropertyView; ag
           <textarea id="f-images" name="images" rows={6} onChange={(ev) => setLinks(ev.target.value.split(/\s+/).filter((x) => /^(https?:\/\/|\/)/.test(x)))} defaultValue={p?.images.join("\n")} className="admin-input font-mono text-xs" aria-invalid={inv("images")} />
         </Field>
         <Field errors={e} name="upload" label="Или загрузите файлы" hint="JPG, PNG или WEBP, до 8 МБ каждый" wide>
-          <input id="f-upload" name="upload" type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={(ev) => setFiles(Array.from(ev.target.files ?? [], (f) => URL.createObjectURL(f)))} className="block w-full text-sm file:mr-4 file:rounded-full file:border-0 file:bg-graphite-900 file:px-4 file:py-2 file:text-milk-50" />
+          <input id="f-upload" name="upload" type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={(ev) => setFiles(Array.from(ev.target.files ?? [], (f) => URL.createObjectURL(f)))} className="block w-full text-sm file:mr-4 file:rounded-full file:border-0 file:bg-graphite-900 file:px-4 file:py-2 file:text-mist-50" />
         </Field>
         {thumbs.length > 0 && (
           <ul aria-label="Выбранные фотографии" className="grid grid-cols-3 gap-2 sm:grid-cols-5 md:col-span-2 lg:grid-cols-6">
             {thumbs.map((src, i) => (
-              <li key={src + i} className="relative aspect-[4/3] animate-pop overflow-hidden rounded-xl bg-milk-200">
+              <li key={src + i} className="relative aspect-[4/3] animate-pop overflow-hidden rounded-xl bg-mist-200">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={src} alt={`Фото ${i + 1}`} loading="lazy" className="h-full w-full object-cover" />
-                {i === 0 && <span className="absolute bottom-1.5 left-1.5 rounded-full bg-gold-500 px-2 py-0.5 text-[11px] font-bold text-graphite-950">Обложка</span>}
+                {i === 0 && <span className="absolute bottom-1.5 left-1.5 rounded-full bg-brand-500 px-2 py-0.5 text-[11px] font-bold text-white">Обложка</span>}
               </li>
             ))}
           </ul>
@@ -184,13 +199,20 @@ export function PropertyForm({ property, agents }: { property?: PropertyView; ag
         <Step n={4} title="Карта и отображение" className="md:col-span-2" />
         <Field errors={e} name="lat" label="Широта *" hint="Например 42.8746 — можно взять из openstreetmap.org"><input id="f-lat" name="lat" type="number" step="any" defaultValue={p?.lat ?? 42.8746} className="admin-input" /></Field>
         <Field errors={e} name="lng" label="Долгота *"><input id="f-lng" name="lng" type="number" step="any" defaultValue={p?.lng ?? 74.5698} className="admin-input" /></Field>
-        <label className="flex items-center gap-3 text-sm"><input type="checkbox" name="featured" defaultChecked={p?.featured} className="h-4 w-4 accent-gold-500" /> Показывать в «Популярных объектах»</label>
-        <label className="flex items-center gap-3 text-sm"><input type="checkbox" name="isDemo" defaultChecked={p ? p.isDemo : false} className="h-4 w-4 accent-gold-500" /> Демонстрационное объявление (пометка «Демо»)</label>
+        <label className="flex items-center gap-3 text-sm"><input type="checkbox" name="featured" defaultChecked={p?.featured} className="h-4 w-4 accent-brand-500" /> Показывать в «Популярных объектах»</label>
+        <label className="flex items-center gap-3 text-sm"><input type="checkbox" name="isDemo" defaultChecked={p ? p.isDemo : false} className="h-4 w-4 accent-brand-500" /> Демонстрационное объявление (пометка «Демо»)</label>
       </section>
 
       <div className="sticky bottom-[84px] z-30 flex gap-3 rounded-full bg-white/90 p-2 shadow-lift backdrop-blur max-sm:[&>*]:flex-1 max-sm:[&>*]:whitespace-nowrap max-sm:[&>*]:!px-3 max-sm:[&>*]:!py-3 max-sm:[&>*]:text-sm lg:bottom-5">
-        <button type="submit" disabled={pending} className="btn-gold">{pending && <span className="h-4 w-4 animate-spin rounded-full border-2 border-graphite-950/30 border-t-graphite-950" />}{pending ? "Сохраняем…" : p ? "Сохранить изменения" : "Добавить объект"}</button>
+        <button type="submit" disabled={pending} className="btn-brand">{pending && <span className="h-4 w-4 animate-spin rounded-full border-2 border-graphite-950/30 border-t-graphite-950" />}{pending ? "Сохраняем…" : p ? "Сохранить изменения" : "Добавить объект"}</button>
         <Link href="/admin" className="btn-outline">Отмена</Link>
+        <p className="ml-auto flex items-center gap-2.5 pr-3 text-sm text-graphite-600 max-sm:!hidden" aria-live="polite">
+          <svg viewBox="0 0 36 36" aria-hidden className="h-9 w-9 -rotate-90" fill="none" strokeWidth="4" strokeLinecap="round">
+            <circle cx="18" cy="18" r="15" className="stroke-mist-200" />
+            <circle cx="18" cy="18" r="15" pathLength={7} strokeDasharray={`${filled} 7`} className={`transition-all duration-700 ${filled === 7 ? "stroke-green-500" : filled ? "stroke-brand-500" : "stroke-transparent"}`} />
+          </svg>
+          {filled === 7 ? "Главное заполнено" : `Заполнено ${filled} из 7`}
+        </p>
       </div>
     </form>
   );

@@ -7,6 +7,7 @@ import { FLOOR_OPTIONS, FURNITURE, HOUSING_CLASSES, REPAIRS, ROOM_OPTIONS, SERIE
 import { DISTRICTS, typeBySlug } from "@/lib/site";
 import { OptionPicker } from "./OptionPicker";
 import { TypeOptions } from "./TypeOptions";
+import { VoiceSearch } from "./VoiceSearch";
 import { SearchIcon } from "./icons";
 
 const same = (list: readonly string[]) => list.map((v) => ({ value: v, label: v }));
@@ -59,19 +60,20 @@ function FiltersForm({ params, facets, activeCount, onReset }: Props & { onReset
       }}
       className="rounded-2xl bg-white p-5 shadow-card"
     >
-      <div className="flex gap-2">
-        <label className="relative flex-1">
+      <div className="flex flex-wrap gap-2 lg:flex-nowrap">
+        <label className="relative min-w-0 flex-1 max-lg:basis-full">
           <span className="sr-only">Поиск по каталогу</span>
           <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-graphite-400" />
           <input name="q" defaultValue={params.q} placeholder="Поиск: ЖК, улица, район, особенности…" className="field !pl-11" />
         </label>
-        <button type="button" onClick={() => setMobileOpen((v) => !v)} className="btn-outline !px-4 lg:hidden" aria-expanded={mobileOpen} aria-controls="filters-panel">
+        <VoiceSearch className="!h-12 !w-12" />
+        <button type="button" onClick={() => setMobileOpen((v) => !v)} className="btn-outline flex-1 !px-4 lg:hidden" aria-expanded={mobileOpen} aria-controls="filters-panel">
           Фильтры{activeCount ? ` (${activeCount})` : ""}
         </button>
         <button type="submit" className="btn-dark hidden lg:inline-flex">Найти</button>
       </div>
 
-      <div id="filters-panel" className={`mt-4 gap-4 sm:grid-cols-2 lg:grid lg:grid-cols-4 ${mobileOpen ? "grid" : "hidden"}`}>
+      <div id="filters-panel" className={`mt-4 gap-4 sm:grid-cols-2 lg:grid lg:grid-cols-4 ${mobileOpen ? "grid max-lg:animate-drop" : "hidden"}`}>
         <label className="block">
           <span className="filter-label">Категория</span>
           <select name="tip" value={tip} onChange={(e) => setTip(e.target.value)} className="field">
@@ -164,14 +166,14 @@ function FiltersForm({ params, facets, activeCount, onReset }: Props & { onReset
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
             {has("floor") && (
               <>
-                <label className="flex items-center gap-2.5 py-1"><input type="checkbox" name="nePervyy" value="1" defaultChecked={!!params.nePervyy} className="h-5 w-5 accent-gold-500" />Не первый этаж</label>
-                <label className="flex items-center gap-2.5 py-1"><input type="checkbox" name="nePosledniy" value="1" defaultChecked={!!params.nePosledniy} className="h-5 w-5 accent-gold-500" />Не последний этаж</label>
+                <label className="flex items-center gap-2.5 py-1"><input type="checkbox" name="nePervyy" value="1" defaultChecked={!!params.nePervyy} className="h-5 w-5 accent-brand-500" />Не первый этаж</label>
+                <label className="flex items-center gap-2.5 py-1"><input type="checkbox" name="nePosledniy" value="1" defaultChecked={!!params.nePosledniy} className="h-5 w-5 accent-brand-500" />Не последний этаж</label>
               </>
             )}
           </div>
           <div className="flex gap-2">
             <button type="button" onClick={() => { onReset(); router.push("/katalog", { scroll: false }); }} className="btn-outline flex-1 lg:flex-none">Сбросить</button>
-            <button type="submit" className="btn-gold flex-1 lg:flex-none">Показать</button>
+            <button type="submit" className="btn-brand flex-1 lg:flex-none">Показать</button>
           </div>
         </div>
       </div>

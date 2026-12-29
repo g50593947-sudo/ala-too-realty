@@ -48,14 +48,14 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
         {stats.map(({ label, value, icon: Icon, href, hot }, i) => {
           const body = (
             <>
-              <Icon className={`h-6 w-6 ${hot ? "text-graphite-950" : "text-gold-600"}`} />
+              <Icon className={`h-6 w-6 transition duration-500 group-hover:scale-125 ${hot ? "text-white" : "text-brand-500"}`} />
               <span>
                 <span className="block font-serif text-4xl font-semibold leading-none sm:text-5xl"><CountUp value={String(value)} time={900} /></span>
-                <span className={`mt-1.5 block text-xs sm:text-sm ${hot ? "text-graphite-900" : "text-graphite-500"}`}>{label}</span>
+                <span className={`mt-1.5 block text-xs sm:text-sm ${hot ? "text-white/85" : "text-graphite-500"}`}>{label}</span>
               </span>
             </>
           );
-          const cls = `${tile} ${hot ? "bg-gold-500" : "bg-white"}`;
+          const cls = `${tile} group ${hot ? "bg-brand-500 text-white" : "bg-white"}`;
           return (
             <div key={label} className="animate-fade-up" style={{ animationDelay: `${i * 80}ms` }}>
               {href ? <Link href={href} className={`${cls} hover:-translate-y-1 hover:shadow-lift`}>{body}</Link> : <div className={cls}>{body}</div>}
@@ -64,7 +64,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
         })}
         <div className="col-span-3 animate-fade-up [animation-delay:240ms] lg:col-span-1">
           <Link href="/admin/obekty/novyy" className={`${tile} group bg-graphite-950 text-white hover:-translate-y-1 hover:shadow-lift max-lg:!flex-row max-lg:items-center max-lg:!justify-start`}>
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-gold-500 text-graphite-950 transition duration-500 group-hover:rotate-90"><PlusIcon className="h-6 w-6" /></span>
+            <span className="grid h-11 w-11 place-items-center rounded-full bg-brand-500 text-white transition duration-500 group-hover:rotate-90"><PlusIcon className="h-6 w-6" /></span>
             <span className="text-lg font-semibold">Добавить объект</span>
           </Link>
         </div>

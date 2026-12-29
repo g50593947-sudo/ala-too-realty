@@ -27,7 +27,7 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
 
   return (
     <div>
-      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-milk-200">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-mist-200">
         <button type="button" className="absolute inset-0 cursor-zoom-in" onClick={() => setOpen(true)} aria-label="Открыть фото на весь экран">
           <Image key={active} src={images[active]} alt={`${title} — фото ${active + 1}`} fill priority sizes="(max-width: 1024px) 100vw, 66vw" className="animate-page object-cover" />
         </button>
@@ -48,7 +48,8 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
               onClick={() => setActive(i)}
               aria-label={`Показать фото ${i + 1}`}
               aria-current={i === active}
-              className={`relative aspect-[4/3] overflow-hidden rounded-lg transition ${i === active ? "ring-2 ring-gold-500 ring-offset-2 ring-offset-milk-50" : "opacity-70 hover:opacity-100"}`}
+              style={{ animationDelay: `${i * 50}ms` }}
+              className={`relative aspect-[4/3] animate-fade-up overflow-hidden rounded-lg transition ${i === active ? "ring-2 ring-brand-500 ring-offset-2 ring-offset-mist-50" : "opacity-70 hover:opacity-100"}`}
             >
               <Image src={src} alt="" fill sizes="120px" className="object-cover" />
             </button>
@@ -57,10 +58,10 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
       )}
 
       {open && (
-        <div role="dialog" aria-modal="true" aria-label="Просмотр фотографий" className="fixed inset-0 z-[60] flex items-center justify-center bg-graphite-950/95 p-4" onClick={() => setOpen(false)}>
+        <div role="dialog" aria-modal="true" aria-label="Просмотр фотографий" className="fixed inset-0 z-[60] flex animate-fade items-center justify-center bg-graphite-950/95 p-4" onClick={() => setOpen(false)}>
           <button type="button" aria-label="Закрыть" className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20"><CloseIcon className="h-6 w-6" /></button>
           <div className="relative h-[80vh] w-full max-w-6xl" onClick={(e) => e.stopPropagation()}>
-            <Image src={images[active]} alt={`${title} — фото ${active + 1}`} fill sizes="100vw" className="object-contain" />
+            <Image key={active} src={images[active]} alt={`${title} — фото ${active + 1}`} fill sizes="100vw" className="animate-page object-contain" />
           </div>
           {count > 1 && (
             <>

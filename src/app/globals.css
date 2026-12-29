@@ -9,13 +9,13 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-milk-50 font-sans text-graphite-900 antialiased;
+    @apply bg-mist-50 font-sans text-graphite-900 antialiased;
   }
   ::selection {
-    @apply bg-gold-300 text-graphite-950;
+    @apply bg-brand-300 text-graphite-950;
   }
   :focus-visible {
-    @apply outline-none ring-2 ring-gold-500 ring-offset-2 ring-offset-milk-50;
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-mist-50;
   }
   input[type="number"]::-webkit-inner-spin-button {
     opacity: 0.4;
@@ -26,15 +26,15 @@
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 relative overflow-hidden text-[15px] font-semibold transition duration-300 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60;
   }
-  .btn-gold {
-    @apply btn bg-gold-500 text-graphite-950 hover:bg-gold-400 hover:shadow-[0_10px_30px_-10px_rgba(194,157,95,0.8)];
+  .btn-brand {
+    @apply btn bg-brand-500 text-white hover:bg-brand-600 hover:shadow-[0_10px_30px_-10px_rgba(47,98,242,0.8)];
   }
   /* Блик, который пробегает по золотой кнопке */
-  .btn-gold::after {
+  .btn-brand::after {
     content: "";
     @apply pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/45 opacity-0 blur-md;
   }
-  .btn-gold:hover::after {
+  .btn-brand:hover::after {
     animation: sheen 0.9s ease-out;
   }
   .btn > svg:last-child:not(:first-child) {
@@ -52,43 +52,44 @@
     transition: left 1.1s ease-out;
   }
   .btn-dark {
-    @apply btn bg-graphite-900 text-milk-50 hover:bg-graphite-700;
+    @apply btn bg-graphite-900 text-mist-50 hover:bg-graphite-700;
   }
   .btn-outline {
-    @apply btn border border-graphite-900/15 bg-white text-graphite-900 hover:border-gold-500 hover:text-gold-700;
+    @apply btn border border-graphite-900/15 bg-white text-graphite-900 hover:border-brand-500 hover:text-brand-700;
   }
   .btn-ghost-light {
-    @apply btn border border-white/35 bg-graphite-950/25 text-white backdrop-blur hover:border-gold-400 hover:bg-white/10;
+    @apply btn border border-white/35 bg-graphite-950/25 text-white backdrop-blur hover:border-brand-400 hover:bg-white/10;
   }
   .eyebrow {
-    @apply flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold-600;
+    @apply flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-brand-600;
   }
   .field {
-    @apply block w-full rounded-xl border border-graphite-900/15 bg-white px-4 py-3 text-[15px] text-graphite-900 placeholder:text-graphite-400 transition focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/25 aria-[invalid=true]:border-red-400;
+    @apply block w-full rounded-xl border border-graphite-900/15 bg-white px-4 py-3 text-[15px] text-graphite-900 placeholder:text-graphite-400 transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/25 aria-[invalid=true]:border-red-400;
   }
   .eyebrow::before {
     content: "";
-    @apply h-px w-8 shrink-0 bg-current;
+    @apply h-4 w-7 shrink-0 bg-current;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 32'%3E%3Cg fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M26 30V16C26 3 7 1 5 12c-1.5 9 11 10.5 11 3M26 16C26 3 45 1 47 12c1.5 9-11 10.5-11 3'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
   }
   .nav-link {
-    @apply relative rounded-full px-3.5 py-2 text-[15px] font-medium transition hover:text-gold-500;
+    @apply relative rounded-full px-3.5 py-2 text-[15px] font-medium transition hover:text-brand-500;
   }
   .nav-link::after {
     content: "";
-    @apply absolute inset-x-3.5 bottom-1 h-0.5 origin-left scale-x-0 rounded-full bg-gold-500 transition-transform duration-300;
+    @apply absolute inset-x-3.5 bottom-1 h-0.5 origin-left scale-x-0 rounded-full bg-brand-500 transition-transform duration-300;
   }
   .nav-link:hover::after,
   .nav-link[aria-current]::after {
     @apply scale-x-100;
   }
   .field-dark {
-    @apply border-white/15 bg-white/5 text-milk-50 placeholder:text-milk-100/40 [&>option]:text-graphite-900;
+    @apply border-white/15 bg-white/5 text-mist-50 placeholder:text-mist-100/40 [&>option]:text-graphite-900;
   }
   .filter-label {
     @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-graphite-500;
   }
   .hero-field {
-    @apply flex flex-col rounded-xl px-4 py-2 transition hover:bg-milk-100 md:rounded-none md:border-graphite-900/10 md:px-5;
+    @apply flex flex-col rounded-xl px-4 py-2 transition hover:bg-mist-100 md:rounded-none md:border-graphite-900/10 md:px-5;
   }
   .hero-label {
     @apply text-[11px] font-semibold uppercase tracking-wider text-graphite-500;
@@ -97,13 +98,13 @@
     @apply w-full bg-transparent py-1 text-[15px] font-medium text-graphite-900 outline-none placeholder:text-graphite-400 focus-visible:ring-0 focus-visible:ring-offset-0;
   }
   .footer-title {
-    @apply mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-400;
+    @apply mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-brand-400;
   }
   .footer-link {
-    @apply text-milk-100/75 transition hover:text-gold-300;
+    @apply text-mist-100/75 transition hover:text-brand-300;
   }
   .footer-social {
-    @apply grid h-10 w-10 place-items-center rounded-full border border-white/15 text-milk-100/80 transition hover:border-gold-400 hover:text-gold-300;
+    @apply grid h-10 w-10 place-items-center rounded-full border border-white/15 text-mist-100/80 transition hover:border-brand-400 hover:text-brand-300;
   }
   .gallery-nav {
     @apply absolute top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-graphite-900 shadow transition hover:bg-white;
@@ -118,10 +119,10 @@
     @apply h-1.5 cursor-pointer appearance-none rounded-full;
   }
   .range::-webkit-slider-thumb {
-    @apply h-5 w-5 cursor-pointer appearance-none rounded-full border-4 border-white bg-gold-500 shadow-md;
+    @apply h-5 w-5 cursor-pointer appearance-none rounded-full border-4 border-white bg-brand-500 shadow-md;
   }
   .range::-moz-range-thumb {
-    @apply h-4 w-4 cursor-pointer rounded-full border-4 border-white bg-gold-500 shadow-md;
+    @apply h-4 w-4 cursor-pointer rounded-full border-4 border-white bg-brand-500 shadow-md;
   }
   .admin-input {
     @apply field !py-2.5 text-sm;
@@ -154,7 +155,7 @@
 }
 @supports (animation-timeline: scroll()) {
   .scroll-line {
-    @apply absolute inset-x-0 bottom-0 block h-0.5 origin-left bg-gold-500;
+    @apply absolute inset-x-0 bottom-0 block h-0.5 origin-left bg-brand-500;
     animation: scroll-line linear both;
     animation-timeline: scroll(root);
   }
@@ -180,7 +181,190 @@
   }
 }
 
+/* Полоска вверху во время перехода между страницами */
+.route-line {
+  @apply pointer-events-none fixed inset-x-0 top-0 z-[80] h-[3px] origin-left bg-gradient-to-r from-brand-500 via-brand-400 to-sun opacity-0;
+  transform: scaleX(0);
+}
+.route-go {
+  opacity: 1;
+  transform: scaleX(0.85);
+  transition: transform 6s cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+.route-done {
+  transform: scaleX(1);
+  transition: transform 0.25s ease-out, opacity 0.2s 0.2s;
+}
+
+.ripple {
+  @apply pointer-events-none absolute rounded-full bg-current;
+  opacity: 0.22;
+  animation: ripple 0.6s ease-out forwards;
+}
+@keyframes ripple {
+  from { transform: scale(0); }
+  to { transform: scale(1); opacity: 0; }
+}
+
+/* Слова заголовка поднимаются по очереди */
+.words > span {
+  display: inline-block;
+  transition: opacity 0.7s, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--rd, 0ms) + var(--i) * 70ms);
+}
+[data-shown="false"] .words > span {
+  opacity: 0;
+  transform: translateY(0.6em) rotate(3deg);
+}
+/* Линии иконок рисуются сами */
+.draw :is(path, circle, rect) {
+  stroke-dasharray: 70;
+  transition: stroke-dashoffset 1.4s ease-out;
+  transition-delay: calc(var(--rd, 0ms) + 250ms);
+}
+[data-shown="false"] .draw :is(path, circle, rect) {
+  stroke-dashoffset: 70;
+}
+/* Фото «оседает» на место, когда карточка появляется */
+[data-shown] .settle {
+  transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--rd, 0ms);
+}
+[data-shown="false"] .settle {
+  transform: scale(1.25);
+}
+
+/* Дети блока появляются друг за другом при открытии страницы */
+.stagger > * {
+  animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.stagger > :nth-child(2) { animation-delay: 80ms; }
+.stagger > :nth-child(3) { animation-delay: 160ms; }
+.stagger > :nth-child(4) { animation-delay: 240ms; }
+.stagger > :nth-child(5) { animation-delay: 320ms; }
+.stagger > :nth-child(6) { animation-delay: 400ms; }
+.stagger > :nth-child(n + 7) { animation-delay: 480ms; }
+
+/* Медленное сияние за тёмными и светлыми блоками */
+.aurora {
+  @apply relative isolate overflow-hidden;
+}
+.aurora::before,
+.aurora::after {
+  content: "";
+  @apply pointer-events-none absolute -z-10 rounded-full;
+  width: 720px;
+  height: 720px;
+  background: radial-gradient(closest-side, rgba(47, 98, 242, 0.42), transparent);
+  left: -220px;
+  top: -260px;
+  animation: aurora 18s ease-in-out infinite alternate;
+}
+.aurora::after {
+  background: radial-gradient(closest-side, rgba(60, 190, 230, 0.22), transparent);
+  left: auto;
+  right: -240px;
+  top: auto;
+  bottom: -300px;
+  animation-duration: 24s;
+  animation-direction: alternate-reverse;
+}
+@keyframes aurora {
+  to { transform: translate(180px, 120px) scale(1.25); }
+}
+
+/* Эмблема: «C» прорисовывается, башни вырастают; при наведении — ещё раз */
+.emblem-c {
+  stroke-dasharray: 1;
+  animation: draw-line 1s 0.15s ease-out backwards;
+}
+.emblem-t {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: tower 0.6s 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+}
+.emblem-t:nth-child(2) { animation-delay: 0.75s; }
+.emblem-t:nth-child(3) { animation-delay: 0.9s; }
+.group:hover .emblem-t { animation-name: tower-again; }
+.group:hover .emblem-t:nth-child(1) { animation-delay: 0s; }
+.group:hover .emblem-t:nth-child(2) { animation-delay: 0.08s; }
+.group:hover .emblem-t:nth-child(3) { animation-delay: 0.16s; }
+@keyframes tower { from { transform: scaleY(0); } }
+@keyframes tower-again { from { transform: scaleY(0.2); } }
+@keyframes draw-line { from { stroke-dashoffset: 1; } }
+
+.mark-line {
+  stroke-dasharray: 1;
+  animation: draw-line 0.45s 0.3s ease-out backwards;
+}
+.burst {
+  @apply absolute left-1/2 top-1/2 -ml-1 -mt-1 h-2 w-2 rounded-full opacity-0;
+  animation: burst 0.8s ease-out;
+}
+@keyframes burst {
+  from { opacity: 1; transform: rotate(var(--a)) translateY(-20px) scale(1); }
+  to { opacity: 0; transform: rotate(var(--a)) translateY(-64px) scale(0.3); }
+}
+
+/* Блоки выезжают сбоку и не должны расширять страницу на телефоне */
+main { overflow-x: clip; }
+
+/* Кочкор мүйүз — узор с шырдака; бежит медленно, как лента */
+.ornament {
+  @apply h-5 overflow-hidden md:h-7;
+}
+.ornament::before {
+  content: "";
+  @apply block h-full w-[calc(100%+120px)] bg-current;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23000' stroke-width='4.5' stroke-linecap='round'%3E%3Cpath d='M40 0V17C40 30 21 32 19 21c-1.5-9 11-10.5 11-3M40 17C40 30 59 32 61 21c1.5-9-11-10.5-11-3'/%3E%3C/g%3E%3Cpath d='M0 0h80v3.5H0zM0 12l6 8-6 8zM80 12l-6 8 6 8z'/%3E%3C/svg%3E") 0 0 / auto 100% repeat-x;
+  animation: ornament 9s linear infinite;
+}
+@keyframes ornament { to { transform: translateX(-40px); } }
+@media (min-width: 768px) { @keyframes ornament { to { transform: translateX(-56px); } } }
+
+.tunduk { animation: spin-slow 90s linear infinite; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.is-listening .tunduk { animation-duration: 14s; }
+.wave { @apply absolute left-1/2 top-1/2 -ml-12 -mt-12 h-24 w-24 rounded-full bg-brand-500 opacity-0; }
+.is-listening .wave { animation: wave 1.6s ease-out infinite; }
+@keyframes wave { from { transform: scale(1); opacity: 0.55; } to { transform: scale(1.9); opacity: 0; } }
+.mic { animation: mic 3.4s ease-out infinite; }
+@keyframes mic { 0% { box-shadow: 0 0 0 0 rgba(47, 98, 242, 0.5); } 45%, 100% { box-shadow: 0 0 0 14px rgba(47, 98, 242, 0); } }
+
+/* Рисунки «юрта — дом — новостройка» строятся на глазах */
+.sketch { stroke: currentColor; stroke-dasharray: 1; transition: stroke-dashoffset 1.6s ease-in-out; transition-delay: calc(var(--rd, 0ms) + 200ms); }
+[data-shown="false"] .sketch { stroke-dashoffset: 1; }
+.tint { transition: opacity 0.9s; transition-delay: calc(var(--rd, 0ms) + 1300ms); }
+[data-shown="false"] .tint { opacity: 0; }
+.floor { transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.3s; transition-delay: calc(var(--rd, 0ms) + 500ms + var(--i) * 150ms); }
+[data-shown="false"] .floor { opacity: 0; transform: translateY(-46px); }
+.lamp { animation: lamp 6s steps(1) infinite; }
+@keyframes lamp { 0%, 60% { fill-opacity: 1; } 61%, 82% { fill-opacity: 0.25; } 83% { fill-opacity: 1; } }
+.smoke { animation: smoke 3.2s ease-out infinite; }
+@keyframes smoke { from { opacity: 0.8; transform: translateY(6px); } to { opacity: 0; transform: translateY(-10px); } }
+.emblem-r { animation: fade 0.4s backwards; }
+
+/* Окно подтверждения */
+dialog.ask[open] {
+  animation: drop 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+dialog.ask::backdrop {
+  background: rgba(11, 16, 32, 0.55);
+  backdrop-filter: blur(4px);
+  animation: fade 0.25s;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .aurora::before,
+  .aurora::after,
+  .ornament::before,
+  .tunduk,
+  .mic,
+  .lamp,
+  .smoke,
+  .is-listening .wave,
+  .animate-float,
+  .burst,
   .ticker-track,
   .animate-ping,
   .animate-drift,
