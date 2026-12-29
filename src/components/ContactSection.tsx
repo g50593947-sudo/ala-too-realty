@@ -10,7 +10,7 @@ export function ContactSection({ withMap = true }: { withMap?: boolean }) {
     { icon: WhatsAppIcon, label: "WhatsApp", value: SITE.phone, href: whatsappLink(), external: true },
     { icon: InstagramIcon, label: "Instagram", value: `@${SITE.instagram}`, href: instagramLink, external: true },
     { icon: MailIcon, label: "Электронная почта", value: SITE.email, href: `mailto:${SITE.email}` },
-    { icon: PinIcon, label: "Офис", value: SITE.address },
+    { icon: PinIcon, label: "Офис", value: SITE.address, href: SITE.mapUrl, external: true },
   ];
   return (
     <section id="kontakty" className="bg-graphite-950 py-20 text-milk-50 md:py-28">
@@ -40,7 +40,7 @@ export function ContactSection({ withMap = true }: { withMap?: boolean }) {
                 </span>
               </li>
             </ul>
-            <p className="mt-8 text-xs text-milk-100/40">Электронная почта, адрес офиса и график работы указаны для примера.</p>
+            <p className="mt-8 text-xs text-milk-100/40">Электронная почта и график работы указаны для примера.</p>
           </div>
           <div id="forma" className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 md:p-10">
             <h3 className="font-serif text-3xl">Обратная связь</h3>
@@ -48,7 +48,7 @@ export function ContactSection({ withMap = true }: { withMap?: boolean }) {
             <div className="mt-8"><LeadForm kind="contact" dark showEmail submitLabel="Отправить сообщение" /></div>
           </div>
         </div>
-        {withMap && <MapEmbed lat={SITE.office.lat} lng={SITE.office.lng} zoom={14} title="Офис агентства на карте Бишкека" className="mt-14 h-[420px] [&>iframe]:h-[372px]" />}
+        {withMap && <MapEmbed lat={SITE.office.lat} lng={SITE.office.lng} zoom={17} href={SITE.mapUrl} title="Район офиса City Center: 9-й микрорайон, Бишкек" className="mt-14 h-[420px] [&>iframe]:h-[372px]" />}
       </div>
     </section>
   );

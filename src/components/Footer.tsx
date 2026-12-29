@@ -40,7 +40,7 @@ export function Footer() {
           <ul className="space-y-3 text-sm text-milk-100/80">
             <li><a className="footer-link inline-flex items-center gap-2" href={SITE.phoneHref}><PhoneIcon className="h-4 w-4" />{SITE.phone}</a></li>
             <li><a className="footer-link inline-flex items-center gap-2" href={`mailto:${SITE.email}`}><MailIcon className="h-4 w-4" />{SITE.email}</a></li>
-            <li>{SITE.address}</li>
+            <li><a className="footer-link" href={SITE.mapUrl} target="_blank" rel="noopener noreferrer">{SITE.address}</a></li>
             {SITE.schedule.map((s) => (
               <li key={s.days}>{s.days}: {s.hours}</li>
             ))}
