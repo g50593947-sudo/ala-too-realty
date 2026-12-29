@@ -16,6 +16,7 @@ export const SERIES = [
   "Элитка", "Индивидуальный проект", "108 серия", "107 серия", "106 серия улучшенная", "106 серия", "105 серия", "104 серия",
   "103 серия", "Хрущёвка", "Гостиничный тип", "Сталинка", "Малосемейка", "Общежитие", "77 серия",
 ] as const;
+export const FURNITURE = ["С мебелью полностью", "С мебелью частично", "Без мебели"] as const;
 export const REPAIRS = [
   "Свежий ремонт", "Евроремонт", "Дизайнерский ремонт", "Косметический ремонт", "Требуется ремонт", "Старый ремонт", "ПСО (под самоотделку)",
 ] as const;
@@ -29,13 +30,17 @@ export const FLOOR_OPTIONS = [
 ];
 
 export type SpecField =
-  | "rooms" | "floor" | "floorsTotal" | "housingClass" | "series" | "condition" | "landArea" | "yearBuilt" | "complex" | "completion";
+  | "rooms" | "floor" | "floorsTotal" | "housingClass" | "series" | "condition" | "furniture" | "landArea" | "yearBuilt" | "complex" | "completion";
 
-const FLAT: SpecField[] = ["rooms", "floor", "floorsTotal", "housingClass", "series", "condition", "yearBuilt", "complex"];
+const FLAT: SpecField[] = ["rooms", "floor", "floorsTotal", "housingClass", "series", "condition", "furniture", "yearBuilt", "complex"];
+const HOUSE: SpecField[] = ["rooms", "floorsTotal", "housingClass", "condition", "furniture", "landArea", "yearBuilt"];
 const BY_TYPE: Record<string, SpecField[]> = {
   apartment: FLAT,
   newbuild: [...FLAT, "completion"],
-  house: ["rooms", "floorsTotal", "housingClass", "condition", "landArea", "yearBuilt"],
+  house: HOUSE,
+  rent_apartment: FLAT,
+  rent_house: HOUSE,
+  daily: ["rooms", "floor", "floorsTotal", "condition", "furniture"],
   commercial: ["rooms", "floor", "floorsTotal", "condition", "yearBuilt", "complex"],
   land: ["landArea"],
 };
@@ -43,6 +48,6 @@ const BY_TYPE: Record<string, SpecField[]> = {
 /** Есть ли у этого типа недвижимости такая характеристика (без типа — показываем всё) */
 export const hasField = (type: string | undefined, field: SpecField) => !type || (BY_TYPE[type] ?? FLAT).includes(field);
 
-export type FacetKey = "rayon" | "komnaty" | "etazh" | "klass" | "seriya" | "remont";
+export type FacetKey = "rayon" | "komnaty" | "etazh" | "klass" | "seriya" | "remont" | "mebel";
 /** Сколько активных объектов у каждого варианта фильтра */
 export type Facets = Record<FacetKey, Record<string, number>>;

@@ -21,7 +21,7 @@ export async function CatalogView({ params }: { params: CatalogParams }) {
         </nav>
         <h1 className="mt-4 font-serif text-5xl font-medium md:text-6xl">{title} в Бишкеке</h1>
 
-        <div className="mt-6 flex gap-2 overflow-x-auto pb-1">
+        <div className="mt-6 flex gap-2 overflow-x-auto pb-1 lg:flex-wrap">
           <Link href="/katalog" className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition ${!type ? "border-graphite-900 bg-graphite-900 text-white" : "border-graphite-900/15 bg-white hover:border-gold-500"}`}>Все</Link>
           {PROPERTY_TYPES.map((t) => (
             <Link key={t.slug} href={`/katalog/${t.slug}`} className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition ${type?.slug === t.slug ? "border-graphite-900 bg-graphite-900 text-white" : "border-graphite-900/15 bg-white hover:border-gold-500"}`}>{t.plural}</Link>
@@ -52,10 +52,10 @@ export async function CatalogView({ params }: { params: CatalogParams }) {
           </div>
         ) : (
           <div className="mt-6 rounded-2xl bg-white p-10 text-center shadow-card">
-            <p className="font-serif text-3xl">По вашему запросу ничего не найдено</p>
-            <p className="mx-auto mt-3 max-w-md text-graphite-600">Попробуйте изменить фильтры или оставьте заявку — риелтор подберёт варианты, которых ещё нет на сайте.</p>
+            <p className="font-serif text-3xl">{active.length ? "По вашему запросу ничего не найдено" : "Здесь скоро появятся объявления"}</p>
+            <p className="mx-auto mt-3 max-w-md text-graphite-600">{active.length ? "Попробуйте изменить фильтры или оставьте заявку" : "Оставьте заявку"} — риелтор подберёт варианты, которых ещё нет на сайте.</p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <Link href="/katalog" className="btn-outline">Сбросить фильтры</Link>
+              <Link href="/katalog" className="btn-outline">{active.length ? "Сбросить фильтры" : "Весь каталог"}</Link>
               <Link href="/podbor" className="btn-gold">Подобрать недвижимость</Link>
             </div>
           </div>

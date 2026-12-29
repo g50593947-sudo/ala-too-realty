@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBySlug, getSimilar } from "@/lib/properties";
-import { SITE, propertyCode, propertyPhones, typeByValue, whatsappLink } from "@/lib/site";
-import { floorLabel, formatNumber, formatPrice } from "@/lib/format";
+import { SITE, isRent, propertyCode, propertyPhones, typeByValue, whatsappLink } from "@/lib/site";
+import { floorLabel, formatNumber, objectPrice } from "@/lib/format";
 import { Gallery } from "@/components/Gallery";
 import { Price } from "@/components/Price";
 import { FavoriteButton } from "@/components/FavoriteButton";
@@ -21,7 +21,7 @@ export const revalidate = 60;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getBySlug((await params).slug);
   if (!p) return { title: "Объект не найден" };
-  const desc = `${p.title}. ${p.district}, ${formatNumber(p.area, 1)} м², ${formatPrice(p.priceUsd, "USD")}. ${p.description.slice(0, 120)}…`;
+  const desc = `${p.title}. ${p.district}, ${formatNumber(p.area, 1)} м², ${objectPrice(p, p.priceKgs ? "KGS" : "USD")}. ${p.description.slice(0, 120)}…`;
   return {
     title: p.title,
     description: desc,
@@ -36,6 +36,8 @@ export default async function PropertyPage({ params }: Props) {
   const similar = await getSimilar(p, 3);
   const type = typeByValue(p.type);
   const agent = p.agent;
+  const rent = isRent(p.type);
+  const showM2 = !rent && p.type !== "land";
   const phones = propertyPhones(p.slug);
   const waText = `Здравствуйте! Интересует объект «${p.title}» (код ${propertyCode(p.id)}).`;
   const waHref = whatsappLink(waText);
@@ -52,9 +54,10 @@ export default async function PropertyPage({ params }: Props) {
     ["Класс жилья", p.housingClass],
     ["Серия", p.series],
     ["Ремонт", p.condition],
+    ["Мебель", p.furniture],
     ["Жилой комплекс", p.complex],
     ["Срок сдачи", p.completion],
-    ["Цена за м²", p.type === "land" ? null : `$${formatNumber(Math.round(p.priceUsd / p.area))}`],
+    ["Цена за м²", showM2 ? `$${formatNumber(Math.round(p.priceUsd / p.area))}` : null],
     ["Код объекта", propertyCode(p.id)],
   ];
 
@@ -65,7 +68,16 @@ export default async function PropertyPage({ params }: Props) {
     description: p.description,
     url: `${SITE.url}/obekty/${p.slug}`,
     image: p.images,
-    offers: { "@type": "Offer", price: p.priceUsd, priceCurrency: "USD", availability: "https://schema.org/InStock" },
+    offers: {
+      "@type": "Offer",
+      availability: "https://schema.org/InStock",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: p.priceKgs ?? p.priceUsd,
+        priceCurrency: p.priceKgs ? "KGS" : "USD",
+        ...(rent && { unitCode: p.type === "daily" ? "DAY" : "MON" }),
+      },
+    },
     address: { "@type": "PostalAddress", streetAddress: p.address, addressLocality: "Бишкек", addressCountry: "KG" },
   };
 
@@ -84,7 +96,7 @@ export default async function PropertyPage({ params }: Props) {
           <div>
             <div className="flex flex-wrap gap-2">
               <span className="rounded-full bg-milk-200 px-3 py-1 text-xs font-semibold">{type?.label}</span>
-              {p.status === "sold" && <span className="rounded-full bg-gold-500 px-3 py-1 text-xs font-semibold">Продано</span>}
+              {p.status === "sold" && <span className="rounded-full bg-gold-500 px-3 py-1 text-xs font-semibold">{rent ? "Сдано" : "Продано"}</span>}
               {p.isDemo && <span className="rounded-full bg-graphite-900 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-milk-50">Демонстрационное объявление</span>}
             </div>
             <h1 className="mt-3 max-w-3xl font-serif text-4xl font-medium leading-tight md:text-5xl">{p.title}</h1>
@@ -139,7 +151,7 @@ export default async function PropertyPage({ params }: Props) {
               <MapEmbed lat={p.lat} lng={p.lng} title={`Расположение объекта: ${p.title}`} className="mt-5 [&>iframe]:h-[380px]" />
             </section>
 
-            {p.type !== "commercial" && (
+            {!rent && p.type !== "commercial" && (
               <section className="mt-12">
                 <h2 className="font-serif text-3xl">Расчёт ипотеки</h2>
                 <div className="mt-5 rounded-2xl bg-white p-6 shadow-card md:p-8"><MortgageCalculator defaultPrice={p.priceUsd} /></div>
@@ -168,9 +180,9 @@ export default async function PropertyPage({ params }: Props) {
           {/* Боковая панель */}
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-2xl bg-white p-6 shadow-card">
-              <p className="text-sm text-graphite-500">Стоимость</p>
-              <Price usd={p.priceUsd} className="font-serif text-4xl font-semibold text-graphite-950" />
-              {p.type !== "land" && <p className="mt-2 text-sm text-graphite-500">${formatNumber(Math.round(p.priceUsd / p.area))} за м²</p>}
+              <p className="text-sm text-graphite-500">{p.type === "daily" ? "Цена за сутки" : rent ? "Аренда в месяц" : "Стоимость"}</p>
+              <Price p={p} className="font-serif text-4xl font-semibold text-graphite-950" />
+              {showM2 && <p className="mt-2 text-sm text-graphite-500">${formatNumber(Math.round(p.priceUsd / p.area))} за м²</p>}
               <div className="mt-6 grid gap-2">
                 {phones.map(({ phone, href }) => (
                   <a key={href} href={href} className="btn-gold"><PhoneIcon className="h-4 w-4" />Позвонить {phone}</a>

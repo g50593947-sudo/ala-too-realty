@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { PropertyView } from "@/lib/properties";
-import { SITE, propertyCode, typeByValue, whatsappLink } from "@/lib/site";
+import { SITE, isRent, propertyCode, typeByValue, whatsappLink } from "@/lib/site";
 import { formatNumber, roomsLabel } from "@/lib/format";
 import { FavoriteButton } from "./FavoriteButton";
 import { Price } from "./Price";
@@ -21,7 +21,7 @@ export function PropertyMeta({ p, className = "" }: { p: PropertyView; className
         <li className="inline-flex items-center gap-1.5"><StairsIcon className="h-4 w-4 text-gold-600" />{p.floorType}</li>
       ) : p.floor ? (
         <li className="inline-flex items-center gap-1.5"><StairsIcon className="h-4 w-4 text-gold-600" />{p.floor}{p.floorsTotal ? ` / ${p.floorsTotal}` : ""} эт.</li>
-      ) : p.floorsTotal && p.type === "house" ? (
+      ) : p.floorsTotal && (p.type === "house" || p.type === "rent_house") ? (
         <li className="inline-flex items-center gap-1.5"><StairsIcon className="h-4 w-4 text-gold-600" />{p.floorsTotal} эт.</li>
       ) : null}
     </ul>
@@ -55,7 +55,7 @@ export function PropertyCard({ p, priority = false }: { p: PropertyView; priorit
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-3">
           <div className="flex flex-wrap gap-1.5">
             <span className="rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-graphite-900 backdrop-blur">{type?.label}</span>
-            {p.status === "sold" && <span className="rounded-full bg-gold-500 px-2.5 py-1 text-xs font-semibold text-graphite-950">Продано</span>}
+            {p.status === "sold" && <span className="rounded-full bg-gold-500 px-2.5 py-1 text-xs font-semibold text-graphite-950">{isRent(p.type) ? "Сдано" : "Продано"}</span>}
             {p.isDemo && <DemoBadge />}
           </div>
           <div className="pointer-events-auto"><FavoriteButton id={p.id} /></div>
@@ -66,7 +66,7 @@ export function PropertyCard({ p, priority = false }: { p: PropertyView; priorit
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <Price usd={p.priceUsd} className="font-serif text-[26px] font-semibold leading-tight text-graphite-950" />
+        <Price p={p} className="font-serif text-[26px] font-semibold leading-tight text-graphite-950" />
         <h3 className="mt-2 line-clamp-2 text-[17px] font-semibold leading-snug text-graphite-900">
           <Link href={href} className="hover:text-gold-700">{p.title}</Link>
         </h3>

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { LeadForm } from "@/components/LeadForm";
 import { DISTRICTS, PROPERTY_TYPES } from "@/lib/site";
-import { REPAIRS, ROOM_OPTIONS, SERIES } from "@/lib/options";
+import { FURNITURE, REPAIRS, ROOM_OPTIONS, SERIES } from "@/lib/options";
 
 export const metadata: Metadata = {
   title: "Подобрать недвижимость",
-  description: "Оставьте заявку на подбор квартиры, дома или коммерческой недвижимости в Бишкеке. Риелтор подберёт варианты под ваш бюджет.",
+  description: "Оставьте заявку на покупку или аренду квартиры, дома или коммерческой недвижимости в Бишкеке. Риелтор подберёт варианты под ваш бюджет.",
   alternates: { canonical: "/podbor" },
 };
 
@@ -26,12 +26,13 @@ export default function PickPage() {
             messageLabel="Пожелания"
             messagePlaceholder="Например: рядом со школой, не первый этаж, с парковкой"
             extra={[
-              { name: "type", label: "Что ищете", type: "select", options: PROPERTY_TYPES.map((t) => t.label), required: true },
+              { name: "type", label: "Что ищете", type: "select", options: PROPERTY_TYPES.map((t) => t.plural), required: true },
               { name: "district", label: "Предпочтительный район", type: "select", options: ["Любой", ...DISTRICTS] },
-              { name: "budget", label: "Бюджет до, $", type: "number", required: true },
+              { name: "budget", label: "Бюджет до", placeholder: "$90 000 или 35 000 сом в месяц", required: true },
               { name: "rooms", label: "Комнат", type: "select", options: [...ROOM_OPTIONS.map((r) => r.label), "Не важно"] },
               { name: "series", label: "Серия дома", type: "select", options: ["Не важно", ...SERIES] },
               { name: "condition", label: "Ремонт", type: "select", options: ["Не важно", ...REPAIRS] },
+              { name: "furniture", label: "Мебель", type: "select", options: ["Не важно", ...FURNITURE] },
               { name: "purpose", label: "Цель покупки", type: "select", options: ["Для жизни", "Инвестиции", "Под аренду", "Для бизнеса"] },
               { name: "payment", label: "Способ оплаты", type: "select", options: ["Наличные", "Ипотека", "Рассрочка", "Обмен"] },
             ]}

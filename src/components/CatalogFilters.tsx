@@ -3,15 +3,17 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { CatalogParams } from "@/lib/properties";
-import { FLOOR_OPTIONS, HOUSING_CLASSES, REPAIRS, ROOM_OPTIONS, SERIES, hasField, type Facets } from "@/lib/options";
-import { DISTRICTS, PROPERTY_TYPES, typeBySlug } from "@/lib/site";
+import { FLOOR_OPTIONS, FURNITURE, HOUSING_CLASSES, REPAIRS, ROOM_OPTIONS, SERIES, hasField, type Facets } from "@/lib/options";
+import { DISTRICTS, typeBySlug } from "@/lib/site";
 import { OptionPicker } from "./OptionPicker";
+import { TypeOptions } from "./TypeOptions";
 import { SearchIcon } from "./icons";
 
 const same = (list: readonly string[]) => list.map((v) => ({ value: v, label: v }));
 const DISTRICT_OPTIONS = same(DISTRICTS);
 const CLASS_OPTIONS = same(HOUSING_CLASSES);
 const SERIES_OPTIONS = same(SERIES);
+const FURNITURE_OPTIONS = same(FURNITURE);
 const REPAIR_OPTIONS = same(REPAIRS);
 
 type Props = { params: CatalogParams; facets: Facets; activeCount: number };
@@ -26,7 +28,12 @@ function FiltersForm({ params, facets, activeCount, onReset }: Props & { onReset
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [tip, setTip] = useState(params.tip ?? "");
-  const has = (f: Parameters<typeof hasField>[1]) => hasField(typeBySlug(tip)?.value, f);
+  // Аренду обычно считают в сомах, продажу — в долларах
+  const [picked, setPicked] = useState(params.valyuta);
+  const type = typeBySlug(tip);
+  const currency = picked ?? (type?.deal === "rent" ? "kgs" : "usd");
+  const sign = currency === "kgs" ? "сом" : "$";
+  const has = (f: Parameters<typeof hasField>[1]) => hasField(type?.value, f);
   // Счётчики посчитаны для типа из адресной строки; при смене типа до применения они были бы неверными
   const counts = tip === (params.tip ?? "") ? facets : undefined;
 
@@ -36,6 +43,7 @@ function FiltersForm({ params, facets, activeCount, onReset }: Props & { onReset
       const s = String(v).trim();
       if (s) qs.append(k, s);
     }
+    if (!qs.has("cenaOt") && !qs.has("cenaDo")) qs.delete("valyuta");
     const s = qs.toString();
     router.push(s ? `/katalog?${s}` : "/katalog", { scroll: false });
     setMobileOpen(false);
@@ -65,10 +73,10 @@ function FiltersForm({ params, facets, activeCount, onReset }: Props & { onReset
 
       <div id="filters-panel" className={`mt-4 gap-4 sm:grid-cols-2 lg:grid lg:grid-cols-4 ${mobileOpen ? "grid" : "hidden"}`}>
         <label className="block">
-          <span className="filter-label">Тип недвижимости</span>
+          <span className="filter-label">Категория</span>
           <select name="tip" value={tip} onChange={(e) => setTip(e.target.value)} className="field">
-            <option value="">Все типы</option>
-            {PROPERTY_TYPES.map((t) => <option key={t.slug} value={t.slug}>{t.plural}</option>)}
+            <option value="">Все категории</option>
+            <TypeOptions by="slug" />
           </select>
         </label>
         <div>
@@ -82,10 +90,14 @@ function FiltersForm({ params, facets, activeCount, onReset }: Props & { onReset
           </div>
         )}
         <fieldset className="block">
-          <legend className="filter-label">Цена, $</legend>
+          <legend className="filter-label">Цена{type?.unit ? ` / ${type.unit}` : ""}</legend>
           <div className="flex gap-2">
-            <input name="cenaOt" type="number" min={0} step="any" inputMode="numeric" defaultValue={params.cenaOt} placeholder="от" aria-label="Цена от, $" className="field" />
-            <input name="cenaDo" type="number" min={0} step="any" inputMode="numeric" defaultValue={params.cenaDo} placeholder="до" aria-label="Цена до, $" className="field" />
+            <input name="cenaOt" type="number" min={0} step="any" inputMode="numeric" defaultValue={params.cenaOt} placeholder="от" aria-label={`Цена от, ${sign}`} className="field min-w-0 !px-3" />
+            <input name="cenaDo" type="number" min={0} step="any" inputMode="numeric" defaultValue={params.cenaDo} placeholder="до" aria-label={`Цена до, ${sign}`} className="field min-w-0 !px-3" />
+            <select name="valyuta" aria-label="Валюта цены" value={currency} onChange={(e) => setPicked(e.target.value)} className="field !w-[76px] shrink-0 !px-2">
+              <option value="usd">$</option>
+              <option value="kgs">сом</option>
+            </select>
           </div>
         </fieldset>
         <fieldset className="block">
@@ -114,6 +126,12 @@ function FiltersForm({ params, facets, activeCount, onReset }: Props & { onReset
           <div>
             <span className="filter-label">Ремонт</span>
             <OptionPicker name="remont" title="Ремонт" placeholder="Любой" options={REPAIR_OPTIONS} defaultValue={params.remont} counts={counts?.remont} />
+          </div>
+        )}
+        {has("furniture") && (
+          <div>
+            <span className="filter-label">Мебель</span>
+            <OptionPicker name="mebel" title="Мебель" placeholder="Не важно" options={FURNITURE_OPTIONS} defaultValue={params.mebel} counts={counts?.mebel} />
           </div>
         )}
         {has("series") && (

@@ -13,8 +13,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = typeBySlug((await params).kategoriya);
   if (!t) return {};
   return {
-    title: `${t.plural} в Бишкеке — купить`,
-    description: `${t.plural} в Бишкеке: актуальные предложения с фото, ценами в долларах и сомах, юридической проверкой и сопровождением сделки.`,
+    title: t.deal === "rent" ? `${t.plural} в Бишкеке` : `${t.plural} в Бишкеке — купить`,
+    description: `${t.plural} в Бишкеке: актуальные предложения с фото, ценами в долларах и сомах, ${t.deal === "rent" ? "фильтрами по району, комнатам и мебели" : "юридической проверкой и сопровождением сделки"}.`,
     alternates: { canonical: `/katalog/${t.slug}` },
   };
 }

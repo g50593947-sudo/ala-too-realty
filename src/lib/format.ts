@@ -1,12 +1,26 @@
-import { USD_KGS_RATE } from "./site";
+import { USD_KGS_RATE, typeByValue } from "./site";
 
 export type Currency = "USD" | "KGS";
 
 const nf = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
 
 export function formatPrice(usd: number, currency: Currency) {
-  if (currency === "KGS") return `${nf.format(Math.round((usd * USD_KGS_RATE) / 500) * 500)} сом`;
+  if (currency === "KGS") {
+    const kgs = usd * USD_KGS_RATE;
+    // Небольшие суммы (аренда, платежи) округляем точнее
+    const step = kgs < 100_000 ? 100 : 500;
+    return `${nf.format(Math.round(kgs / step) * step)} сом`;
+  }
   return `$${nf.format(usd)}`;
+}
+
+type Priced = { type: string; priceUsd: number; priceKgs: number | null };
+
+/** Цена объекта: сомы — точные, если их указали; у аренды — «/ мес.» или «/ сутки» */
+export function objectPrice(p: Priced, currency: Currency, withUnit = true) {
+  const price = currency === "KGS" && p.priceKgs ? `${nf.format(p.priceKgs)} сом` : formatPrice(p.priceUsd, currency);
+  const unit = typeByValue(p.type)?.unit;
+  return unit && withUnit ? `${price} / ${unit}` : price;
 }
 
 export const formatNumber = (n: number, digits = 0) =>

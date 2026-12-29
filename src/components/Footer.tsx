@@ -29,7 +29,7 @@ export function Footer() {
           <h2 className="footer-title">Клиентам</h2>
           <ul className="space-y-3 text-sm">
             <li><Link className="footer-link" href="/podbor">Подобрать недвижимость</Link></li>
-            <li><Link className="footer-link" href="/prodat">Продать недвижимость</Link></li>
+            <li><Link className="footer-link" href="/prodat">Продать или сдать</Link></li>
             <li><Link className="footer-link" href="/ipoteka">Ипотечный калькулятор</Link></li>
             <li><Link className="footer-link" href="/#komanda">Наши риелторы</Link></li>
             <li><Link className="footer-link" href="/#voprosy">Частые вопросы</Link></li>

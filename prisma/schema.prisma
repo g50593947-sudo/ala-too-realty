@@ -12,11 +12,13 @@ model Property {
   id           Int      @id @default(autoincrement())
   slug         String   @unique
   title        String
-  /// apartment | house | newbuild | commercial | land
+  /// apartment | house | rent_apartment | rent_house | daily | commercial | land | newbuild
   type         String
   district     String
   address      String
   priceUsd     Int
+  /// Точная цена в сомах, если её указали в сомах. Для аренды цена — за месяц или сутки
+  priceKgs     Int?
   /// 0 — студия
   rooms        Int?
   area         Float
@@ -30,6 +32,7 @@ model Property {
   /// Цокольный | Пентхаус | Мансарда
   floorType    String?
   housingClass String?
+  furniture    String?
   /// Серия дома
   series       String?
   /// Для новостроек: название ЖК и срок сдачи

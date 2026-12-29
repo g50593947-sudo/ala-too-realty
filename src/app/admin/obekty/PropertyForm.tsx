@@ -4,8 +4,9 @@ import { startTransition, useActionState, useState } from "react";
 import Link from "next/link";
 import type { Agent } from "@prisma/client";
 import type { PropertyView } from "@/lib/properties";
-import { DISTRICTS, PROPERTY_TYPES } from "@/lib/site";
-import { FLOOR_TYPES, HOUSING_CLASSES, REPAIRS, SERIES, hasField, type SpecField } from "@/lib/options";
+import { DISTRICTS, USD_KGS_RATE, isRent, typeByValue } from "@/lib/site";
+import { FLOOR_TYPES, FURNITURE, HOUSING_CLASSES, REPAIRS, SERIES, hasField, type SpecField } from "@/lib/options";
+import { TypeOptions } from "@/components/TypeOptions";
 import { OptionPicker } from "@/components/OptionPicker";
 import { savePropertyAction, type PropertyFormState } from "../actions";
 
@@ -53,7 +54,11 @@ export function PropertyForm({ property, agents }: { property?: PropertyView; ag
   const [state, action, pending] = useActionState<PropertyFormState, FormData>(savePropertyAction, {});
   const e = state.errors ?? {};
   const p = property;
-  const [type, setType] = useState(p?.type ?? "apartment");
+  const [type, setType] = useState<string>(p?.type ?? "apartment");
+  // Пока валюту не выбрали вручную: аренда — в сомах, продажа — в долларах
+  const [picked, setPicked] = useState<string | undefined>(p ? (p.priceKgs ? "KGS" : "USD") : undefined);
+  const currency = picked ?? (isRent(type) ? "KGS" : "USD");
+  const unit = typeByValue(type)?.unit;
 
   const inv = (n: string) => (e[n] ? ("true" as const) : undefined);
 
@@ -73,23 +78,31 @@ export function PropertyForm({ property, agents }: { property?: PropertyView; ag
       <section className="card grid gap-5 md:grid-cols-2">
         <h2 className="font-serif text-2xl md:col-span-2">Основное</h2>
         <Field errors={e} name="title" label="Название *" wide><input id="f-title" name="title" defaultValue={p?.title} className="admin-input" aria-invalid={inv("title")} /></Field>
-        <Field errors={e} name="type" label="Тип *">
+        <Field errors={e} name="type" label="Категория *">
           <select id="f-type" name="type" value={type} onChange={(ev) => setType(ev.target.value)} className="admin-input">
-            {PROPERTY_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+            <TypeOptions by="value" />
           </select>
         </Field>
         <Field errors={e} name="status" label="Статус">
           <select id="f-status" name="status" defaultValue={p?.status ?? "active"} className="admin-input">
             <option value="active">Опубликован</option>
             <option value="hidden">Скрыт</option>
-            <option value="sold">Продан</option>
+            <option value="sold">{isRent(type) ? "Сдан" : "Продан"}</option>
           </select>
         </Field>
         <Field errors={e} name="district" label="Район *">
           <OptionPicker id="f-district" name="district" title="Район Бишкека" placeholder="Выберите район" options={DISTRICT_OPTIONS} defaultValue={p ? [p.district] : []} single invalid={!!e.district} buttonClass="admin-input" />
         </Field>
         <Field errors={e} name="address" label="Адрес *"><input id="f-address" name="address" defaultValue={p?.address} className="admin-input" aria-invalid={inv("address")} /></Field>
-        <Field errors={e} name="priceUsd" label="Цена, $ *" hint="В сомах пересчитывается автоматически по курсу из настроек"><input id="f-priceUsd" name="priceUsd" type="number" min={1} defaultValue={p?.priceUsd} className="admin-input" aria-invalid={inv("priceUsd")} /></Field>
+        <Field errors={e} name="priceUsd" label={unit ? `Цена за ${unit === "мес." ? "месяц" : "сутки"} *` : "Цена *"} hint={`Вторая валюта считается сама по курсу ${USD_KGS_RATE} сом за $1`}>
+          <div className="flex gap-2">
+            <input id="f-priceUsd" name="price" type="number" min={1} step="any" inputMode="numeric" defaultValue={p?.priceKgs ?? p?.priceUsd} className="admin-input min-w-0 flex-1" aria-invalid={inv("priceUsd")} />
+            <select name="currency" aria-label="Валюта цены" value={currency} onChange={(ev) => setPicked(ev.target.value)} className="admin-input !w-24 shrink-0">
+              <option value="USD">$</option>
+              <option value="KGS">сом</option>
+            </select>
+          </div>
+        </Field>
         <Field errors={e} name="agentId" label="Риелтор">
           <select id="f-agentId" name="agentId" defaultValue={p?.agentId ?? ""} className="admin-input">
             <option value="">Не назначен</option>
@@ -118,6 +131,7 @@ export function PropertyForm({ property, agents }: { property?: PropertyView; ag
         </Spec>
         <Spec type={type} errors={e} name="floorsTotal" label="Этажей в доме"><input id="f-floorsTotal" name="floorsTotal" type="number" min={1} inputMode="numeric" defaultValue={p?.floorsTotal ?? ""} className="admin-input" /></Spec>
         <Spec type={type} errors={e} name="condition" label="Ремонт"><Select name="condition" value={p?.condition} options={REPAIRS} /></Spec>
+        <Spec type={type} errors={e} name="furniture" label="Мебель"><Select name="furniture" value={p?.furniture} options={FURNITURE} /></Spec>
         <Spec type={type} errors={e} name="series" label="Серия дома"><Select name="series" value={p?.series} options={SERIES} /></Spec>
         <Spec type={type} errors={e} name="housingClass" label="Класс жилья"><Select name="housingClass" value={p?.housingClass} options={HOUSING_CLASSES} /></Spec>
         <Spec type={type} errors={e} name="yearBuilt" label="Год постройки"><input id="f-yearBuilt" name="yearBuilt" type="number" inputMode="numeric" defaultValue={p?.yearBuilt ?? ""} className="admin-input" /></Spec>

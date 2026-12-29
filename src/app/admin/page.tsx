@@ -3,12 +3,12 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import { toView } from "@/lib/properties";
-import { typeByValue } from "@/lib/site";
-import { formatPrice } from "@/lib/format";
+import { propertyCode, typeByValue } from "@/lib/site";
+import { objectPrice } from "@/lib/format";
 import { DeleteButton } from "./DeleteButton";
 import { deletePropertyAction } from "./actions";
 
-const STATUS: Record<string, string> = { active: "Опубликован", hidden: "Скрыт", sold: "Продан" };
+const STATUS: Record<string, string> = { active: "Опубликован", hidden: "Скрыт", sold: "Продан / сдан" };
 
 export default async function AdminHome({ searchParams }: { searchParams: Promise<{ saved?: string; deleted?: string }> }) {
   await requireAdmin();
@@ -55,14 +55,14 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
                     <div>
                       <Link href={`/obekty/${p.slug}`} target="_blank" className="font-semibold hover:text-gold-700">{p.title}</Link>
                       <div className="text-xs text-graphite-500">
-                        AT-{String(p.id).padStart(4, "0")} {p.featured && "· ★ Популярный"} {p.isDemo && "· Демо"}
+                        {propertyCode(p.id)} {p.featured && "· ★ Популярный"} {p.isDemo && "· Демо"}
                       </div>
                     </div>
                   </div>
                 </td>
                 <td className="p-4">{typeByValue(p.type)?.label}</td>
                 <td className="p-4">{p.district}</td>
-                <td className="p-4 font-semibold">{formatPrice(p.priceUsd, "USD")}</td>
+                <td className="p-4 font-semibold">{objectPrice(p, p.priceKgs ? "KGS" : "USD")}</td>
                 <td className="p-4">
                   <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${p.status === "active" ? "bg-green-50 text-green-800" : p.status === "sold" ? "bg-gold-300/40 text-gold-700" : "bg-graphite-900/5 text-graphite-600"}`}>{STATUS[p.status]}</span>
                 </td>

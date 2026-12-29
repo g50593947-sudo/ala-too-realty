@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { FLOOR_TYPES, HOUSING_CLASSES, SERIES } from "./options";
+import { PROPERTY_TYPES, type PropertyType } from "./site";
+import { FLOOR_TYPES, FURNITURE, HOUSING_CLASSES, SERIES } from "./options";
 
 export const phoneSchema = z
   .string()
@@ -15,7 +16,7 @@ export type LeadKind = (typeof LEAD_KINDS)[number];
 export const LEAD_KIND_LABELS: Record<LeadKind, string> = {
   contact: "Обратная связь",
   viewing: "Запись на просмотр",
-  sell: "Продажа недвижимости",
+  sell: "Продать или сдать",
   pick: "Подбор недвижимости",
   agent: "Связь с риелтором",
 };
@@ -49,10 +50,11 @@ export const propertySchema = z.object({
     .max(90)
     .regex(/^[a-z0-9-]*$/, "Только латиница в нижнем регистре, цифры и дефис")
     .optional(),
-  type: z.enum(["apartment", "house", "newbuild", "commercial", "land"]),
+  type: z.enum(PROPERTY_TYPES.map((t) => t.value) as [PropertyType, ...PropertyType[]]),
   district: z.string().trim().min(2, "Укажите район"),
   address: z.string().trim().min(3, "Укажите адрес").max(200),
   priceUsd: z.coerce.number({ invalid_type_error: "Введите число" }).int().positive("Цена должна быть больше нуля"),
+  priceKgs: z.number().int().positive().nullable(),
   rooms: z.coerce.number().int().min(0).max(50).optional(),
   area: z.coerce.number({ invalid_type_error: "Введите число" }).positive("Площадь должна быть больше нуля"),
   landArea: z.coerce.number().min(0).optional(),
@@ -62,6 +64,7 @@ export const propertySchema = z.object({
   condition: z.string().trim().max(120).optional(),
   floorType: z.enum(FLOOR_TYPES).optional(),
   housingClass: z.enum(HOUSING_CLASSES).optional(),
+  furniture: z.enum(FURNITURE).optional(),
   series: z.enum(SERIES).optional(),
   complex: z.string().trim().max(120).optional(),
   completion: z.string().trim().max(120).optional(),

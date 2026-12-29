@@ -7,7 +7,7 @@ export const SITE = {
   shortName: "City Center",
   tagline: "Агентство недвижимости в Бишкеке",
   description:
-    "Агентство недвижимости «City Center» в Бишкеке: продажа квартир, частных домов, новостроек, коммерческой недвижимости и земельных участков. Юридическая проверка, ипотека, сопровождение сделки.",
+    "Агентство недвижимости «City Center» в Бишкеке: продажа и аренда квартир и домов, посуточная аренда, новостройки, коммерческая недвижимость и земельные участки. Юридическая проверка, ипотека, сопровождение сделки.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   phone: "+996 500 105 070",
   phoneHref: "tel:+996500105070",
@@ -49,19 +49,37 @@ export const propertyPhones = (slug: string) =>
 
 export const instagramLink = `https://instagram.com/${SITE.instagram}`;
 
-export type PropertyType = "apartment" | "house" | "newbuild" | "commercial" | "land";
+export type PropertyType = "apartment" | "house" | "rent_apartment" | "rent_house" | "daily" | "commercial" | "land" | "newbuild";
 
-/** Тип недвижимости: значение в БД, человекопонятный адрес и подписи */
-export const PROPERTY_TYPES: { value: PropertyType; slug: string; label: string; plural: string }[] = [
-  { value: "apartment", slug: "kvartiry", label: "Квартира", plural: "Квартиры" },
-  { value: "house", slug: "doma", label: "Частный дом", plural: "Частные дома" },
-  { value: "newbuild", slug: "novostroyki", label: "Новостройка", plural: "Новостройки" },
-  { value: "commercial", slug: "kommercheskaya", label: "Коммерческая", plural: "Коммерческая недвижимость" },
-  { value: "land", slug: "uchastki", label: "Земельный участок", plural: "Земельные участки" },
+type TypeInfo = {
+  /** Значение в БД */
+  value: PropertyType;
+  /** Адрес раздела каталога */
+  slug: string;
+  label: string;
+  plural: string;
+  deal: "sale" | "rent";
+  /** За какой срок указана цена аренды */
+  unit?: "мес." | "сутки";
+  /** Фото плитки на главной (Unsplash) */
+  photo: string;
+};
+
+/** Категории в том порядке, в котором их видят клиенты и риелторы */
+export const PROPERTY_TYPES: TypeInfo[] = [
+  { value: "apartment", slug: "kvartiry", label: "Квартира", plural: "Квартиры", deal: "sale", photo: "1545324418-cc1a3fa10c00" },
+  { value: "house", slug: "doma", label: "Дом", plural: "Дома", deal: "sale", photo: "1580587771525-78b9dba3b914" },
+  { value: "rent_apartment", slug: "arenda-kvartir", label: "Аренда квартиры", plural: "Аренда квартир", deal: "rent", unit: "мес.", photo: "1522708323590-d24dbb6b0267" },
+  { value: "rent_house", slug: "arenda-domov", label: "Аренда дома", plural: "Аренда домов", deal: "rent", unit: "мес.", photo: "1568605114967-8130f3a36994" },
+  { value: "daily", slug: "posutochno", label: "Посуточная аренда", plural: "Посуточная аренда", deal: "rent", unit: "сутки", photo: "1505693416388-ac5ce068fe85" },
+  { value: "commercial", slug: "kommercheskaya", label: "Коммерческая", plural: "Коммерческая недвижимость", deal: "sale", photo: "1486406146926-c627a92ad1ab" },
+  { value: "land", slug: "uchastki", label: "Земельный участок", plural: "Земельные участки", deal: "sale", photo: "1500382017468-9049fed747ef" },
+  { value: "newbuild", slug: "novostroyki", label: "Новостройка", plural: "Новостройки от застройщика", deal: "sale", photo: "1504307651254-35680f356dfd" },
 ];
 
 export const typeBySlug = (slug?: string) => PROPERTY_TYPES.find((t) => t.slug === slug);
 export const typeByValue = (value?: string) => PROPERTY_TYPES.find((t) => t.value === value);
+export const isRent = (value?: string) => typeByValue(value)?.deal === "rent";
 
 /** Районы для админки, поиска и форм: сначала популярные, затем микрорайоны и остальные по алфавиту */
 export const DISTRICTS = [
@@ -223,6 +241,7 @@ export const DISTRICTS = [
 
 export const NAV = [
   { href: "/katalog", label: "Каталог" },
+  { href: "/katalog/arenda-kvartir", label: "Аренда" },
   { href: "/katalog/novostroyki", label: "Новостройки" },
   { href: "/#uslugi", label: "Услуги" },
   { href: "/ipoteka", label: "Ипотека" },

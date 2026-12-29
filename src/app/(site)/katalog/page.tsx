@@ -13,7 +13,7 @@ const pick = (sp: Record<string, string | string[] | undefined>): CatalogParams 
   };
   return {
     q: g("q"), tip: g("tip"), rayon: many("rayon"), komnaty: many("komnaty"), etazh: many("etazh"), klass: many("klass"),
-    seriya: many("seriya"), remont: many("remont"), nePervyy: g("nePervyy"), nePosledniy: g("nePosledniy"),
+    seriya: many("seriya"), remont: many("remont"), mebel: many("mebel"), valyuta: g("valyuta"), nePervyy: g("nePervyy"), nePosledniy: g("nePosledniy"),
     etazheyOt: g("etazheyOt"), etazheyDo: g("etazheyDo"), cenaOt: g("cenaOt"), cenaDo: g("cenaDo"),
     ploshchadOt: g("ploshchadOt"), ploshchadDo: g("ploshchadDo"), sort: g("sort"),
   };
@@ -23,7 +23,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const t = typeBySlug(pick(await searchParams).tip);
   return {
     title: t ? `${t.plural} в Бишкеке` : "Каталог недвижимости в Бишкеке",
-    description: "Квартиры, частные дома, новостройки, коммерческая недвижимость и земельные участки в Бишкеке. Фильтры по цене, району, площади, комнатам, этажу, серии и ремонту.",
+    description: "Продажа и аренда квартир и домов, посуточная аренда, новостройки, коммерческая недвижимость и участки в Бишкеке. Фильтры по цене, району, комнатам, этажу, ремонту и мебели.",
     alternates: { canonical: t ? `/katalog/${t.slug}` : "/katalog" },
   };
 }

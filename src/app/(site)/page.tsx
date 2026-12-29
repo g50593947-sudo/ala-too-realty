@@ -3,7 +3,8 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { getByType, getFeatured } from "@/lib/properties";
 import { ADVANTAGES, FAQ, REVIEWS, SERVICES, WHY_US } from "@/lib/content";
-import { IMG } from "@/lib/images";
+import { IMG, u } from "@/lib/images";
+import { plural } from "@/lib/format";
 import { PROPERTY_TYPES } from "@/lib/site";
 import { HeroSearch } from "@/components/HeroSearch";
 import { PropertyCard } from "@/components/PropertyCard";
@@ -48,7 +49,7 @@ export default async function HomePage() {
               Найдём место, которое вы назовёте <em className="font-medium not-italic text-gold-300">домом</em>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
-              Квартиры, дома, новостройки и коммерческие объекты с юридической проверкой и сопровождением сделки от первого просмотра до ключей.
+              Продажа и аренда квартир и домов, новостройки и коммерческие объекты. Проверяем документы и сопровождаем сделку от первого просмотра до ключей.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/katalog" className="btn-gold">Смотреть каталог <ArrowIcon className="h-4 w-4" /></Link>
@@ -62,17 +63,22 @@ export default async function HomePage() {
       </section>
 
       {/* Категории */}
-      <section className="border-b border-graphite-900/5 bg-white">
-        <div className="container grid grid-cols-2 gap-px overflow-hidden sm:grid-cols-3 lg:grid-cols-5">
-          {PROPERTY_TYPES.map((t) => (
-            <Link key={t.slug} href={`/katalog/${t.slug}`} className="group flex items-center justify-between gap-3 px-2 py-6 transition hover:text-gold-700 sm:px-5">
-              <span>
-                <span className="block font-semibold">{t.plural}</span>
-                <span className="text-sm text-graphite-500">{countOf(t.value)} в каталоге</span>
-              </span>
-              <ArrowIcon className="h-4 w-4 -translate-x-1 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
-            </Link>
-          ))}
+      <section aria-label="Категории недвижимости" className="border-b border-graphite-900/5 bg-white py-10 md:py-14">
+        <div className="container grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          {PROPERTY_TYPES.map((t) => {
+            const n = countOf(t.value);
+            return (
+              <Link key={t.slug} href={`/katalog/${t.slug}`} className="group flex flex-col overflow-hidden rounded-2xl bg-milk-100 transition hover:shadow-card">
+                <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl">
+                  <Image src={u(t.photo, 700)} alt="" fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                  <span className="absolute bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-graphite-950/75 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur">
+                    {n ? `${n} ${plural(n, ["объект", "объекта", "объектов"])}` : "Скоро"}
+                  </span>
+                </span>
+                <span className="grid flex-1 place-items-center px-2 py-4 text-center font-semibold leading-snug transition group-hover:text-gold-700">{t.plural}</span>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -128,7 +134,7 @@ export default async function HomePage() {
                     <p className="text-sm text-gold-400">{p.complex}</p>
                     <h3 className="mt-1 font-semibold">{p.title}</h3>
                     <div className="mt-4 flex items-end justify-between gap-3">
-                      <Price usd={p.priceUsd} className="font-serif text-2xl text-milk-50" secondaryClassName="!text-milk-100/50" />
+                      <Price p={p} className="font-serif text-2xl text-milk-50" secondaryClassName="!text-milk-100/50" />
                       <span className="text-right text-sm text-milk-100/60">Сдача:<br />{p.completion}</span>
                     </div>
                   </div>

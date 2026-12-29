@@ -1,5 +1,6 @@
 "use server";
 
+import { USD_KGS_RATE } from "@/lib/site";
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -94,13 +95,18 @@ export async function savePropertyAction(_: PropertyFormState, fd: FormData): Pr
     return { errors: { images: (e as Error).message } };
   }
 
+  // Цену можно ввести в долларах или сомах; сомы храним точно, доллары нужны для поиска и сортировки
+  const amount = Math.round(Number(String(fd.get("price") ?? "").replace(/\s/g, "").replace(",", ".")));
+  const inKgs = fd.get("currency") === "KGS" && amount > 0;
+
   const raw = {
     title: fd.get("title"),
     slug: optional(fd.get("slug")),
     type: fd.get("type"),
     district: String(fd.get("district") ?? ""),
     address: fd.get("address"),
-    priceUsd: fd.get("priceUsd"),
+    priceUsd: inKgs ? Math.max(1, Math.round(amount / USD_KGS_RATE)) : amount,
+    priceKgs: inKgs ? amount : null,
     rooms: optional(fd.get("rooms")),
     area: fd.get("area"),
     landArea: optional(fd.get("landArea")),
@@ -110,6 +116,7 @@ export async function savePropertyAction(_: PropertyFormState, fd: FormData): Pr
     condition: optional(fd.get("condition")),
     floorType: optional(fd.get("floorType")),
     housingClass: optional(fd.get("housingClass")),
+    furniture: optional(fd.get("furniture")),
     series: optional(fd.get("series")),
     complex: optional(fd.get("complex")),
     completion: optional(fd.get("completion")),
@@ -155,6 +162,7 @@ export async function savePropertyAction(_: PropertyFormState, fd: FormData): Pr
     condition: d.condition ?? null,
     floorType: d.floorType ?? null,
     housingClass: d.housingClass ?? null,
+    furniture: d.furniture ?? null,
     series: d.series ?? null,
     complex: d.complex ?? null,
     completion: d.completion ?? null,

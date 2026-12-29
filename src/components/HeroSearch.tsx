@@ -1,5 +1,6 @@
-import { DISTRICTS, PROPERTY_TYPES } from "@/lib/site";
+import { DISTRICTS } from "@/lib/site";
 import { ROOM_OPTIONS } from "@/lib/options";
+import { TypeOptions } from "./TypeOptions";
 import { SearchIcon } from "./icons";
 
 /** Поиск на главном экране: обычная GET-форма, работает даже без JavaScript */
@@ -12,10 +13,10 @@ export function HeroSearch() {
           <input name="q" placeholder="ЖК, улица, район…" className="hero-input" />
         </label>
         <label className="hero-field md:border-r">
-          <span className="hero-label">Тип</span>
+          <span className="hero-label">Категория</span>
           <select name="tip" className="hero-input" defaultValue="">
-            <option value="">Любой</option>
-            {PROPERTY_TYPES.map((t) => <option key={t.slug} value={t.slug}>{t.plural}</option>)}
+            <option value="">Все</option>
+            <TypeOptions by="slug" />
           </select>
         </label>
         <label className="hero-field md:border-r">
@@ -32,10 +33,16 @@ export function HeroSearch() {
             {ROOM_OPTIONS.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
           </select>
         </label>
-        <label className="hero-field">
-          <span className="hero-label">Цена до, $</span>
-          <input name="cenaDo" type="number" min={0} step={1000} inputMode="numeric" placeholder="Без ограничений" className="hero-input" />
-        </label>
+        <div className="hero-field">
+          <label htmlFor="hero-price" className="hero-label">Цена до</label>
+          <span className="flex items-center">
+            <input id="hero-price" name="cenaDo" type="number" min={0} step="any" inputMode="numeric" placeholder="Любая" className="hero-input min-w-0" />
+            <select name="valyuta" aria-label="Валюта цены" defaultValue="usd" className="shrink-0 bg-transparent py-1 text-[15px] font-medium outline-none">
+              <option value="usd">$</option>
+              <option value="kgs">сом</option>
+            </select>
+          </span>
+        </div>
         <button type="submit" className="btn-gold h-14 md:ml-2 md:h-[58px] md:rounded-full md:px-7">
           <SearchIcon className="h-5 w-5" /> Найти
         </button>

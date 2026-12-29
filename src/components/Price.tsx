@@ -1,21 +1,23 @@
 "use client";
 
-import { formatPrice } from "@/lib/format";
+import { objectPrice } from "@/lib/format";
 import { useApp } from "./Providers";
 
 /** Цена в выбранной валюте; под ней — во второй валюте */
-export function Price({ usd, className = "", secondaryClassName = "", showSecondary = true }: {
-  usd: number;
+export function Price({ p, className = "", secondaryClassName = "", showSecondary = true }: {
+  p: { type: string; priceUsd: number; priceKgs: number | null };
   className?: string;
   secondaryClassName?: string;
   showSecondary?: boolean;
 }) {
-  const { currency } = useApp();
+  const { currency: selected, currencyChosen } = useApp();
+  // Пока валюту не переключили, первой стоит та, в которой цену назвал риелтор
+  const currency = !currencyChosen && p.priceKgs ? "KGS" : selected;
   const other = currency === "USD" ? "KGS" : "USD";
   return (
     <span className="inline-flex flex-col">
-      <span className={className}>{formatPrice(usd, currency)}</span>
-      {showSecondary && <span className={`text-sm text-graphite-500 ${secondaryClassName}`}>≈ {formatPrice(usd, other)}</span>}
+      <span className={className}>{objectPrice(p, currency)}</span>
+      {showSecondary && <span className={`text-sm text-graphite-500 ${secondaryClassName}`}>{other === "KGS" && p.priceKgs ? "" : "≈ "}{objectPrice(p, other, false)}</span>}
     </span>
   );
 }

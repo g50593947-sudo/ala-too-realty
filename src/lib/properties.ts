@@ -1,7 +1,7 @@
 import "server-only";
 import type { Prisma, Property, Agent } from "@prisma/client";
 import { prisma } from "./prisma";
-import { typeBySlug } from "./site";
+import { PROPERTY_TYPES, USD_KGS_RATE, typeBySlug, typeByValue } from "./site";
 import { TOP_FLOOR, type Facets } from "./options";
 
 export type PropertyView = Omit<Property, "features" | "images"> & {
@@ -33,12 +33,15 @@ export type CatalogParams = {
   klass?: string[];
   seriya?: string[];
   remont?: string[];
+  mebel?: string[];
   nePervyy?: string;
   nePosledniy?: string;
   etazheyOt?: string;
   etazheyDo?: string;
   cenaOt?: string;
   cenaDo?: string;
+  /** Валюта цены в фильтре: usd (по умолчанию) или kgs */
+  valyuta?: string;
   ploshchadOt?: string;
   ploshchadDo?: string;
   sort?: string;
@@ -59,6 +62,8 @@ export async function searchProperties(params: CatalogParams) {
   if (params.seriya?.length) where.series = { in: params.seriya };
   if (params.remont?.length) where.condition = { in: params.remont };
 
+  if (params.mebel?.length) where.furniture = { in: params.mebel };
+
   const and: Prisma.PropertyWhereInput[] = [];
   const rooms = (params.komnaty ?? []).map(Number).filter((n) => Number.isInteger(n) && n >= 0);
   if (rooms.length) and.push({ OR: rooms.map((r) => ({ rooms: r >= 6 ? { gte: 6 } : r })) });
@@ -78,7 +83,8 @@ export async function searchProperties(params: CatalogParams) {
 
   const priceFrom = num(params.cenaOt);
   const priceTo = num(params.cenaDo);
-  if (priceFrom !== undefined || priceTo !== undefined) where.priceUsd = { gte: priceFrom, lte: priceTo };
+  const inKgs = params.valyuta === "kgs";
+  if (!inKgs && (priceFrom !== undefined || priceTo !== undefined)) where.priceUsd = { gte: priceFrom, lte: priceTo };
 
   const areaFrom = num(params.ploshchadOt);
   const areaTo = num(params.ploshchadDo);
@@ -95,6 +101,13 @@ export async function searchProperties(params: CatalogParams) {
 
   let items = (await prisma.property.findMany({ where, orderBy })).map(toView);
 
+  if (inKgs) {
+    items = items.filter((p) => {
+      const kgs = p.priceKgs ?? p.priceUsd * USD_KGS_RATE;
+      return kgs >= (priceFrom ?? 0) && kgs <= (priceTo ?? Infinity);
+    });
+  }
+
   const top = (p: PropertyView) => p.floorType === "Пентхаус" || p.floorType === "Мансарда";
   if (params.nePervyy) items = items.filter((p) => p.floorType !== "Цокольный" && (top(p) || (p.floor ?? 0) > 1));
   if (params.nePosledniy) items = items.filter((p) => !top(p) && p.floor !== null && p.floorsTotal !== null && p.floor < p.floorsTotal);
@@ -104,7 +117,7 @@ export async function searchProperties(params: CatalogParams) {
   if (q) {
     const words = q.split(/\s+/).filter(Boolean);
     items = items.filter((p) => {
-      const hay = [p.title, p.district, p.address, p.description, p.complex ?? "", p.series ?? "", p.condition ?? "", p.housingClass ?? "", ...p.features].join(" ").toLowerCase();
+      const hay = [p.title, p.district, p.address, p.description, p.complex ?? "", p.series ?? "", p.condition ?? "", p.housingClass ?? "", p.furniture ?? "", typeByValue(p.type)?.plural ?? "", typeByValue(p.type)?.label ?? "", ...p.features].join(" ").toLowerCase();
       return words.every((w) => hay.includes(w));
     });
   }
@@ -115,9 +128,9 @@ export async function searchProperties(params: CatalogParams) {
 export async function getFacets(tip?: string): Promise<Facets> {
   const rows = await prisma.property.findMany({
     where: { status: "active", type: typeBySlug(tip)?.value },
-    select: { district: true, rooms: true, floor: true, floorType: true, housingClass: true, series: true, condition: true },
+    select: { district: true, rooms: true, floor: true, floorType: true, housingClass: true, series: true, condition: true, furniture: true },
   });
-  const f: Facets = { rayon: {}, komnaty: {}, etazh: {}, klass: {}, seriya: {}, remont: {} };
+  const f: Facets = { rayon: {}, komnaty: {}, etazh: {}, klass: {}, seriya: {}, remont: {}, mebel: {} };
   const add = (k: keyof Facets, v: string | number | null) => {
     if (v !== null) f[k][v] = (f[k][v] ?? 0) + 1;
   };
@@ -129,6 +142,7 @@ export async function getFacets(tip?: string): Promise<Facets> {
     add("klass", r.housingClass);
     add("seriya", r.series);
     add("remont", r.condition);
+    add("mebel", r.furniture);
   }
   return f;
 }
@@ -157,8 +171,11 @@ export async function getBySlug(slug: string) {
 }
 
 export async function getSimilar(p: PropertyView, limit = 3) {
+  // К аренде предлагаем аренду, к продаже — продажу
+  const info = typeByValue(p.type);
+  const types = PROPERTY_TYPES.filter((t) => t.deal === info?.deal && t.unit === info?.unit).map((t) => t.value);
   const items = await prisma.property.findMany({
-    where: { status: "active", id: { not: p.id }, OR: [{ type: p.type }, { district: p.district }] },
+    where: { status: "active", id: { not: p.id }, type: { in: types }, OR: [{ type: p.type }, { district: p.district }] },
     take: 20,
   });
   return items
