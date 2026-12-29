@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { PROPERTY_TYPES, SITE } from "@/lib/site";
 
-export const revalidate = 3600;
+// Не собирать заранее: при сборке в Docker база демонстрационная
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const items = await prisma.property.findMany({ where: { status: { not: "hidden" } }, select: { slug: true, updatedAt: true } });
