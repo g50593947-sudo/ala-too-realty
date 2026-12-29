@@ -56,7 +56,10 @@ export function PropertyForm({ property, agents }: { property?: PropertyView; ag
           </select>
         </Field>
         <Field errors={e} name="district" label="Район *">
-          <select id="f-district" name="district" defaultValue={p?.district ?? DISTRICTS[0]} className="admin-input">
+          <select id="f-district" name="district" defaultValue={p?.district ?? ""} className="admin-input">
+            <option value="" disabled>Выберите район</option>
+            {/* Район старого объявления, которого нет в списке: оставляем, чтобы он не сменился сам при сохранении */}
+            {p && !(DISTRICTS as readonly string[]).includes(p.district) && <option>{p.district}</option>}
             {DISTRICTS.map((d) => <option key={d}>{d}</option>)}
           </select>
         </Field>
