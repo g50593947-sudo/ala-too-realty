@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBySlug, getSimilar } from "@/lib/properties";
-import { SITE, propertyCode, typeByValue, whatsappLink } from "@/lib/site";
+import { SITE, propertyCode, propertyPhones, typeByValue, whatsappLink } from "@/lib/site";
 import { formatNumber, formatPrice } from "@/lib/format";
 import { Gallery } from "@/components/Gallery";
 import { Price } from "@/components/Price";
@@ -36,6 +36,7 @@ export default async function PropertyPage({ params }: Props) {
   const similar = await getSimilar(p, 3);
   const type = typeByValue(p.type);
   const agent = p.agent;
+  const phones = propertyPhones(p.slug);
   const waHref = whatsappLink(`Здравствуйте! Интересует объект «${p.title}» (код ${propertyCode(p.id)}).`);
 
   const specs: [string, string | null | undefined][] = [
@@ -85,6 +86,14 @@ export default async function PropertyPage({ params }: Props) {
             </div>
             <h1 className="mt-3 max-w-3xl font-serif text-4xl font-medium leading-tight md:text-5xl">{p.title}</h1>
             <p className="mt-3 inline-flex items-center gap-1.5 text-graphite-600"><PinIcon className="h-5 w-5 text-gold-600" />{p.district}, {p.address}</p>
+            {/* На телефоне карточка с кнопками стоит внизу страницы, поэтому несколько номеров показываем и сверху */}
+            {phones.length > 1 && (
+              <div className="mt-4 flex flex-wrap gap-2 lg:hidden">
+                {phones.map(({ phone, href }) => (
+                  <a key={href} href={href} className="btn-outline !px-4 !py-2.5 text-sm"><PhoneIcon className="h-4 w-4 text-gold-600" />{phone}</a>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
@@ -157,7 +166,9 @@ export default async function PropertyPage({ params }: Props) {
               <Price usd={p.priceUsd} className="font-serif text-4xl font-semibold text-graphite-950" />
               {p.type !== "land" && <p className="mt-2 text-sm text-graphite-500">${formatNumber(Math.round(p.priceUsd / p.area))} за м²</p>}
               <div className="mt-6 grid gap-2">
-                <a href={SITE.phoneHref} className="btn-gold"><PhoneIcon className="h-4 w-4" />Позвонить {SITE.phone}</a>
+                {phones.map(({ phone, href }) => (
+                  <a key={href} href={href} className="btn-gold"><PhoneIcon className="h-4 w-4" />Позвонить {phone}</a>
+                ))}
                 <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn-outline"><WhatsAppIcon className="h-5 w-5 text-[#1DA851]" />Написать в WhatsApp</a>
                 <a href="#prosmotr" className="btn-dark">Записаться на просмотр</a>
                 <FavoriteButton id={p.id} variant="full" />

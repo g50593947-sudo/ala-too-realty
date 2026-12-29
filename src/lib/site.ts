@@ -35,6 +35,15 @@ export const whatsappLink = (text?: string) =>
 /** Код объекта, который видит клиент и который подставляется в сообщение WhatsApp */
 export const propertyCode = (id: number) => `CC-${String(id).padStart(4, "0")}`;
 
+/** Дополнительные прямые номера отдельных объявлений: адрес объявления (slug) → номера */
+const EXTRA_PHONES: Record<string, string[]> = {
+  "3-komnatnaya-kvartira-kievskaya-gogolya-134-m2": ["+996 559 529 029"],
+};
+
+/** Все номера для звонка по объекту: общий номер агентства и дополнительные */
+export const propertyPhones = (slug: string) =>
+  [SITE.phone, ...(EXTRA_PHONES[slug] ?? [])].map((phone) => ({ phone, href: `tel:${phone.replace(/[^\d+]/g, "")}` }));
+
 export const instagramLink = `https://instagram.com/${SITE.instagram}`;
 
 export type PropertyType = "apartment" | "house" | "newbuild" | "commercial" | "land";
