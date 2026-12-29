@@ -1,13 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import "./fonts.css";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import { MotionFx } from "@/components/MotionFx";
 import { Providers } from "@/components/Providers";
 import { IMG } from "@/lib/images";
-
-const serif = Cormorant_Garamond({ subsets: ["latin", "cyrillic"], weight: ["400", "500", "600", "700"], variable: "--font-serif", display: "swap" });
-const sans = Manrope({ subsets: ["latin", "cyrillic"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -49,7 +46,10 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="ru">
+      <head>
+        {["cormorant-cyrillic", "manrope-cyrillic"].map((f) => <link key={f} rel="preload" href={`/fonts/${f}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />)}
+      </head>
       <body>
         <noscript>
           <style>{`[class*="opacity-0"],.words>span{opacity:1!important;transform:none!important}`}</style>

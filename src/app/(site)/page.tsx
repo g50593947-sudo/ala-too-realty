@@ -21,7 +21,8 @@ import { FaqList } from "@/components/FaqList";
 import { ArrowIcon, ServiceIcon, StarIcon } from "@/components/icons";
 import { Price } from "@/components/Price";
 
-export const revalidate = 60;
+// Всегда читаем настоящую базу: при сборке есть только демо-данные
+export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const [featured, newbuilds, agents, counts, districts] = await Promise.all([

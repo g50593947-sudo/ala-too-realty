@@ -44,6 +44,7 @@ const EXTRA_PHONES: Record<string, string[]> = {
   "2-komnatnaya-kvartira-zhk-ala-too-62-m2": [SITE.phone2],
   "2-komnatnaya-kvartira-zhk-zaman-plus-69-m2": [SITE.phone2],
   "3-komnatnaya-kvartira-zhk-kap-stroy-city-105-m2": [SITE.phone2],
+  "3-komnatnaya-kvartira-zhk-teplyi-stan-90-m2": [SITE.phone2],
 };
 
 /** Все номера для звонка и WhatsApp по объекту: общий номер агентства и дополнительные */

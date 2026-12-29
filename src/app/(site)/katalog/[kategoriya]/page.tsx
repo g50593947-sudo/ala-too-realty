@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CatalogView } from "@/components/CatalogView";
-import { PROPERTY_TYPES, typeBySlug } from "@/lib/site";
+import { typeBySlug } from "@/lib/site";
 
 type Props = { params: Promise<{ kategoriya: string }> };
-
-export function generateStaticParams() {
-  return PROPERTY_TYPES.map((t) => ({ kategoriya: t.slug }));
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = typeBySlug((await params).kategoriya);
@@ -19,7 +15,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export const revalidate = 60;
+// Всегда читаем настоящую базу: при сборке есть только демо-данные
+export const dynamic = "force-dynamic";
 
 export default async function CategoryPage({ params }: Props) {
   const t = typeBySlug((await params).kategoriya);
