@@ -6,7 +6,7 @@ import { ClockIcon, InstagramIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } 
 
 export function ContactSection({ withMap = true }: { withMap?: boolean }) {
   const items = [
-    { icon: PhoneIcon, label: "Телефон", value: SITE.phone, href: SITE.phoneHref },
+    { icon: PhoneIcon, label: "Телефон", value: SITE.phone, href: SITE.phoneHref, second: { value: SITE.phone2, href: SITE.phone2Href } },
     { icon: WhatsAppIcon, label: "WhatsApp", value: SITE.phone, href: whatsappLink(), external: true },
     { icon: InstagramIcon, label: "Instagram", value: `@${SITE.instagram}`, href: instagramLink, external: true },
     { icon: MailIcon, label: "Электронная почта", value: SITE.email, href: `mailto:${SITE.email}` },
@@ -19,7 +19,7 @@ export function ContactSection({ withMap = true }: { withMap?: boolean }) {
           <div>
             <SectionHeading light eyebrow="Контакты" title="Приходите в гости или оставьте заявку" />
             <ul className="mt-10 grid gap-6 sm:grid-cols-2">
-              {items.map(({ icon: Icon, label, value, href, external }) => (
+              {items.map(({ icon: Icon, label, value, href, external, second }) => (
                 <li key={label} className="flex gap-4">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 text-gold-400"><Icon className="h-5 w-5" /></span>
                   <span>
@@ -29,6 +29,7 @@ export function ContactSection({ withMap = true }: { withMap?: boolean }) {
                     ) : (
                       <span className="mt-0.5 block font-medium">{value}</span>
                     )}
+                    {second && <a href={second.href} className="mt-1 block font-medium hover:text-gold-300">{second.value}</a>}
                   </span>
                 </li>
               ))}

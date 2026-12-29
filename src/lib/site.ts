@@ -11,6 +11,9 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   phone: "+996 500 105 070",
   phoneHref: "tel:+996500105070",
+  // Второй прямой номер: контакты, подвал и объявления из списка EXTRA_PHONES
+  phone2: "+996 559 529 029",
+  phone2Href: "tel:+996559529029",
   whatsapp: "996500105070",
   instagram: "uran_agent",
   email: "info@city-center.demo",
@@ -37,7 +40,7 @@ export const propertyCode = (id: number) => `CC-${String(id).padStart(4, "0")}`;
 
 /** Дополнительные прямые номера отдельных объявлений: адрес объявления (slug) → номера */
 const EXTRA_PHONES: Record<string, string[]> = {
-  "3-komnatnaya-kvartira-kievskaya-gogolya-134-m2": ["+996 559 529 029"],
+  "3-komnatnaya-kvartira-kievskaya-gogolya-134-m2": [SITE.phone2],
 };
 
 /** Все номера для звонка по объекту: общий номер агентства и дополнительные */
