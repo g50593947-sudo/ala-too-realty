@@ -10,7 +10,7 @@ export function Logo({ light = false }: { light?: boolean }) {
         <path d="m16 14 2.6 4.2-2.6 1.6-2.4-1.5Z" className="fill-milk-50" />
       </svg>
       <span className="leading-none">
-        <span className="block font-serif text-[22px] font-semibold tracking-tight">Ала-Тоо</span>
+        <span className="block font-serif text-[22px] font-semibold tracking-tight">{SITE.shortName}</span>
         <span className={`block text-[10px] font-semibold uppercase tracking-[0.22em] ${light ? "text-white/70" : "text-graphite-500"}`}>Недвижимость</span>
       </span>
     </Link>

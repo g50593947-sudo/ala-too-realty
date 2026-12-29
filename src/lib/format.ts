@@ -5,7 +5,7 @@ export type Currency = "USD" | "KGS";
 const nf = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
 
 export function formatPrice(usd: number, currency: Currency) {
-  if (currency === "KGS") return `${nf.format(Math.round((usd * USD_KGS_RATE) / 1000) * 1000)} сом`;
+  if (currency === "KGS") return `${nf.format(Math.round((usd * USD_KGS_RATE) / 500) * 500)} сом`;
   return `$${nf.format(usd)}`;
 }
 

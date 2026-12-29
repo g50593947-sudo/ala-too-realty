@@ -14,7 +14,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <header className="border-b border-graphite-900/10 bg-graphite-950 text-milk-50">
           <div className="container flex flex-wrap items-center justify-between gap-3 py-3">
             <div className="flex flex-wrap items-center gap-1 text-sm">
-              <Link href="/admin" className="mr-3 font-serif text-xl">Ала-Тоо · Админ</Link>
+              <Link href="/admin" className="mr-3 font-serif text-xl">City Center · Админ</Link>
               <Link href="/admin" className="rounded-full px-3 py-1.5 hover:bg-white/10">Объекты</Link>
               <Link href="/admin/obekty/novyy" className="rounded-full px-3 py-1.5 hover:bg-white/10">Добавить объект</Link>
               <Link href="/admin/zayavki" className="rounded-full px-3 py-1.5 hover:bg-white/10">Заявки</Link>

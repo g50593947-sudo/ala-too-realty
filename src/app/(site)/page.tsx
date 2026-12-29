@@ -203,7 +203,7 @@ export default async function HomePage() {
               <Reveal key={a.id} delay={i * 100}><AgentCard agent={a} /></Reveal>
             ))}
           </div>
-          <p className="mt-6 text-sm text-graphite-500">Имена, фото и контакты риелторов — демонстрационные.</p>
+          <p className="mt-6 text-sm text-graphite-500">Имена и фото риелторов — демонстрационные. Звонки и сообщения поступают на общий номер агентства.</p>
         </div>
       </section>
 

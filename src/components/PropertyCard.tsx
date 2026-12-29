@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { PropertyView } from "@/lib/properties";
-import { typeByValue, whatsappLink } from "@/lib/site";
+import { SITE, propertyCode, typeByValue, whatsappLink } from "@/lib/site";
 import { formatNumber, roomsLabel } from "@/lib/format";
 import { FavoriteButton } from "./FavoriteButton";
 import { Price } from "./Price";
-import { AreaIcon, BedIcon, PinIcon, StairsIcon, WhatsAppIcon } from "./icons";
+import { AreaIcon, BedIcon, PhoneIcon, PinIcon, StairsIcon, WhatsAppIcon } from "./icons";
 
 export function PropertyMeta({ p, className = "" }: { p: PropertyView; className?: string }) {
   return (
@@ -72,19 +72,20 @@ export function PropertyCard({ p, priority = false }: { p: PropertyView; priorit
           <PinIcon className="h-4 w-4 shrink-0" /> {p.district}
         </p>
         <PropertyMeta p={p} className="mt-4 border-t border-graphite-900/5 pt-4" />
-        <div className="mt-auto flex gap-2 pt-5">
-          <Link href={href} className="btn-dark flex-1 !py-2.5 text-sm">Подробнее</Link>
+        <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
           <a
-            href={whatsappLink(`Здравствуйте! Интересует объект «${p.title}» (ID ${p.id}).`)}
+            href={whatsappLink(`Здравствуйте! Интересует объект «${p.title}» (код ${propertyCode(p.id)}).`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-outline !px-3.5 !py-2.5 text-sm"
-            aria-label={`Связаться с риелтором по объекту «${p.title}»`}
-            title="Связаться с риелтором"
+            className="btn-outline !px-3 !py-2.5 text-sm"
+            aria-label={`Написать в WhatsApp по объекту «${p.title}»`}
           >
-            <WhatsAppIcon className="h-5 w-5 text-[#1DA851]" />
-            <span className="hidden sm:inline">Риелтор</span>
+            <WhatsAppIcon className="h-5 w-5 text-[#1DA851]" />WhatsApp
           </a>
+          <a href={SITE.phoneHref} className="btn-gold !px-3 !py-2.5 text-sm" aria-label={`Позвонить по объекту «${p.title}»`}>
+            <PhoneIcon className="h-4 w-4" />Позвонить
+          </a>
+          <Link href={href} className="btn-dark col-span-2 !py-2.5 text-sm">Подробнее</Link>
         </div>
       </div>
     </article>

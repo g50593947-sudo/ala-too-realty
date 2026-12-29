@@ -1,4 +1,4 @@
-# Образ сайта «Ала-Тоо Недвижимость» (Next.js + Prisma/SQLite)
+# Образ сайта «City Center» (Next.js + Prisma/SQLite)
 FROM node:22-bookworm-slim AS base
 RUN apt-get update \
  && apt-get install -y --no-install-recommends openssl ca-certificates \
@@ -15,7 +15,7 @@ COPY . .
 
 # NEXT_PUBLIC_* встраиваются в код при сборке
 ARG NEXT_PUBLIC_SITE_URL=https://alatoorealty.freeddns.org
-ARG NEXT_PUBLIC_USD_KGS_RATE=87.3
+ARG NEXT_PUBLIC_USD_KGS_RATE=87.5
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
     NEXT_PUBLIC_USD_KGS_RATE=$NEXT_PUBLIC_USD_KGS_RATE
 

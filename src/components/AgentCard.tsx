@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Agent } from "@prisma/client";
 import { plural } from "@/lib/format";
+import { SITE, whatsappLink } from "@/lib/site";
 import { PhoneIcon, WhatsAppIcon } from "./icons";
 
 export function AgentCard({ agent }: { agent: Agent }) {
@@ -16,8 +17,8 @@ export function AgentCard({ agent }: { agent: Agent }) {
           {agent.experience} {plural(agent.experience, ["год", "года", "лет"])} опыта · {agent.deals} сделок
         </p>
         <div className="mt-4 grid gap-2">
-          <a href={`tel:+${agent.whatsapp}`} className="btn-outline !px-3 !py-2 text-sm" aria-label={`Позвонить: ${agent.name}`}><PhoneIcon className="h-4 w-4" />Звонок</a>
-          <a href={`https://wa.me/${agent.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn-outline !px-3 !py-2 text-sm" aria-label={`WhatsApp: ${agent.name}`}><WhatsAppIcon className="h-4 w-4 text-[#1DA851]" />WhatsApp</a>
+          <a href={SITE.phoneHref} className="btn-outline !px-3 !py-2 text-sm" aria-label={`Позвонить: ${agent.name}`}><PhoneIcon className="h-4 w-4" />Позвонить</a>
+          <a href={whatsappLink(`Здравствуйте! Хочу связаться с риелтором: ${agent.name}.`)} target="_blank" rel="noopener noreferrer" className="btn-outline !px-3 !py-2 text-sm" aria-label={`WhatsApp: ${agent.name}`}><WhatsAppIcon className="h-4 w-4 text-[#1DA851]" />WhatsApp</a>
         </div>
       </div>
     </article>

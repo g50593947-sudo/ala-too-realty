@@ -7,7 +7,7 @@ import { ClockIcon, InstagramIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } 
 export function ContactSection({ withMap = true }: { withMap?: boolean }) {
   const items = [
     { icon: PhoneIcon, label: "Телефон", value: SITE.phone, href: SITE.phoneHref },
-    { icon: WhatsAppIcon, label: "WhatsApp", value: `+${SITE.whatsapp}`, href: whatsappLink(), external: true },
+    { icon: WhatsAppIcon, label: "WhatsApp", value: SITE.phone, href: whatsappLink(), external: true },
     { icon: InstagramIcon, label: "Instagram", value: `@${SITE.instagram}`, href: instagramLink, external: true },
     { icon: MailIcon, label: "Электронная почта", value: SITE.email, href: `mailto:${SITE.email}` },
     { icon: PinIcon, label: "Офис", value: SITE.address },
@@ -40,7 +40,7 @@ export function ContactSection({ withMap = true }: { withMap?: boolean }) {
                 </span>
               </li>
             </ul>
-            <p className="mt-8 text-xs text-milk-100/40">Контактные данные демонстрационные и заменяются в файле src/lib/site.ts.</p>
+            <p className="mt-8 text-xs text-milk-100/40">Электронная почта, адрес офиса и график работы указаны для примера.</p>
           </div>
           <div id="forma" className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 md:p-10">
             <h3 className="font-serif text-3xl">Обратная связь</h3>

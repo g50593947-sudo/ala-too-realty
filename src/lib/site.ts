@@ -1,20 +1,19 @@
 /**
  * Основные настройки сайта.
- * ВНИМАНИЕ: все контакты ниже — демонстрационные. Замените их на реальные данные агентства.
+ * Телефон, WhatsApp и Instagram — настоящие. E-mail, адрес офиса и график — пока примеры, замените их.
  */
 export const SITE = {
-  name: "Ала-Тоо Недвижимость",
-  shortName: "Ала-Тоо",
+  name: "City Center",
+  shortName: "City Center",
   tagline: "Агентство недвижимости в Бишкеке",
   description:
-    "Агентство недвижимости «Ала-Тоо» в Бишкеке: продажа квартир, частных домов, новостроек, коммерческой недвижимости и земельных участков. Юридическая проверка, ипотека, сопровождение сделки.",
+    "Агентство недвижимости «City Center» в Бишкеке: продажа квартир, частных домов, новостроек, коммерческой недвижимости и земельных участков. Юридическая проверка, ипотека, сопровождение сделки.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  // Демонстрационные контакты
-  phone: "+996 555 000 101",
-  phoneHref: "tel:+996555000101",
-  whatsapp: "996555000101",
-  instagram: "ala_too_realty_demo",
-  email: "info@ala-too-realty.demo",
+  phone: "+996 500 105 070",
+  phoneHref: "tel:+996500105070",
+  whatsapp: "996500105070",
+  instagram: "uran_agent",
+  email: "info@city-center.demo",
   address: "г. Бишкек, ул. Киевская, 95, БЦ «Демо», 4 этаж",
   office: { lat: 42.8765, lng: 74.6046 },
   schedule: [
@@ -24,10 +23,13 @@ export const SITE = {
   ],
 } as const;
 
-export const USD_KGS_RATE = Number(process.env.NEXT_PUBLIC_USD_KGS_RATE || "87.3");
+export const USD_KGS_RATE = Number(process.env.NEXT_PUBLIC_USD_KGS_RATE || "87.5");
 
 export const whatsappLink = (text?: string) =>
   `https://wa.me/${SITE.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+
+/** Код объекта, который видит клиент и который подставляется в сообщение WhatsApp */
+export const propertyCode = (id: number) => `CC-${String(id).padStart(4, "0")}`;
 
 export const instagramLink = `https://instagram.com/${SITE.instagram}`;
 
@@ -46,6 +48,7 @@ export const typeBySlug = (slug?: string) => PROPERTY_TYPES.find((t) => t.slug =
 export const typeByValue = (value?: string) => PROPERTY_TYPES.find((t) => t.value === value);
 
 export const DISTRICTS = [
+  "Центр города",
   "Золотой квадрат",
   "Октябрьский район",
   "Первомайский район",

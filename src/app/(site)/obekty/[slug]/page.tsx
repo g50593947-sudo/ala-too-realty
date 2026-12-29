@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBySlug, getSimilar } from "@/lib/properties";
-import { SITE, typeByValue, whatsappLink } from "@/lib/site";
+import { SITE, propertyCode, typeByValue, whatsappLink } from "@/lib/site";
 import { formatNumber, formatPrice } from "@/lib/format";
 import { Gallery } from "@/components/Gallery";
 import { Price } from "@/components/Price";
@@ -36,6 +36,7 @@ export default async function PropertyPage({ params }: Props) {
   const similar = await getSimilar(p, 3);
   const type = typeByValue(p.type);
   const agent = p.agent;
+  const waHref = whatsappLink(`Здравствуйте! Интересует объект «${p.title}» (код ${propertyCode(p.id)}).`);
 
   const specs: [string, string | null | undefined][] = [
     ["Тип", type?.label],
@@ -50,7 +51,7 @@ export default async function PropertyPage({ params }: Props) {
     ["Жилой комплекс", p.complex],
     ["Срок сдачи", p.completion],
     ["Цена за м²", p.type === "land" ? null : `$${formatNumber(Math.round(p.priceUsd / p.area))}`],
-    ["Код объекта", `AT-${String(p.id).padStart(4, "0")}`],
+    ["Код объекта", propertyCode(p.id)],
   ];
 
   const jsonLd = {
@@ -156,7 +157,9 @@ export default async function PropertyPage({ params }: Props) {
               <Price usd={p.priceUsd} className="font-serif text-4xl font-semibold text-graphite-950" />
               {p.type !== "land" && <p className="mt-2 text-sm text-graphite-500">${formatNumber(Math.round(p.priceUsd / p.area))} за м²</p>}
               <div className="mt-6 grid gap-2">
-                <a href="#prosmotr" className="btn-gold">Записаться на просмотр</a>
+                <a href={SITE.phoneHref} className="btn-gold"><PhoneIcon className="h-4 w-4" />Позвонить {SITE.phone}</a>
+                <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn-outline"><WhatsAppIcon className="h-5 w-5 text-[#1DA851]" />Написать в WhatsApp</a>
+                <a href="#prosmotr" className="btn-dark">Записаться на просмотр</a>
                 <FavoriteButton id={p.id} variant="full" />
               </div>
             </div>
@@ -173,12 +176,7 @@ export default async function PropertyPage({ params }: Props) {
                     <p className="text-sm text-milk-100/60">{agent.role}</p>
                   </div>
                 </div>
-                <div className="mt-5 grid gap-2 text-sm">
-                  <a href={`tel:+${agent.whatsapp}`} className="btn-gold !py-3"><PhoneIcon className="h-4 w-4" />{agent.phone}</a>
-                  <a href={whatsappLink(`Здравствуйте, ${agent.name.split(" ")[0]}! Интересует объект «${p.title}» (код AT-${String(p.id).padStart(4, "0")}).`).replace(SITE.whatsapp, agent.whatsapp)} target="_blank" rel="noopener noreferrer" className="btn-ghost-light !py-3"><WhatsAppIcon className="h-4 w-4" />Написать в WhatsApp</a>
-                  <a href={`mailto:${agent.email}?subject=${encodeURIComponent(`Объект: ${p.title}`)}`} className="mt-1 text-center text-milk-100/60 hover:text-gold-300">{agent.email}</a>
-                </div>
-                <p className="mt-4 text-xs text-milk-100/40">Демонстрационные контакты</p>
+                <p className="mt-4 text-xs text-milk-100/40">Карточка риелтора — пример</p>
               </div>
             )}
           </aside>
@@ -192,6 +190,12 @@ export default async function PropertyPage({ params }: Props) {
             </div>
           </section>
         )}
+      </div>
+
+      {/* Закреплённая панель связи на телефоне */}
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-3 border-t border-graphite-900/10 bg-milk-50/95 px-4 pt-3 backdrop-blur [padding-bottom:calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
+        <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn-outline !px-3"><WhatsAppIcon className="h-5 w-5 text-[#1DA851]" />Написать</a>
+        <a href={SITE.phoneHref} className="btn-gold !px-3"><PhoneIcon className="h-4 w-4" />Позвонить</a>
       </div>
     </div>
   );

@@ -29,7 +29,7 @@ services:
       context: .
       args:
         NEXT_PUBLIC_SITE_URL: https://${SITE_DOMAIN:-alatoorealty.freeddns.org}
-        NEXT_PUBLIC_USD_KGS_RATE: ${NEXT_PUBLIC_USD_KGS_RATE:-87.3}
+        NEXT_PUBLIC_USD_KGS_RATE: ${NEXT_PUBLIC_USD_KGS_RATE:-87.5}
     image: ala-too-realty:latest
     restart: unless-stopped
     env_file: .env
