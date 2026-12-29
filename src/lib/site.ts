@@ -11,7 +11,7 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   phone: "+996 500 105 070",
   phoneHref: "tel:+996500105070",
-  // Второй прямой номер: контакты, подвал и объявления из списка EXTRA_PHONES
+  // Второй прямой номер: контакты, подвал и все настоящие объявления
   phone2: "+996 559 529 029",
   phone2Href: "tel:+996559529029",
   whatsapp: "996500105070",
@@ -38,18 +38,9 @@ export const whatsappLink = (text?: string, number: string = SITE.whatsapp) =>
 /** Код объекта, который видит клиент и который подставляется в сообщение WhatsApp */
 export const propertyCode = (id: number) => `CC-${String(id).padStart(4, "0")}`;
 
-/** Дополнительные прямые номера отдельных объявлений: адрес объявления (slug) → номера */
-const EXTRA_PHONES: Record<string, string[]> = {
-  "3-komnatnaya-kvartira-kievskaya-gogolya-134-m2": [SITE.phone2],
-  "2-komnatnaya-kvartira-zhk-ala-too-62-m2": [SITE.phone2],
-  "2-komnatnaya-kvartira-zhk-zaman-plus-69-m2": [SITE.phone2],
-  "3-komnatnaya-kvartira-zhk-kap-stroy-city-105-m2": [SITE.phone2],
-  "3-komnatnaya-kvartira-zhk-teplyi-stan-90-m2": [SITE.phone2],
-};
-
-/** Все номера для звонка и WhatsApp по объекту: общий номер агентства и дополнительные */
-export const propertyPhones = (slug: string) =>
-  [SITE.phone, ...(EXTRA_PHONES[slug] ?? [])].map((phone) => ({ phone, href: `tel:${phone.replace(/[^\d+]/g, "")}` }));
+/** Номера для звонка и WhatsApp по объекту: у настоящих объявлений оба, у демонстрационных только общий */
+export const propertyPhones = (isDemo: boolean) =>
+  (isDemo ? [SITE.phone] : [SITE.phone, SITE.phone2]).map((phone) => ({ phone, href: `tel:${phone.replace(/[^\d+]/g, "")}` }));
 
 export const instagramLink = `https://instagram.com/${SITE.instagram}`;
 

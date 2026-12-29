@@ -39,7 +39,7 @@ export default async function PropertyPage({ params }: Props) {
   const agent = p.agent;
   const rent = isRent(p.type);
   const showM2 = !rent && p.type !== "land";
-  const phones = propertyPhones(p.slug);
+  const phones = propertyPhones(p.isDemo);
   const waText = `Здравствуйте! Интересует объект «${p.title}» (код ${propertyCode(p.id)}).`;
   const waHref = whatsappLink(waText);
 
