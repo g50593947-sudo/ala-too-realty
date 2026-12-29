@@ -11,7 +11,7 @@ export function Logo({ light = false }: { light?: boolean }) {
       </svg>
       <span className="leading-none">
         <span className="block font-serif text-[22px] font-semibold tracking-tight">{SITE.shortName}</span>
-        <span className={`block text-[10px] font-semibold uppercase tracking-[0.22em] ${light ? "text-white/70" : "text-graphite-500"}`}>Недвижимость</span>
+        <span className={`mt-1 block text-[10px] font-semibold uppercase tracking-[0.22em] ${light ? "text-white/70" : "text-graphite-500"}`}>Недвижимость</span>
       </span>
     </Link>
   );
