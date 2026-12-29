@@ -282,7 +282,7 @@ const properties: Seed[] = [
     slug: "zhk-tunguch-park-1-komnatnaya",
     title: "1-комнатная квартира в ЖК «Тунгуч Парк»",
     type: "newbuild",
-    district: "Тунгуч",
+    district: "Тунгуч мкр",
     address: "мкр. Тунгуч",
     priceUsd: 46000,
     rooms: 1,
