@@ -294,7 +294,7 @@ export function CityMap({ objects }: { objects: MapObject[] }) {
 
         {(picked || object) && (
           <section aria-label="Сведения о месте" className="absolute inset-x-2 bottom-8 z-[6] max-h-[62%] animate-drop overflow-y-auto rounded-3xl bg-white p-5 shadow-lift sm:end-auto sm:start-3 sm:w-[370px]">
-            <button type="button" onClick={close} aria-label="Закрыть" className="absolute end-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-mist-100 transition hover:bg-mist-200"><CloseIcon className="h-5 w-5" /></button>
+            <button type="button" onClick={close} aria-label="Закрыть" className="absolute end-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-mist-100 transition hover:bg-mist-200"><CloseIcon className="h-5 w-5" /></button>
             {object && <ObjectCard o={object} price={objectPrice(object, currency, true, usd)} />}
             {picked && <PlaceCard p={picked} />}
           </section>
