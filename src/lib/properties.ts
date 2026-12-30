@@ -2,6 +2,7 @@ import "server-only";
 import type { Prisma, Property, Agent } from "@prisma/client";
 import { prisma } from "./prisma";
 import { PROPERTY_TYPES, USD_KGS_RATE, typeBySlug, typeByValue } from "./site";
+import { translit } from "./translit";
 import { TOP_FLOOR, type Facets } from "./options";
 
 export type PropertyView = Omit<Property, "features" | "images"> & {
@@ -117,7 +118,9 @@ export async function searchProperties(params: CatalogParams) {
   if (q) {
     const words = q.split(/\s+/).filter(Boolean);
     items = items.filter((p) => {
-      const hay = [p.title, p.district, p.address, p.description, p.complex ?? "", p.series ?? "", p.condition ?? "", p.housingClass ?? "", p.furniture ?? "", typeByValue(p.type)?.plural ?? "", typeByValue(p.type)?.label ?? "", ...p.features].join(" ").toLowerCase();
+      const text = [p.title, p.district, p.address, p.description, p.complex ?? "", p.series ?? "", p.condition ?? "", p.housingClass ?? "", p.furniture ?? "", typeByValue(p.type)?.plural ?? "", typeByValue(p.type)?.label ?? "", ...p.features].join(" ");
+      // Посетитель может искать латиницей: «Ala-Too», «Kievskaya»
+      const hay = `${text} ${translit(text)}`.toLowerCase();
       return words.every((w) => hay.includes(w));
     });
   }

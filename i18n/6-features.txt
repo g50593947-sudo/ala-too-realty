@@ -1,0 +1,66 @@
+// Частые особенности объектов: пригодятся для будущих объявлений
+Предварительный расчёт¦Алдын ала эсептөө¦Preliminary estimate¦Ön hesaplama¦初步测算¦Vorläufige Berechnung¦Estimation préalable¦حساب مبدئي
+Определите комфортный платёж в калькуляторе и бюджет покупки.¦Калькулятордо ыңгайлуу төлөмдү жана сатып алуу бюджетин аныктаңыз.¦Use the calculator to find a comfortable payment and your budget.¦Hesaplayıcıda size uygun ödemeyi ve bütçenizi belirleyin.¦用计算器确定合适的月供和购房预算。¦Ermitteln Sie im Rechner eine passende Rate und Ihr Budget.¦Déterminez avec le calculateur une mensualité confortable et votre budget.¦حدد في الحاسبة قسطًا مريحًا وميزانية الشراء.
+Одобрение банка¦Банктын макулдугу¦Bank approval¦Banka onayı¦银行审批¦Zusage der Bank¦Accord de la banque¦موافقة البنك
+/ мес.¦/ ай¦/ month¦/ ay¦/月¦/ Monat¦/ mois¦/ شهر
+/ сутки¦/ сутка¦/ day¦/ gün¦/天¦/ Tag¦/ jour¦/ يوم
+Мебель и техника¦Эмерек жана техника¦Furniture and appliances¦Mobilya ve beyaz eşya¦家具家电¦Möbel und Geräte¦Meubles et appareils¦أثاث وأجهزة
+Тёплый пол¦Жылуу пол¦Underfloor heating¦Yerden ısıtma¦地暖¦Fußbodenheizung¦Chauffage au sol¦تدفئة أرضية
+Кондиционер¦Кондиционер¦Air conditioning¦Klima¦空调¦Klimaanlage¦Climatisation¦تكييف
+Кондиционеры¦Кондиционерлер¦Air conditioning¦Klima¦空调¦Klimaanlage¦Climatisation¦تكييف
+Консьерж¦Консьерж¦Concierge¦Kapıcı¦门房¦Concierge¦Gardien¦حارس المبنى
+Закрытый двор¦Жабык короо¦Gated yard¦Kapalı avlu¦封闭式院落¦Geschlossener Hof¦Cour fermée¦فناء مغلق
+Балкон¦Балкон¦Balcony¦Balkon¦阳台¦Balkon¦Balcon¦شرفة
+Лоджия¦Лоджия¦Loggia¦Loca balkon¦封闭阳台¦Loggia¦Loggia¦شرفة داخلية
+Детская площадка¦Балдар аянтчасы¦Playground¦Çocuk parkı¦儿童游乐场¦Spielplatz¦Aire de jeux¦ملعب أطفال
+Видеонаблюдение¦Видеокөзөмөл¦CCTV¦Güvenlik kamerası¦视频监控¦Videoüberwachung¦Vidéosurveillance¦كاميرات مراقبة
+Охрана¦Күзөт¦Security¦Güvenlik¦保安¦Wachdienst¦Gardiennage¦حراسة
+Парковка¦Унаа токтотуучу жай¦Parking¦Otopark¦停车位¦Parkplatz¦Parking¦موقف سيارات
+Рядом школы¦Жанында мектептер¦Schools nearby¦Yakında okullar¦附近有学校¦Schulen in der Nähe¦Écoles à proximité¦مدارس قريبة
+Рядом школа¦Жанында мектеп¦School nearby¦Yakında okul¦附近有学校¦Schule in der Nähe¦École à proximité¦مدرسة قريبة
+Рядом детский сад¦Жанында бала бакча¦Kindergarten nearby¦Yakında kreş¦附近有幼儿园¦Kindergarten in der Nähe¦Crèche à proximité¦روضة أطفال قريبة
+Рядом парк¦Жанында парк¦Park nearby¦Yakında park¦附近有公园¦Park in der Nähe¦Parc à proximité¦حديقة قريبة
+Рядом транспорт¦Жанында транспорт¦Public transport nearby¦Toplu taşıma yakın¦附近有公共交通¦Nahverkehr in der Nähe¦Transports à proximité¦مواصلات قريبة
+Кирпичный дом¦Кыш үй¦Brick building¦Tuğla bina¦砖结构¦Ziegelhaus¦Immeuble en brique¦مبنى من الطوب
+Монолит¦Монолит¦Monolithic concrete¦Betonarme¦现浇混凝土¦Stahlbeton¦Béton armé¦خرسانة مسلحة
+Новая сантехника¦Жаңы сантехника¦New plumbing¦Yeni tesisat¦全新卫浴¦Neue Sanitäranlagen¦Sanitaires neufs¦أدوات صحية جديدة
+Подходит под ипотеку¦Ипотекага ылайыктуу¦Suitable for a mortgage¦Krediye uygun¦可贷款¦Für Kredit geeignet¦Éligible au crédit¦مناسب للتمويل العقاري
+Хороший ремонт¦Жакшы ремонт¦Good renovation¦İyi tadilat¦装修良好¦Gut renoviert¦Bonne rénovation¦تشطيب جيد
+Терраса¦Терраса¦Terrace¦Teras¦露台¦Terrasse¦Terrasse¦تراس
+Гараж¦Гараж¦Garage¦Garaj¦车库¦Garage¦Garage¦مرآب
+Гараж на # авто¦$1 унаалык гараж¦Garage for $1 cars¦$1 araçlık garaj¦$1 车位车库¦Garage für $1 Autos¦Garage pour $1 voitures¦مرآب لـ $1 سيارات
+Навес для # авто¦$1 унаага бастырма¦Carport for $1 cars¦$1 araçlık sundurma¦$1 车位车棚¦Carport für $1 Autos¦Abri pour $1 voitures¦مظلة لـ $1 سيارات
+Газ¦Газ¦Gas¦Doğalgaz¦燃气¦Gas¦Gaz¦غاز
+Центральная вода¦Борбордук суу¦Mains water¦Şebeke suyu¦自来水¦Zentrale Wasserversorgung¦Eau de ville¦مياه مركزية
+Центральное отопление¦Борбордук жылытуу¦Central heating¦Merkezi ısıtma¦集中供暖¦Zentralheizung¦Chauffage central¦تدفئة مركزية
+Сад¦Бак¦Garden¦Bahçe¦花园¦Garten¦Jardin¦حديقة
+Барбекю-зона¦Барбекю жайы¦Barbecue area¦Barbekü alanı¦烧烤区¦Grillplatz¦Espace barbecue¦منطقة شواء
+Готов к проживанию¦Жашоого даяр¦Ready to move in¦Oturuma hazır¦拎包入住¦Bezugsfertig¦Prêt à habiter¦جاهز للسكن
+Летняя кухня¦Жайкы ашкана¦Summer kitchen¦Yaz mutfağı¦夏季厨房¦Sommerküche¦Cuisine d'été¦مطبخ صيفي
+Участок # соток¦$1 сотых жер¦Plot of $1 sotka (100 m² each)¦$1 sotka arsa (1 sotka = 100 m²)¦土地 $1 索特卡（每索特卡 100 m²）¦Grundstück $1 Ar¦Terrain de $1 ares¦أرض $1 سوتكا (كل واحدة 100 م²)
+Участок # соток под строительство дома¦Үй курууга $1 сотых жер¦Building plot, $1 sotka (100 m² each)¦Ev yapımı için $1 sotka arsa¦$1 索特卡建房用地¦Baugrundstück, $1 Ar¦Terrain à bâtir de $1 ares¦أرض لبناء منزل، $1 سوتكا
+Рассрочка # месяцев¦$1 айга бөлүп төлөө¦$1-month instalments¦$1 ay taksit¦$1 个月分期¦Ratenzahlung $1 Monate¦Paiement sur $1 mois¦تقسيط $1 شهرًا
+Рассрочка¦Бөлүп төлөө¦Instalments¦Taksit¦分期付款¦Ratenzahlung¦Paiement échelonné¦تقسيط
+Двор без машин¦Унаасыз короо¦Car-free yard¦Araçsız avlu¦无车庭院¦Autofreier Hof¦Cour sans voitures¦فناء بلا سيارات
+Колясочная¦Бала араба бөлмөсү¦Pram room¦Bebek arabası odası¦婴儿车存放间¦Kinderwagenraum¦Local à poussettes¦غرفة عربات الأطفال
+Предчистовая отделка¦Акыркы жасалганын алдында¦Pre-finished¦Yarı bitmiş iç mekân¦半精装¦Vorbereitet für Endausbau¦Prêt à décorer¦نصف تشطيب
+Чистовая отделка¦Толук жасалган¦Finished interior¦Bitmiş iç mekân¦精装修¦Fertig ausgebaut¦Finitions complètes¦تشطيب كامل
+Дом сдан¦Үй пайдаланууга берилген¦Building completed¦Bina teslim edildi¦已交房¦Haus fertiggestellt¦Immeuble livré¦المبنى مكتمل
+Дом сдан, #¦Үй пайдаланууга берилген, $1¦Completed in $1¦$1'da teslim edildi¦$1 年交房¦Fertiggestellt $1¦Livré en $1¦مكتمل منذ $1
+Ипотека от банков-партнёров¦Өнөктөш банктардан ипотека¦Mortgage from partner banks¦Anlaşmalı bankalardan kredi¦合作银行贷款¦Kredit von Partnerbanken¦Crédit de banques partenaires¦تمويل من البنوك الشريكة
+ИЖС¦Жеке турак жай куруу¦For private housing¦Müstakil konut imarlı¦可建私宅¦Für Einfamilienhaus¦Constructible (maison)¦لبناء منزل خاص
+Ровный рельеф¦Түз жер¦Level ground¦Düz arazi¦地势平坦¦Ebenes Gelände¦Terrain plat¦أرض مستوية
+Свет по границе¦Чегинде электр бар¦Electricity at the boundary¦Sınırda elektrik¦边界通电¦Strom an der Grenze¦Électricité en limite¦كهرباء عند الحدود
+Асфальт¦Асфальт¦Paved road¦Asfalt yol¦柏油路¦Asphaltstraße¦Route goudronnée¦طريق معبد
+Документы готовы¦Документтери даяр¦Documents ready¦Belgeler hazır¦文件齐全¦Unterlagen bereit¦Documents prêts¦الوثائق جاهزة
+Сигнализация¦Сигнализация¦Alarm system¦Alarm¦报警系统¦Alarmanlage¦Alarme¦نظام إنذار
+Интернет¦Интернет¦Internet¦İnternet¦网络¦Internet¦Internet¦إنترنت
+Домофон¦Домофон¦Intercom¦Diyafon¦对讲门铃¦Gegensprechanlage¦Interphone¦اتصال داخلي
+Гардеробная¦Кийим бөлмөсү¦Walk-in wardrobe¦Giyinme odası¦衣帽间¦Ankleideraum¦Dressing¦غرفة ملابس
+мкр. *¦$1 кичирайону¦$1 microdistrict¦$1 mikrorayonu¦$1 小区¦Mikrorajon $1¦microdistrict $1¦حي $1
+ЖК «*» (демо)¦«$1» комплекси (үлгү)¦$1 complex (demo)¦$1 sitesi (demo)¦$1 小区（演示）¦Anlage $1 (Demo)¦Résidence $1 (démo)¦مجمع $1 (تجريبي)
+#-комнатная квартира в ЖК «*»¦«$2» комплексинде $1 бөлмөлүү батир¦$1-room apartment, $2 complex¦$1 odalı daire, $2 sitesi¦$1 室公寓，$2 小区¦$1-Zimmer-Wohnung, Anlage $2¦Appartement $1 pièces, résidence $2¦شقة $1 غرف، مجمع $2
+I квартал #¦$1-жылдын I кварталы¦Q1 $1¦$1, 1. çeyrek¦$1 年第一季度¦1. Quartal $1¦1er trimestre $1¦الربع الأول $1
+II квартал #¦$1-жылдын II кварталы¦Q2 $1¦$1, 2. çeyrek¦$1 年第二季度¦2. Quartal $1¦2e trimestre $1¦الربع الثاني $1
+III квартал #¦$1-жылдын III кварталы¦Q3 $1¦$1, 3. çeyrek¦$1 年第三季度¦3. Quartal $1¦3e trimestre $1¦الربع الثالث $1
+IV квартал #¦$1-жылдын IV кварталы¦Q4 $1¦$1, 4. çeyrek¦$1 年第四季度¦4. Quartal $1¦4e trimestre $1¦الربع الرابع $1

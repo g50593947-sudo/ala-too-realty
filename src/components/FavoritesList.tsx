@@ -63,7 +63,7 @@ export function FavoritesList() {
         <article key={p.id} data-tilt style={{ animationDelay: `${i * 90}ms` }} className="group animate-fade-up overflow-hidden rounded-3xl bg-white shadow-card transition duration-500 hover:shadow-lift">
           <Link href={`/obekty/${p.slug}`} className="relative block aspect-[4/3] overflow-hidden">
             <Image src={p.images[0]} alt={p.title} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover transition duration-1000 group-hover:scale-110" />
-            <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold">{typeByValue(p.type)?.label}</span>
+            <span className="absolute start-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold">{typeByValue(p.type)?.label}</span>
           </Link>
           <div className="p-5">
             <div className="flex items-start justify-between gap-3">

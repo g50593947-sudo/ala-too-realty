@@ -108,8 +108,8 @@ export function MortgageCalculator({ defaultPrice = 90000, compact = false }: { 
           <p className="mt-1 font-serif text-5xl font-medium text-brand-400" ><span aria-hidden className="tabular-nums">{fmt(shownMonthly)}</span><span className="sr-only" aria-live="polite">{fmt(monthly)}</span></p>
           <div aria-hidden className="mt-5 flex h-2.5 gap-1 overflow-hidden rounded-full"><span className="rounded-full bg-brand-500 transition-[width] duration-500" style={{ width: `${(loan / total) * 100}%` }} /><span className="flex-1 rounded-full bg-sun" /></div>
           <dl className="mt-7 space-y-3 text-sm">
-            <div className="flex justify-between gap-4 border-b border-white/10 pb-3"><dt className="text-mist-100/60"><i className="mr-2 inline-block h-2 w-2 rounded-full bg-brand-500" />Сумма кредита</dt><dd className="font-semibold">{fmt(loan)}</dd></div>
-            <div className="flex justify-between gap-4 border-b border-white/10 pb-3"><dt className="text-mist-100/60"><i className="mr-2 inline-block h-2 w-2 rounded-full bg-sun" />Переплата по процентам</dt><dd className="font-semibold">{fmt(overpay)}</dd></div>
+            <div className="flex justify-between gap-4 border-b border-white/10 pb-3"><dt className="text-mist-100/60"><i className="me-2 inline-block h-2 w-2 rounded-full bg-brand-500" />Сумма кредита</dt><dd className="font-semibold">{fmt(loan)}</dd></div>
+            <div className="flex justify-between gap-4 border-b border-white/10 pb-3"><dt className="text-mist-100/60"><i className="me-2 inline-block h-2 w-2 rounded-full bg-sun" />Переплата по процентам</dt><dd className="font-semibold">{fmt(overpay)}</dd></div>
             <div className="flex justify-between gap-4"><dt className="text-mist-100/60">Общая сумма выплат</dt><dd className="font-semibold">{fmt(total)}</dd></div>
           </dl>
         </div>

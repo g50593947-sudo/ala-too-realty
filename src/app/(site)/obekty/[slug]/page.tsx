@@ -138,9 +138,9 @@ export default async function PropertyPage({ params }: Props) {
               <h2 className="font-serif text-3xl">Характеристики</h2>
               <dl className="mt-5 grid overflow-hidden rounded-2xl bg-white shadow-card sm:grid-cols-2">
                 {specs.filter(([, v]) => v).map(([k, v]) => (
-                  <div key={k} className="flex justify-between gap-4 border-b border-graphite-900/5 px-5 py-3.5 sm:odd:border-r">
+                  <div key={k} className="flex justify-between gap-4 border-b border-graphite-900/5 px-5 py-3.5 sm:odd:border-e">
                     <dt className="text-graphite-500">{k}</dt>
-                    <dd className="text-right font-semibold">{v}</dd>
+                    <dd className="text-end font-semibold">{v}</dd>
                   </div>
                 ))}
               </dl>
@@ -183,7 +183,7 @@ export default async function PropertyPage({ params }: Props) {
             <div className="rounded-2xl bg-white p-6 shadow-card">
               <p className="text-sm text-graphite-500">{p.type === "daily" ? "Цена за сутки" : rent ? "Аренда в месяц" : "Стоимость"}</p>
               <Price p={p} className="font-serif text-4xl font-semibold text-graphite-950" />
-              {showM2 && <p className="mt-2 text-sm text-graphite-500">${formatNumber(Math.round(p.priceUsd / p.area))} за м²</p>}
+              {showM2 && <p className="mt-2 text-sm text-graphite-500">{`$${formatNumber(Math.round(p.priceUsd / p.area))} за м²`}</p>}
               <div className="mt-6 grid gap-2">
                 {phones.map(({ phone, href }) => (
                   <a key={href} href={href} className="btn-brand"><PhoneIcon className="h-4 w-4" />Позвонить {phone}</a>

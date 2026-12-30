@@ -35,7 +35,7 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
           <>
             <button type="button" onClick={() => go(-1)} aria-label="Предыдущее фото" className="gallery-nav left-3 rotate-180"><ChevronIcon className="h-5 w-5" /></button>
             <button type="button" onClick={() => go(1)} aria-label="Следующее фото" className="gallery-nav right-3"><ChevronIcon className="h-5 w-5" /></button>
-            <span className="absolute bottom-3 right-3 rounded-full bg-graphite-950/60 px-3 py-1 text-xs text-white backdrop-blur">{active + 1} / {count}</span>
+            <span dir="ltr" className="absolute bottom-3 right-3 rounded-full bg-graphite-950/60 px-3 py-1 text-xs text-white backdrop-blur">{active + 1} / {count}</span>
           </>
         )}
       </div>

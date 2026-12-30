@@ -107,7 +107,7 @@ export function VoiceSearch({ className = "" }: { className?: string }) {
         className="ask w-[min(92vw,460px)] overflow-hidden rounded-[32px] bg-graphite-950 p-0 text-center text-white shadow-lift"
       >
         <div className="aurora p-7 sm:p-9">
-          <button type="button" onClick={() => dialog.current?.close()} aria-label="Закрыть" className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/10 transition hover:rotate-90 hover:bg-white/20"><CloseIcon className="h-5 w-5" /></button>
+          <button type="button" onClick={() => dialog.current?.close()} aria-label="Закрыть" className="absolute end-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/10 transition hover:rotate-90 hover:bg-white/20"><CloseIcon className="h-5 w-5" /></button>
           <div className={`relative mx-auto grid h-52 w-52 place-items-center ${state === "listen" ? "is-listening" : ""}`}>
             <Tunduk className={`absolute inset-0 h-full w-full transition duration-700 ${state === "error" ? "text-white/25" : "text-sun"}`} />
             <span className="wave" /><span className="wave [animation-delay:-.8s]" />

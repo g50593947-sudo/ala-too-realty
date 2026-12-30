@@ -26,7 +26,7 @@ export function CategoryCards({ counts }: { counts: Record<string, number> }) {
               <span className="absolute inset-0 bg-gradient-to-t from-graphite-950/90 via-graphite-950/25 to-graphite-950/10 transition duration-500 group-hover:from-graphite-950/95" />
               <span className="shine" />
               {n > 0 && (
-                <span className="absolute left-3 top-3 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur-md sm:left-5 sm:top-5">
+                <span className="absolute start-3 top-3 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur-md sm:start-5 sm:top-5">
                   <CountUp value={String(n)} time={900} /> {plural(n, ["объект", "объекта", "объектов"])}
                 </span>
               )}

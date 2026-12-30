@@ -1,0 +1,148 @@
+Ваше имя *¦Атыңыз *¦Your name *¦Adınız *¦您的姓名 *¦Ihr Name *¦Votre nom *¦اسمك *
+Телефон¦Телефон¦Phone¦Telefon¦电话¦Telefon¦Téléphone¦الهاتف
+Телефон *¦Телефон *¦Phone *¦Telefon *¦电话 *¦Telefon *¦Téléphone *¦الهاتف *
+Сообщение¦Билдирүү¦Message¦Mesaj¦留言¦Nachricht¦Message¦الرسالة
+Даю согласие на обработку персональных данных в соответствии с¦Жеке маалыматтарымды иштетүүгө макулмун:¦I agree to the processing of my personal data under the¦Kişisel verilerimin işlenmesini kabul ediyorum:¦我同意按照以下政策处理我的个人数据：¦Ich stimme der Verarbeitung meiner Daten zu gemäß der¦J'accepte le traitement de mes données personnelles selon la¦أوافق على معالجة بياناتي الشخصية وفق
+политикой конфиденциальности¦купуялык саясаты¦privacy policy¦gizlilik politikası¦隐私政策¦Datenschutzerklärung¦politique de confidentialité¦سياسة الخصوصية
+Отправить сообщение¦Билдирүү жөнөтүү¦Send message¦Mesaj gönder¦发送留言¦Nachricht senden¦Envoyer le message¦إرسال الرسالة
+Отправить заявку¦Өтүнмө жөнөтүү¦Send request¦Talep gönder¦提交申请¦Anfrage senden¦Envoyer la demande¦إرسال الطلب
+Отправляем…¦Жөнөтүлүүдө…¦Sending…¦Gönderiliyor…¦发送中…¦Wird gesendet…¦Envoi…¦جارٍ الإرسال…
+Заявка отправлена¦Өтүнмө жөнөтүлдү¦Request sent¦Talep gönderildi¦申请已提交¦Anfrage gesendet¦Demande envoyée¦تم إرسال الطلب
+Отправить ещё одну заявку¦Дагы бир өтүнмө жөнөтүү¦Send another request¦Yeni talep gönder¦再提交一份申请¦Weitere Anfrage senden¦Envoyer une autre demande¦إرسال طلب آخر
+Спасибо! Заявка принята — риелтор свяжется с вами в течение 30 минут в рабочее время.¦Рахмат! Өтүнмө кабыл алынды: риелтор жумуш убактысында 30 мүнөттүн ичинде байланышат.¦Thank you! We've received your request. A realtor will contact you within 30 minutes during working hours.¦Teşekkürler! Talebiniz alındı. Danışmanımız mesai saatlerinde 30 dakika içinde sizi arayacak.¦谢谢！申请已收到，经纪人将在工作时间 30 分钟内与您联系。¦Danke! Ihre Anfrage ist eingegangen. Ein Makler meldet sich während der Arbeitszeit innerhalb von 30 Minuten.¦Merci ! Votre demande est reçue. Un agent vous contactera sous 30 minutes pendant les heures d'ouverture.¦شكرًا! تم استلام طلبك، وسيتواصل معك الوسيط خلال 30 دقيقة في أوقات العمل.
+Заполните это поле¦Бул талааны толтуруңуз¦Please fill in this field¦Bu alanı doldurun¦请填写此项¦Bitte ausfüllen¦Remplissez ce champ¦يرجى ملء هذا الحقل
+Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.¦Өтүнмө жөнөтүлгөн жок. Дагы аракет кылыңыз же бизге чалыңыз.¦The request couldn't be sent. Try again or call us.¦Talep gönderilemedi. Tekrar deneyin veya bizi arayın.¦申请发送失败。请重试或致电我们。¦Die Anfrage konnte nicht gesendet werden. Versuchen Sie es erneut oder rufen Sie uns an.¦L'envoi a échoué. Réessayez ou appelez-nous.¦تعذر إرسال الطلب. حاول مرة أخرى أو اتصل بنا.
+Нет соединения с сервером. Проверьте интернет и попробуйте снова.¦Сервер менен байланыш жок. Интернетти текшерип, кайра аракет кылыңыз.¦No connection to the server. Check your internet and try again.¦Sunucuya bağlanılamadı. İnternetinizi kontrol edip tekrar deneyin.¦无法连接服务器。请检查网络后重试。¦Keine Verbindung zum Server. Prüfen Sie Ihr Internet und versuchen Sie es erneut.¦Connexion au serveur impossible. Vérifiez votre connexion et réessayez.¦لا يوجد اتصال بالخادم. تحقق من الإنترنت وحاول مجددًا.
+Введите имя (минимум 2 символа)¦Атыңызды жазыңыз (кеминде 2 тамга)¦Enter your name (at least 2 characters)¦Adınızı girin (en az 2 karakter)¦请输入姓名（至少 2 个字符）¦Geben Sie Ihren Namen ein (mind. 2 Zeichen)¦Saisissez votre nom (2 caractères minimum)¦أدخل اسمك (حرفان على الأقل)
+Слишком длинное имя¦Аты өтө узун¦The name is too long¦Ad çok uzun¦姓名过长¦Der Name ist zu lang¦Nom trop long¦الاسم طويل جدًا
+Укажите корректный номер телефона, например +996 555 123 456¦Телефон номерин туура жазыңыз, мисалы +996 555 123 456¦Enter a valid phone number, e.g. +996 555 123 456¦Geçerli bir telefon girin, örneğin +996 555 123 456¦请输入有效电话号码，例如 +996 555 123 456¦Geben Sie eine gültige Telefonnummer ein, z. B. +996 555 123 456¦Saisissez un numéro valide, par ex. +996 555 123 456¦أدخل رقم هاتف صحيحًا، مثل ‎+996 555 123 456
+Укажите корректный e-mail¦Туура e-mail жазыңыз¦Enter a valid e-mail¦Geçerli bir e-posta girin¦请输入有效的电子邮箱¦Geben Sie eine gültige E-Mail ein¦Saisissez un e-mail valide¦أدخل بريدًا إلكترونيًا صحيحًا
+Сообщение слишком длинное¦Билдирүү өтө узун¦The message is too long¦Mesaj çok uzun¦留言过长¦Die Nachricht ist zu lang¦Message trop long¦الرسالة طويلة جدًا
+Необходимо согласие на обработку данных¦Маалыматты иштетүүгө макулдук керек¦Consent to data processing is required¦Veri işleme onayı gerekli¦需要同意数据处理¦Zustimmung zur Datenverarbeitung erforderlich¦Votre accord est nécessaire¦الموافقة على معالجة البيانات مطلوبة
+Например, Айбек¦Мисалы, Айбек¦e.g. Aibek¦Örneğin, Aybek¦例如：Aibek¦z. B. Aibek¦Par ex. Aïbek¦مثلًا: Aibek
+Расскажите, что вас интересует¦Сизди эмне кызыктырарын жазыңыз¦Tell us what you're interested in¦Neyle ilgilendiğinizi yazın¦请告诉我们您的需求¦Was interessiert Sie?¦Dites-nous ce qui vous intéresse¦أخبرنا بما يهمك
+Описание¦Сүрөттөмө¦Description¦Açıklama¦描述¦Beschreibung¦Description¦الوصف
+Характеристики¦Мүнөздөмөлөр¦Details¦Özellikler¦房屋信息¦Eckdaten¦Caractéristiques¦المواصفات
+Тип¦Түрү¦Type¦Tip¦类型¦Typ¦Type¦النوع
+Общая площадь¦Жалпы аянты¦Total area¦Toplam alan¦总面积¦Gesamtfläche¦Surface totale¦المساحة الإجمالية
+Площадь участка¦Участоктун аянты¦Plot size¦Arsa alanı¦土地面积¦Grundstücksfläche¦Surface du terrain¦مساحة الأرض
+Участок¦Участок¦Plot¦Arsa¦土地¦Grundstück¦Terrain¦الأرض
+Цена за м²¦1 м² баасы¦Price per m²¦m² fiyatı¦每平方米价格¦Preis pro m²¦Prix au m²¦سعر المتر المربع
+за м²¦1 м² үчүн¦per m²¦/ m²¦每平方米¦pro m²¦par m²¦للمتر المربع
+Код объекта¦Объекттин коду¦Listing code¦İlan kodu¦房源编号¦Objektnummer¦Référence¦رمز العقار
+Год постройки¦Курулган жылы¦Year built¦Yapım yılı¦建成年份¦Baujahr¦Année de construction¦سنة البناء
+Срок сдачи¦Бүтүү мөөнөтү¦Completion¦Teslim tarihi¦交付时间¦Fertigstellung¦Livraison¦موعد التسليم
+Сдача:¦Бүтөт:¦Completion:¦Teslim:¦交付：¦Fertigstellung:¦Livraison :¦التسليم:
+Жилой комплекс¦Турак жай комплекси¦Residential complex¦Konut sitesi¦住宅小区¦Wohnanlage¦Résidence¦المجمع السكني
+Расположение¦Жайгашкан жери¦Location¦Konum¦位置¦Lage¦Emplacement¦الموقع
+. Точный адрес сообщим при записи на просмотр.¦. Так дарегин көрүүгө жазылганда айтабыз.¦. We'll give the exact address when you book a viewing.¦. Tam adresi randevu alırken bildiririz.¦。预约看房时我们会告知准确地址。¦. Die genaue Adresse nennen wir bei der Terminvereinbarung.¦. L'adresse exacte est communiquée lors de la prise de rendez-vous.¦. سنخبرك بالعنوان الدقيق عند حجز المعاينة.
+Открыть карту в новом окне →¦Картаны жаңы терезеде ачуу →¦Open the map in a new window →¦Haritayı yeni pencerede aç →¦在新窗口打开地图 →¦Karte in neuem Fenster öffnen →¦Ouvrir la carte dans une nouvelle fenêtre →¦افتح الخريطة في نافذة جديدة ←
+Расчёт ипотеки¦Ипотеканы эсептөө¦Mortgage calculation¦Kredi hesaplama¦房贷计算¦Kreditberechnung¦Calcul du crédit¦حساب التمويل
+Записаться на просмотр¦Көрүүгө жазылуу¦Book a viewing¦Randevu al¦预约看房¦Besichtigung vereinbaren¦Réserver une visite¦احجز معاينة
+Выберите удобные дату и время — риелтор подтвердит запись по телефону.¦Ыңгайлуу күндү жана убакытты тандаңыз: риелтор телефон аркылуу ырастайт.¦Choose a convenient date and time. A realtor will confirm by phone.¦Uygun tarih ve saati seçin. Danışman telefonla onaylayacak.¦请选择方便的日期和时间，经纪人会电话确认。¦Wählen Sie Datum und Uhrzeit. Ein Makler bestätigt den Termin telefonisch.¦Choisissez la date et l'heure. Un agent confirmera par téléphone.¦اختر التاريخ والوقت المناسبين، وسيؤكد الوسيط الموعد هاتفيًا.
+Желаемая дата¦Каалаган күн¦Preferred date¦İstenen tarih¦期望日期¦Wunschdatum¦Date souhaitée¦التاريخ المطلوب
+Время¦Убакыт¦Time¦Saat¦时间¦Uhrzeit¦Heure¦الوقت
+Комментарий¦Комментарий¦Comment¦Yorum¦备注¦Kommentar¦Commentaire¦ملاحظة
+Стоимость¦Баасы¦Price¦Fiyat¦价格¦Preis¦Prix¦السعر
+Цена за сутки¦Бир сутканын баасы¦Price per day¦Günlük fiyat¦每日价格¦Preis pro Tag¦Prix par jour¦السعر لليوم
+Аренда в месяц¦Айлык ижара¦Monthly rent¦Aylık kira¦月租金¦Monatsmiete¦Loyer mensuel¦الإيجار الشهري
+Похожие объекты¦Окшош объекттер¦Similar listings¦Benzer ilanlar¦类似房源¦Ähnliche Objekte¦Biens similaires¦عقارات مشابهة
+Риелтор объекта¦Объекттин риелтору¦Listing agent¦İlan danışmanı¦负责经纪人¦Zuständiger Makler¦Agent en charge¦الوسيط المسؤول
+Карточка риелтора — пример¦Риелтордун карточкасы үлгү катары берилди¦The agent card is a sample¦Danışman kartı örnektir¦经纪人名片仅为示例¦Die Maklerkarte ist ein Beispiel¦Fiche d'agent donnée à titre d'exemple¦بطاقة الوسيط للعرض فقط
+Объект не найден¦Объект табылган жок¦Listing not found¦İlan bulunamadı¦未找到房源¦Objekt nicht gefunden¦Bien introuvable¦العقار غير موجود
+Просмотр фотографий¦Сүрөттөрдү көрүү¦Photo viewer¦Fotoğraf görüntüleyici¦查看照片¦Fotoansicht¦Visionneuse de photos¦عرض الصور
+Открыть фото на весь экран¦Сүрөттү толук экранда ачуу¦Open photo full screen¦Fotoğrafı tam ekran aç¦全屏查看照片¦Foto im Vollbild öffnen¦Afficher la photo en plein écran¦افتح الصورة بملء الشاشة
+* — фото #¦$1 — $2-сүрөт¦$1 — photo $2¦$1 — fotoğraf $2¦$1——照片 $2¦$1 — Foto $2¦$1 — photo $2¦$1 — صورة $2
+Предыдущее фото¦Мурунку сүрөт¦Previous photo¦Önceki fotoğraf¦上一张¦Vorheriges Foto¦Photo précédente¦الصورة السابقة
+Следующее фото¦Кийинки сүрөт¦Next photo¦Sonraki fotoğraf¦下一张¦Nächstes Foto¦Photo suivante¦الصورة التالية
+Показать фото #¦$1-сүрөттү көрсөтүү¦Show photo $1¦$1. fotoğrafı göster¦显示照片 $1¦Foto $1 zeigen¦Afficher la photo $1¦عرض الصورة $1
+Расположение объекта: *¦Объекттин жайгашкан жери: $1¦Listing location: $1¦İlan konumu: $1¦房源位置：$1¦Lage des Objekts: $1¦Emplacement du bien : $1¦موقع العقار: $1
+Например: приеду с семьёй, интересует парковка¦Мисалы: үй-бүлөм менен келем, унаа токтотуучу жай кызыктырат¦e.g. I'll come with my family, interested in parking¦Örneğin: ailemle geleceğim, otopark önemli¦例如：我会带家人来，想了解停车位¦z. B.: Ich komme mit Familie, Parkplatz ist wichtig¦Par ex. : je viendrai en famille, je m'intéresse au parking¦مثلًا: سآتي مع العائلة، ويهمني موقف السيارات
+Ипотечный калькулятор¦Ипотека калькулятору¦Mortgage calculator¦Kredi hesaplayıcı¦房贷计算器¦Kreditrechner¦Calculateur de crédit¦حاسبة التمويل العقاري
+Рассчитайте ежемесячный платёж¦Ай сайынкы төлөмдү эсептеңиз¦Calculate your monthly payment¦Aylık ödemenizi hesaplayın¦计算您的月供¦Berechnen Sie Ihre Monatsrate¦Calculez votre mensualité¦احسب القسط الشهري
+Подберите взнос, ставку и срок — расчёт обновляется мгновенно.¦Төлөмдү, пайызды жана мөөнөттү тандаңыз: эсеп дароо жаңырат.¦Set the down payment, rate and term. The result updates instantly.¦Peşinat, faiz ve vadeyi seçin. Hesap anında güncellenir.¦调整首付、利率和期限，结果即时更新。¦Wählen Sie Anzahlung, Zins und Laufzeit. Das Ergebnis wird sofort aktualisiert.¦Réglez l'apport, le taux et la durée : le calcul se met à jour aussitôt.¦اختر الدفعة الأولى والفائدة والمدة، وتتحدث النتيجة فورًا.
+Стоимость недвижимости, $¦Мүлктүн баасы, $¦Property price, $¦Mülk fiyatı, $¦房产价格，$¦Immobilienpreis, $¦Prix du bien, $¦سعر العقار، $
+Первоначальный взнос¦Баштапкы төлөм¦Down payment¦Peşinat¦首付¦Anzahlung¦Apport¦الدفعة الأولى
+#% · # сом¦$1% · $2 сом¦$1% · $2 som¦%$1 · $2 som¦$1% · $2 索姆¦$1 % · $2 Som¦$1 % · $2 soms¦$1% · $2 سوم
+Процентная ставка, годовых¦Жылдык пайыздык чен¦Annual interest rate¦Yıllık faiz oranı¦年利率¦Jahreszins¦Taux annuel¦الفائدة السنوية
+Срок кредита¦Кредиттин мөөнөтү¦Loan term¦Kredi vadesi¦贷款期限¦Laufzeit¦Durée du crédit¦مدة القرض
+# год¦$1 жыл¦$1 yr¦$1 yıl¦$1 年¦$1 J.¦$1 an¦$1 سنة
+# года¦$1 жыл¦$1 years¦$1 yıl¦$1 年¦$1 Jahre¦$1 ans¦$1 سنوات
+# лет¦$1 жыл¦$1 years¦$1 yıl¦$1 年¦$1 Jahre¦$1 ans¦$1 سنة
+год¦жыл¦year¦yıl¦年¦Jahr¦an¦سنة
+года¦жыл¦years¦yıl¦年¦Jahre¦ans¦سنوات
+лет¦жыл¦years¦yıl¦年¦Jahre¦ans¦سنوات
+опыта ·¦тажрыйба ·¦of experience ·¦deneyim ·¦经验 ·¦Erfahrung ·¦d'expérience ·¦خبرة ·
+сделок¦бүтүм¦deals¦satış¦笔成交¦Abschlüsse¦transactions¦صفقة
+Ежемесячный платёж¦Ай сайынкы төлөм¦Monthly payment¦Aylık ödeme¦月供¦Monatsrate¦Mensualité¦القسط الشهري
+Сумма кредита¦Кредиттин суммасы¦Loan amount¦Kredi tutarı¦贷款金额¦Kreditsumme¦Montant du crédit¦مبلغ القرض
+Переплата по процентам¦Пайыздар боюнча ашыкча төлөм¦Total interest¦Toplam faiz¦利息总额¦Zinsen gesamt¦Total des intérêts¦إجمالي الفوائد
+Общая сумма выплат¦Төлөмдөрдүн жалпы суммасы¦Total paid¦Toplam ödeme¦还款总额¦Gesamtbetrag¦Total remboursé¦إجمالي المدفوعات
+Получить консультацию по ипотеке¦Ипотека боюнча кеңеш алуу¦Get mortgage advice¦Kredi danışmanlığı al¦获取房贷咨询¦Kreditberatung anfordern¦Être conseillé sur le crédit¦احصل على استشارة تمويل
+Расчёт предварительный, аннуитетный платёж. Точные условия зависят от банка и вашей кредитной истории.¦Эсеп болжолдуу, аннуитеттик төлөм. Так шарттар банкка жана кредиттик тарыхыңызга жараша болот.¦This is an estimate with equal monthly payments. Exact terms depend on the bank and your credit history.¦Bu, eşit taksitli bir ön hesaplamadır. Kesin koşullar bankaya ve kredi geçmişinize bağlıdır.¦此为等额还款的初步估算。具体条件取决于银行和您的信用记录。¦Unverbindliche Berechnung mit gleichbleibender Rate. Die genauen Konditionen hängen von der Bank und Ihrer Bonität ab.¦Estimation à mensualités constantes. Les conditions exactes dépendent de la banque et de votre historique de crédit.¦هذا حساب تقديري بأقساط متساوية. الشروط الدقيقة تعتمد على البنك وتاريخك الائتماني.
+Предварительный расчёт аннуитетного платежа. Переключите валюту в шапке сайта, чтобы увидеть суммы в сомах.¦Аннуитеттик төлөмдүн болжолдуу эсеби. Сомдогу суммаларды көрүү үчүн сайттын жогору жагынан валютаны алмаштырыңыз.¦An estimate with equal monthly payments. Switch the currency at the top of the site to see amounts in som.¦Eşit taksitli ön hesaplama. Tutarları som olarak görmek için sitenin üstünden para birimini değiştirin.¦等额还款初步估算。在网站顶部切换货币即可查看索姆金额。¦Unverbindliche Berechnung mit gleichbleibender Rate. Wechseln Sie oben die Währung, um Beträge in Som zu sehen.¦Estimation à mensualités constantes. Changez la devise en haut du site pour voir les montants en soms.¦حساب تقديري بأقساط متساوية. بدّل العملة أعلى الموقع لعرض المبالغ بالسوم.
+Как мы помогаем с ипотекой¦Ипотека боюнча кантип жардам беребиз¦How we help with a mortgage¦Kredide nasıl yardımcı oluyoruz¦我们如何协助办理房贷¦So helfen wir beim Kredit¦Comment nous vous aidons pour le crédit¦كيف نساعدك في التمويل
+Предварительное одобрение¦Алдын ала жактыруу¦Pre-approval¦Ön onay¦预先批准¦Vorabzusage¦Accord de principe¦موافقة مبدئية
+Поможем собрать документы и подадим заявку сразу в несколько банков-партнёров.¦Документтерди чогултууга жардам берип, бир нече өнөктөш банкка дароо өтүнмө беребиз.¦We'll help you collect the documents and apply to several partner banks at once.¦Belgeleri toplamanıza yardım eder, birkaç anlaşmalı bankaya aynı anda başvururuz.¦协助您准备文件，并同时向多家合作银行提交申请。¦Wir helfen bei den Unterlagen und stellen den Antrag gleich bei mehreren Partnerbanken.¦Nous vous aidons à réunir les documents et déposons la demande auprès de plusieurs banques partenaires.¦نساعدك في جمع الوثائق ونقدم الطلب إلى عدة بنوك شريكة في وقت واحد.
+Выбор объекта¦Объект тандоо¦Choosing a property¦Mülk seçimi¦选择房产¦Objektauswahl¦Choix du bien¦اختيار العقار
+Подберём квартиру или дом, которые банк примет в залог без лишних проверок.¦Банк ашыкча текшерүүсүз күрөөгө ала турган батирди же үйдү тандап беребиз.¦We'll find an apartment or house the bank will accept as collateral without extra checks.¦Bankanın ek inceleme olmadan teminat kabul edeceği daire veya evi buluruz.¦为您挑选银行可直接接受抵押的公寓或住宅。¦Wir finden eine Wohnung oder ein Haus, das die Bank ohne zusätzliche Prüfungen als Sicherheit akzeptiert.¦Nous trouvons un bien que la banque acceptera en garantie sans contrôles supplémentaires.¦نختار لك شقة أو منزلًا يقبله البنك ضمانًا دون فحوصات إضافية.
+Сделка и ключи¦Бүтүм жана ачкычтар¦Closing and keys¦İşlem ve anahtarlar¦成交与交钥匙¦Abschluss und Schlüssel¦Signature et clés¦الصفقة والمفاتيح
+Сопроводим подписание кредитного договора, регистрацию и передачу ключей.¦Кредиттик келишимге кол коюуну, каттоону жана ачкычтарды тапшырууну коштойбуз.¦We'll guide you through the loan agreement, registration and handover of keys.¦Kredi sözleşmesi, tescil ve anahtar tesliminde yanınızdayız.¦全程陪同签署贷款合同、登记和交钥匙。¦Wir begleiten Kreditvertrag, Eintragung und Schlüsselübergabe.¦Nous vous accompagnons pour le contrat de prêt, l'enregistrement et la remise des clés.¦نرافقك في توقيع عقد القرض والتسجيل وتسليم المفاتيح.
+Получить консультацию¦Кеңеш алуу¦Get advice¦Danışmanlık al¦获取咨询¦Beratung anfordern¦Demander conseil¦احصل على استشارة
+Новостройки с рассрочкой¦Бөлүп төлөөгө жаңы үйлөр¦New builds with instalments¦Taksitli yeni projeler¦可分期付款的新楼盘¦Neubau mit Ratenzahlung¦Neuf avec paiement échelonné¦مشاريع جديدة بالتقسيط
+Продать или сдать недвижимость в Бишкеке¦Бишкекте мүлк сатуу же ижарага берүү¦Sell or let property in Bishkek¦Bişkek'te mülk satmak veya kiraya vermek¦在比什凯克出售或出租房产¦Immobilie in Bischkek verkaufen oder vermieten¦Vendre ou louer un bien à Bichkek¦بيع أو تأجير عقار في بيشكيك
+Продать или сдать недвижимость¦Мүлк сатуу же ижарага берүү¦Sell or let your property¦Mülkünüzü satın veya kiraya verin¦出售或出租房产¦Immobilie verkaufen oder vermieten¦Vendre ou louer un bien¦بيع أو تأجير عقار
+Собственникам¦Мүлк ээлерине¦For owners¦Mülk sahiplerine¦业主专区¦Für Eigentümer¦Propriétaires¦للمالكين
+Расскажите об объекте — в течение рабочего дня риелтор свяжется с вами, назовёт рыночную цену и предложит план.¦Объект тууралуу айтып бериңиз: риелтор бир жумуш күндүн ичинде байланышып, рынок баасын айтып, план сунуштайт.¦Tell us about your property. Within one working day a realtor will contact you with a market price and a plan.¦Mülkünüzü anlatın. Danışmanımız bir iş günü içinde sizi arayıp piyasa fiyatını ve planı sunar.¦介绍一下您的房产，经纪人将在一个工作日内与您联系，提供市场估价和方案。¦Beschreiben Sie Ihr Objekt. Innerhalb eines Werktags meldet sich ein Makler mit Marktpreis und Plan.¦Décrivez votre bien : sous un jour ouvré, un agent vous donnera le prix du marché et un plan d'action.¦أخبرنا عن عقارك، وسيتواصل معك الوسيط خلال يوم عمل ليحدد سعر السوق ويقترح خطة.
+Бесплатная оценка¦Акысыз баалоо¦Free valuation¦Ücretsiz değerleme¦免费估价¦Kostenlose Bewertung¦Estimation gratuite¦تقييم مجاني
+Анализируем цены похожих объектов и реальные сделки в вашем районе.¦Районуңуздагы окшош объекттердин бааларын жана чыныгы бүтүмдөрдү талдайбыз.¦We analyse prices of similar properties and real deals in your district.¦Bölgenizdeki benzer mülklerin fiyatlarını ve gerçek satışları inceleriz.¦分析您所在区域类似房产的价格和实际成交。¦Wir analysieren Preise ähnlicher Objekte und echte Abschlüsse in Ihrem Stadtteil.¦Nous analysons les prix de biens similaires et les ventes réelles de votre quartier.¦نحلل أسعار العقارات المشابهة والصفقات الفعلية في منطقتك.
+Съёмка и реклама¦Сүрөткө тартуу жана жарнама¦Photos and advertising¦Çekim ve reklam¦拍摄与推广¦Fotos und Werbung¦Photos et publicité¦التصوير والإعلان
+Профессиональные фото и видео, размещение на ведущих площадках и в нашей базе покупателей.¦Кесипкөй фото жана видео, алдыңкы аянтчаларга жана биздин сатып алуучулар базасына жайгаштыруу.¦Professional photos and video, listings on leading platforms and in our buyer database.¦Profesyonel fotoğraf ve video, önde gelen platformlarda ve alıcı veritabanımızda yayın.¦专业照片和视频，在主流平台和我们的买家库中发布。¦Professionelle Fotos und Videos, Anzeigen auf führenden Plattformen und in unserer Käuferdatenbank.¦Photos et vidéos professionnelles, diffusion sur les principales plateformes et auprès de nos acheteurs.¦صور وفيديو احترافية ونشر على أهم المنصات وفي قاعدة المشترين لدينا.
+Безопасная сделка¦Коопсуз бүтүм¦Safe deal¦Güvenli işlem¦安全交易¦Sicherer Abschluss¦Transaction sûre¦صفقة آمنة
+Проверяем покупателя, готовим договор и контролируем расчёты.¦Сатып алуучуну текшерип, келишим даярдап, эсептешүүнү көзөмөлдөйбүз.¦We check the buyer, prepare the contract and oversee the payments.¦Alıcıyı kontrol eder, sözleşmeyi hazırlar ve ödemeleri denetleriz.¦核查买家、准备合同并监督付款。¦Wir prüfen den Käufer, erstellen den Vertrag und überwachen die Zahlungen.¦Nous vérifions l'acheteur, préparons le contrat et contrôlons les paiements.¦نتحقق من المشتري ونعد العقد ونشرف على الدفعات.
+Заявка собственника¦Мүлк ээсинин өтүнмөсү¦Owner's request¦Mülk sahibi talebi¦业主申请¦Anfrage des Eigentümers¦Demande du propriétaire¦طلب المالك
+Что хотите сделать¦Эмне кылгыңыз келет¦What would you like to do¦Ne yapmak istiyorsunuz¦您想做什么¦Was möchten Sie tun¦Que souhaitez-vous faire¦ماذا تريد أن تفعل
+Что хотите сделать *¦Эмне кылгыңыз келет *¦What would you like to do *¦Ne yapmak istiyorsunuz *¦您想做什么 *¦Was möchten Sie tun *¦Que souhaitez-vous faire *¦ماذا تريد أن تفعل *
+Не выбрано¦Тандалган жок¦Not selected¦Seçilmedi¦未选择¦Nicht gewählt¦Non choisi¦غير محدد
+Сдать на месяц и дольше¦Бир айга же андан узакка берүү¦Let for a month or longer¦Bir ay ve üzeri kiraya vermek¦长租（一个月以上）¦Für einen Monat oder länger vermieten¦Louer au mois ou plus¦تأجير لشهر أو أكثر
+Сдать посуточно¦Суткага берүү¦Let by the day¦Günlük kiraya vermek¦按日出租¦Tageweise vermieten¦Louer à la journée¦تأجير يومي
+Тип недвижимости¦Мүлктүн түрү¦Property type¦Mülk tipi¦房产类型¦Immobilientyp¦Type de bien¦نوع العقار
+Тип недвижимости *¦Мүлктүн түрү *¦Property type *¦Mülk tipi *¦房产类型 *¦Immobilientyp *¦Type de bien *¦نوع العقار *
+Район *¦Район *¦District *¦Bölge *¦区域 *¦Stadtteil *¦Quartier *¦المنطقة *
+Адрес¦Дарек¦Address¦Adres¦地址¦Adresse¦Adresse¦العنوان
+Желаемая цена¦Каалаган баа¦Desired price¦İstenen fiyat¦期望价格¦Wunschpreis¦Prix souhaité¦السعر المطلوب
+Описание объекта¦Объекттин сүрөттөмөсү¦Property description¦Mülk açıklaması¦房产描述¦Objektbeschreibung¦Description du bien¦وصف العقار
+Получить оценку¦Баа алуу¦Get a valuation¦Değerleme al¦获取估价¦Bewertung erhalten¦Obtenir une estimation¦احصل على تقييم
+Передача ключей от квартиры¦Батирдин ачкычын тапшыруу¦Handing over apartment keys¦Daire anahtarı teslimi¦交付公寓钥匙¦Übergabe der Wohnungsschlüssel¦Remise des clés d'un appartement¦تسليم مفاتيح الشقة
+Улица, дом или микрорайон¦Көчө, үй же кичирайон¦Street, building or neighbourhood¦Sokak, bina veya mahalle¦街道、楼号或小区¦Straße, Hausnummer oder Viertel¦Rue, numéro ou quartier¦الشارع أو المبنى أو الحي
+Например, 5 из 9¦Мисалы, 9 ичинен 5¦e.g. 5 of 9¦Örneğin, 5 / 9¦例如：5 / 共 9 层¦z. B. 5 von 9¦Par ex. 5 sur 9¦مثلًا: 5 من 9
+$90 000 или 35 000 сом в месяц¦$90 000 же айына 35 000 сом¦$90,000 or 35,000 som a month¦$90.000 veya aylık 35.000 som¦$90,000 或每月 35,000 索姆¦90.000 $ oder 35.000 Som im Monat¦90 000 $ ou 35 000 soms par mois¦‎$90,000 أو 35,000 سوم شهريًا
+Состояние, ремонт, документы, особенности¦Абалы, ремонту, документтери, өзгөчөлүктөрү¦Condition, renovation, documents, features¦Durum, tadilat, belgeler, özellikler¦状况、装修、文件、特点¦Zustand, Renovierung, Unterlagen, Besonderheiten¦État, rénovation, documents, atouts¦الحالة والتشطيب والوثائق والميزات
+Индивидуальный подбор¦Жеке тандоо¦Personal search¦Kişisel arama¦个性化找房¦Persönliche Suche¦Recherche personnalisée¦بحث شخصي
+Опишите, что ищете. Мы подберём варианты из каталога и закрытой базы собственников, а затем организуем просмотры в удобное для вас время.¦Эмне издеп жатканыңызды жазыңыз. Каталогдон жана ээлеринин жабык базасынан варианттарды тандап, сизге ыңгайлуу убакта көрсөтөбүз.¦Describe what you're looking for. We'll pick options from the listings and our private owner database, then arrange viewings at a time that suits you.¦Ne aradığınızı yazın. İlanlardan ve özel mülk sahibi veritabanımızdan seçenekler bulur, size uygun saatte gösterimleri düzenleriz.¦请描述您的需求。我们会从房源目录和业主内部资源中挑选，并在您方便的时间安排看房。¦Beschreiben Sie, was Sie suchen. Wir wählen passende Angebote aus Katalog und interner Eigentümerdatenbank und organisieren Besichtigungen nach Ihrem Zeitplan.¦Décrivez ce que vous cherchez. Nous sélectionnons des biens dans nos annonces et notre base privée, puis organisons les visites à l'heure qui vous convient.¦صف ما تبحث عنه. سنختار من الإعلانات ومن قاعدة المالكين الخاصة بنا، ثم ننظم المعاينات في الوقت المناسب لك.
+Что ищете¦Эмне издейсиз¦What you need¦Ne arıyorsunuz¦您的需求¦Was suchen Sie¦Votre recherche¦ماذا تبحث عنه
+Что ищете *¦Эмне издейсиз *¦What you need *¦Ne arıyorsunuz *¦您的需求 *¦Was suchen Sie *¦Votre recherche *¦ماذا تبحث عنه *
+Предпочтительный район¦Каалаган район¦Preferred district¦Tercih edilen bölge¦首选区域¦Bevorzugter Stadtteil¦Quartier préféré¦المنطقة المفضلة
+Бюджет до¦Бюджет чейин¦Budget up to¦En fazla bütçe¦最高预算¦Budget bis¦Budget max.¦الميزانية حتى
+Цель покупки¦Сатып алуу максаты¦Purpose¦Amaç¦购房目的¦Kaufzweck¦But de l'achat¦هدف الشراء
+Для жизни¦Жашоо үчүн¦To live in¦Oturmak için¦自住¦Zum Wohnen¦Pour y vivre¦للسكن
+Инвестиции¦Инвестиция¦Investment¦Yatırım¦投资¦Investition¦Investissement¦استثمار
+Под аренду¦Ижарага берүү үчүн¦To rent out¦Kiraya vermek için¦出租¦Zum Vermieten¦Pour louer¦للتأجير
+Для бизнеса¦Бизнес үчүн¦For business¦İş için¦商用¦Für Geschäftszwecke¦Pour une activité¦للأعمال
+Способ оплаты¦Төлөө ыкмасы¦Payment method¦Ödeme şekli¦付款方式¦Zahlungsart¦Mode de paiement¦طريقة الدفع
+Наличные¦Накталай¦Cash¦Nakit¦现金¦Bar¦Comptant¦نقدًا
+Рассрочка¦Бөлүп төлөө¦Instalments¦Taksit¦分期付款¦Ratenzahlung¦Paiement échelonné¦تقسيط
+Обмен¦Алмашуу¦Exchange¦Takas¦置换¦Tausch¦Échange¦مقايضة
+Пожелания¦Каалоолор¦Your wishes¦İstekleriniz¦其他要求¦Wünsche¦Vos souhaits¦رغباتك
+Подобрать варианты¦Варианттарды тандоо¦Find options¦Seçenekleri bul¦为我挑选¦Angebote finden¦Trouver des biens¦ابحثوا عن خيارات
+Например: рядом со школой, не первый этаж, с парковкой¦Мисалы: мектепке жакын, биринчи кабат эмес, унаа жайы менен¦e.g. near a school, not the ground floor, with parking¦Örneğin: okula yakın, zemin kat değil, otoparklı¦例如：靠近学校、非一楼、带停车位¦z. B.: nahe einer Schule, nicht Erdgeschoss, mit Parkplatz¦Par ex. : près d'une école, pas au rez-de-chaussée, avec parking¦مثلًا: قرب مدرسة، ليس الطابق الأول، مع موقف
+Избранные объекты¦Тандалган объекттер¦Favourite listings¦Favori ilanlar¦收藏的房源¦Gemerkte Objekte¦Biens favoris¦العقارات المفضلة
+Ваш список¦Сиздин тизме¦Your list¦Listeniz¦您的清单¦Ihre Liste¦Votre liste¦قائمتك
+Список хранится в этом браузере и сохраняется после перезагрузки страницы.¦Тизме ушул браузерде сакталат жана баракты жаңырткандан кийин да калат.¦The list is stored in this browser and stays after you reload the page.¦Liste bu tarayıcıda saklanır ve sayfa yenilense de kaybolmaz.¦清单保存在此浏览器中，刷新页面后仍会保留。¦Die Liste wird in diesem Browser gespeichert und bleibt nach dem Neuladen erhalten.¦La liste est enregistrée dans ce navigateur et reste après rechargement.¦تُحفظ القائمة في هذا المتصفح وتبقى بعد إعادة تحميل الصفحة.
+Пока здесь пусто¦Азырынча бош¦Nothing here yet¦Henüz boş¦这里还是空的¦Noch leer¦C'est vide pour l'instant¦لا يوجد شيء هنا بعد
+Нажмите на сердечко на карточке объекта, чтобы сохранить его и вернуться к нему позже.¦Объектти сактап, кийин кайтуу үчүн карточкадагы жүрөкчөнү басыңыз.¦Tap the heart on a listing to save it and come back later.¦İlanı kaydedip sonra dönmek için karttaki kalbe dokunun.¦点击房源卡片上的爱心即可收藏，方便日后查看。¦Tippen Sie auf das Herz, um ein Objekt zu speichern und später wiederzufinden.¦Touchez le cœur sur une annonce pour l'enregistrer et y revenir plus tard.¦اضغط على القلب في بطاقة العقار لحفظه والعودة إليه لاحقًا.
+Перейти в каталог¦Каталогго өтүү¦Go to listings¦İlanlara git¦前往房源目录¦Zu den Angeboten¦Voir les annonces¦انتقل إلى العقارات
+Страница не найдена¦Барак табылган жок¦Page not found¦Sayfa bulunamadı¦页面未找到¦Seite nicht gefunden¦Page introuvable¦الصفحة غير موجودة
+Возможно, объект уже продан или ссылка устарела.¦Балким, объект сатылып кеткен же шилтеме эскирген.¦The property may already be sold, or the link is out of date.¦Mülk satılmış veya bağlantı eskimiş olabilir.¦该房产可能已售出，或链接已失效。¦Vielleicht ist das Objekt schon verkauft oder der Link veraltet.¦Le bien est peut-être déjà vendu ou le lien est périmé.¦ربما بيع العقار أو أن الرابط قديم.
+На главную¦Башкы бетке¦To the home page¦Ana sayfaya¦返回首页¦Zur Startseite¦À l'accueil¦إلى الرئيسية
+В каталог¦Каталогго¦To the listings¦İlanlara¦房源目录¦Zu den Angeboten¦Aux annonces¦إلى العقارات

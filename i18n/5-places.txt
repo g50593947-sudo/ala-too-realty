@@ -1,0 +1,75 @@
+// Известные места: перевод целиком. Остальные районы и улицы пишутся латиницей сами
+Золотой квадрат (бульвар Эркиндик)¦Алтын чарчы (Эркиндик бульвары)¦Golden Square (Erkindik Boulevard)¦Altın Meydan (Erkindik Bulvarı)¦黄金广场（Erkindik 大道）¦Goldenes Quadrat (Erkindik-Boulevard)¦Carré d'or (boulevard Erkindik)¦المربع الذهبي (جادة Erkindik)
+Политех¦Политех¦Polytech (Technical University)¦Politeknik¦理工大学¦Politech (Technische Universität)¦Polytech (université technique)¦الجامعة التقنية
+Филармония¦Филармония¦Philharmonic Hall¦Filarmoni¦爱乐音乐厅¦Philharmonie¦Philharmonie¦قاعة الفيلهارمونية
+Технопарк (ул. Анкара / ул. Курманжан Датки)¦Технопарк (Анкара көч. / Курманжан Датка көч.)¦Technopark (Ankara St. / Kurmanjan Datka St.)¦Teknopark (Ankara Cad. / Kurmancan Datka Cad.)¦科技园（Ankara 街 / Kurmanjan Datka 街）¦Technopark (Ankara-Str. / Kurmanjan-Datka-Str.)¦Technopark (rue Ankara / rue Kurmanjan Datka)¦Technopark (شارع Ankara / شارع Kurmanjan Datka)
+Аэропорт Манас¦Манас аэропорту¦Manas Airport¦Manas Havalimanı¦玛纳斯机场¦Flughafen Manas¦Aéroport Manas¦مطار ماناس
+Аламединский рынок¦Аламүдүн базары¦Alamedin Bazaar¦Alamedin Pazarı¦Alamedin 市场¦Alamedin-Basar¦Bazar Alamedin¦سوق Alamedin
+Ошский рынок¦Ош базары¦Osh Bazaar¦Oş Pazarı¦奥什市场¦Osch-Basar¦Bazar d'Och¦سوق أوش
+Ортосайский рынок¦Орто-Сай базары¦Orto-Say Bazaar¦Orto-Say Pazarı¦Orto-Say 市场¦Orto-Say-Basar¦Bazar Orto-Say¦سوق Orto-Say
+Баткенский рынок / базар¦Баткен базары¦Batken Bazaar¦Batken Pazarı¦Batken 市场¦Batken-Basar¦Bazar Batken¦سوق Batken
+Дордой рынок (Джунхай)¦Дордой базары (Жунхай)¦Dordoy Bazaar (Junhai)¦Dordoy Pazarı (Junhay)¦Dordoy 市场（中海）¦Dordoy-Basar (Junhai)¦Bazar Dordoy (Junhai)¦سوق Dordoy (Junhai)
+Академия наук (пр. Чуй / ул. Айдарбекова)¦Илимдер академиясы (Чүй пр. / Айдарбеков көч.)¦Academy of Sciences (Chuy Ave. / Aydarbekov St.)¦Bilimler Akademisi (Çuy Bul. / Aydarbekov Cad.)¦科学院（Chuy 大道 / Aydarbekov 街）¦Akademie der Wissenschaften (Chuy-Prospekt / Aydarbekov-Str.)¦Académie des sciences (avenue Chuy / rue Aydarbekov)¦أكاديمية العلوم (جادة Chuy / شارع Aydarbekov)
+Восточный (старый) автовокзал¦Чыгыш (эски) автовокзалы¦Eastern (old) bus station¦Doğu (eski) otogarı¦东部（旧）汽车站¦Östlicher (alter) Busbahnhof¦Gare routière de l'Est (ancienne)¦محطة الحافلات الشرقية (القديمة)
+Ж/д вокзал (б-р Эркиндик / ул. Туголбай Ата)¦Темир жол бекети (Эркиндик бул. / Туголбай Ата көч.)¦Railway station (Erkindik Blvd. / Tugolbay Ata St.)¦Tren garı (Erkindik Bulv. / Tugolbay Ata Cad.)¦火车站（Erkindik 大道 / Tugolbay Ata 街）¦Bahnhof (Erkindik-Boulevard / Tugolbay-Ata-Str.)¦Gare ferroviaire (bd Erkindik / rue Tugolbay Ata)¦محطة القطار (جادة Erkindik / شارع Tugolbay Ata)
+Площадь Победы¦Жеңиш аянты¦Victory Square¦Zafer Meydanı¦胜利广场¦Siegesplatz¦Place de la Victoire¦ساحة النصر
+Дворец спорта¦Спорт сарайы¦Sports Palace¦Spor Sarayı¦体育宫¦Sportpalast¦Palais des sports¦قصر الرياضة
+Медакадемия (ул. Абдрахманова / ул. Ахунбаева)¦Медакадемия (Абдрахманов көч. / Ахунбаев көч.)¦Medical Academy (Abdrakhmanov St. / Akhunbaev St.)¦Tıp Akademisi (Abdrahmanov Cad. / Ahunbayev Cad.)¦医学院（Abdrakhmanov 街 / Akhunbaev 街）¦Medizinische Akademie (Abdrakhmanov-Str. / Akhunbaev-Str.)¦Académie de médecine (rue Abdrakhmanov / rue Akhunbaev)¦الأكاديمية الطبية (شارع Abdrakhmanov / شارع Akhunbaev)
+Физкультурный (КГАФКиС)¦Физкультурный (КМДТжСА)¦Sports Institute (Fizkulturny)¦Spor Akademisi (Fizkulturny)¦体育学院（Fizkulturny）¦Sportinstitut (Fizkulturny)¦Institut des sports (Fizkulturny)¦معهد الرياضة (Fizkulturny)
+Центральная мечеть (пр. Жибек Жолу / ул. Гоголя)¦Борбордук мечит (Жибек Жолу пр. / Гоголь көч.)¦Central Mosque (Jibek Jolu Ave. / Gogol St.)¦Merkez Camii (Cibek Colu Cad. / Gogol Cad.)¦中央清真寺（Jibek Jolu 大道 / Gogol 街）¦Zentralmoschee (Jibek-Jolu-Prospekt / Gogol-Str.)¦Mosquée centrale (avenue Jibek Jolu / rue Gogol)¦المسجد المركزي (جادة Jibek Jolu / شارع Gogol)
+Церковь (пр. Жибек Жолу / ул. Тоголок Молдо)¦Чиркөө (Жибек Жолу пр. / Тоголок Молдо көч.)¦Church (Jibek Jolu Ave. / Togolok Moldo St.)¦Kilise (Cibek Colu Cad. / Togolok Moldo Cad.)¦教堂（Jibek Jolu 大道 / Togolok Moldo 街）¦Kirche (Jibek-Jolu-Prospekt / Togolok-Moldo-Str.)¦Église (avenue Jibek Jolu / rue Togolok Moldo)¦الكنيسة (جادة Jibek Jolu / شارع Togolok Moldo)
+Цирк (ЗАГС)¦Цирк (ЗАГС)¦Circus (registry office)¦Sirk (evlendirme dairesi)¦马戏团（婚姻登记处）¦Zirkus (Standesamt)¦Cirque (état civil)¦السيرك (السجل المدني)
+Парк Панфилова (стадион Спартак)¦Панфилов паркы (Спартак стадиону)¦Panfilov Park (Spartak Stadium)¦Panfilov Parkı (Spartak Stadyumu)¦潘菲洛夫公园（斯巴达克体育场）¦Panfilov-Park (Stadion Spartak)¦Parc Panfilov (stade Spartak)¦حديقة Panfilov (ملعب Spartak)
+Городская больница №4 (ул. Айни)¦№4 шаардык оорукана (Айни көч.)¦City Hospital No. 4 (Ayni St.)¦4 No'lu Şehir Hastanesi (Ayni Cad.)¦市第四医院（Ayni 街）¦Stadtkrankenhaus Nr. 4 (Ayni-Str.)¦Hôpital municipal no 4 (rue Ayni)¦مستشفى المدينة رقم 4 (شارع Ayni)
+Джальская больница (Джал-23)¦Жал ооруканасы (Жал-23)¦Jal Hospital (Jal-23)¦Cal Hastanesi (Cal-23)¦Jal 医院（Jal-23）¦Krankenhaus Jal (Jal-23)¦Hôpital de Jal (Jal-23)¦مستشفى Jal (Jal-23)
+Городок строителей¦Куруучулар шаарчасы¦Builders' Town¦İnşaatçılar Mahallesi¦建筑工人小镇¦Bauarbeitersiedlung¦Cité des bâtisseurs¦بلدة البنائين
+Городок энергетиков¦Энергетиктер шаарчасы¦Energy Workers' Town¦Enerjiciler Mahallesi¦电力工人小镇¦Energiearbeitersiedlung¦Cité des énergéticiens¦بلدة عمال الطاقة
+Рабочий городок (ул. Садырбаева / ул. Гагарина)¦Жумушчу шаарчасы (Садырбаев көч. / Гагарин көч.)¦Workers' Town (Sadyrbaev St. / Gagarin St.)¦İşçi Mahallesi (Sadırbayev Cad. / Gagarin Cad.)¦工人镇（Sadyrbaev 街 / Gagarin 街）¦Arbeitersiedlung (Sadyrbaev-Str. / Gagarin-Str.)¦Cité ouvrière (rue Sadyrbaev / rue Gagarine)¦بلدة العمال (شارع Sadyrbaev / شارع Gagarin)
+Карагачевая роща¦Карагач токою¦Elm Grove (Karagachevaya)¦Karaağaç Korusu¦榆树林¦Ulmenhain¦Bois des ormes¦غابة الدردار
+Старый толчок¦Эски толчок¦Old flea market¦Eski bit pazarı¦老跳蚤市场¦Alter Flohmarkt¦Ancien marché aux puces¦سوق السلع القديم
+ЦУМ¦ЦУМ¦TsUM department store¦TSUM mağazası¦TsUM 百货¦Kaufhaus ZUM¦Grand magasin TSOUM¦متجر TsUM
+ТЭЦ¦ЖЭБ¦Power plant (TETs)¦Termik santral (TETS)¦热电厂¦Heizkraftwerk¦Centrale thermique¦محطة الطاقة
+БГУ¦БМУ¦Bishkek State University (BGU)¦Bişkek Devlet Üniversitesi¦比什凯克国立大学¦Staatliche Universität Bischkek¦Université d'État de Bichkek¦جامعة بيشكيك الحكومية
+Панорама¦Панорама¦Panorama¦Panorama¦Panorama¦Panorama¦Panorama¦Panorama
+Верхний Джал мкр¦Жогорку Жал кичирайону¦Upper Jal¦Yukarı Cal¦上 Jal 小区¦Ober-Jal¦Haut Jal¦Jal العليا
+Нижний Джал мкр¦Төмөнкү Жал кичирайону¦Lower Jal¦Aşağı Cal¦下 Jal 小区¦Unter-Jal¦Bas Jal¦Jal السفلى
+Средний Джал мкр¦Ортоңку Жал кичирайону¦Middle Jal¦Orta Cal¦中 Jal 小区¦Mittel-Jal¦Jal central¦Jal الوسطى
+Нижний Орок с.¦Төмөнкү Орок айылы¦Lower Orok (village)¦Aşağı Orok köyü¦下 Orok 村¦Unter-Orok (Dorf)¦Bas Orok (village)¦قرية Orok السفلى
+Нижняя Ала-Арча с.¦Төмөнкү Ала-Арча айылы¦Lower Ala-Archa (village)¦Aşağı Ala-Arça köyü¦下 Ala-Archa 村¦Unter-Ala-Archa (Dorf)¦Basse Ala-Archa (village)¦قرية Ala-Archa السفلى
+// Кусочки адресов: ~ слово перед именем или после него
+~ул. *¦$1 көч.¦$1 St.¦$1 Cad.¦$1 街¦$1-Str.¦rue $1¦شارع $1
+~пр. *¦$1 пр.¦$1 Ave.¦$1 Cad.¦$1 大道¦$1-Prospekt¦avenue $1¦جادة $1
+~б-р *¦$1 бул.¦$1 Blvd.¦$1 Bulv.¦$1 大道¦$1-Boulevard¦boulevard $1¦جادة $1
+~бульвар *¦$1 бульвары¦$1 Boulevard¦$1 Bulvarı¦$1 大道¦$1-Boulevard¦boulevard $1¦جادة $1
+~* жилгородок¦$1 турак шаарчасы¦$1 residential area¦$1 konut bölgesi¦$1 住宅区¦Wohnsiedlung $1¦cité $1¦مجمع $1 السكني
+~* коттеджный городок¦$1 коттедж шаарчасы¦$1 cottage community¦$1 villa sitesi¦$1 别墅区¦Cottage-Siedlung $1¦village de cottages $1¦قرية فلل $1
+~* рынок¦$1 базары¦$1 Bazaar¦$1 Pazarı¦$1 市场¦Basar $1¦Bazar $1¦سوق $1
+~* парк¦$1 паркы¦$1 Park¦$1 Parkı¦$1 公园¦Park $1¦Parc $1¦حديقة $1
+~сквер *¦$1 сквери¦$1 Garden¦$1 Parkı¦$1 街心公园¦Parkanlage $1¦Square $1¦حديقة $1
+~# мкр¦$1-кичирайон¦Microdistrict $1¦$1. mikrorayon¦第 $1 小区¦Mikrorajon $1¦Microdistrict $1¦الحي السكني $1
+~* мкр¦$1 кичирайону¦$1 microdistrict¦$1 mikrorayonu¦$1 小区¦Mikrorajon $1¦microdistrict $1¦حي $1
+~* ж/м¦$1 конушу¦$1 (residential area)¦$1 yerleşimi¦$1 居民区¦Wohngebiet $1¦quartier $1¦منطقة $1
+~* с.¦$1 айылы¦$1 (village)¦$1 köyü¦$1 村¦$1 (Dorf)¦$1 (village)¦قرية $1
+~ТРЦ I-Mall¦I-Mall СОБ¦I-Mall¦I-Mall¦I-Mall¦I-Mall¦I-Mall¦I-Mall
+~* ТРЦ¦$1 СОБ¦$1 mall¦$1 AVM¦$1 购物中心¦Einkaufszentrum $1¦centre commercial $1¦مركز $1 التجاري
+~ТРЦ *¦$1 СОБ¦$1 mall¦$1 AVM¦$1 购物中心¦Einkaufszentrum $1¦centre commercial $1¦مركز $1 التجاري
+~* ТЦ¦$1 СБ¦$1 shopping centre¦$1 AVM¦$1 商场¦Einkaufszentrum $1¦centre commercial $1¦مركز $1 التجاري
+// Имена и названия: пишутся латиницей
+Айгерим Садыкова
+Тимур Абдыкадыров
+Елена Ким
+Нурлан Жээнбеков
+Бишкек Парк¦Бишкек Парк¦Bishkek Park¦Bişkek Park¦Bishkek Park¦Bishkek Park¦Bishkek Park¦Bishkek Park
+Городское ГАИ¦Шаардык МАИ¦City traffic police (GAI)¦Şehir trafik polisi (GAİ)¦市交警局（GAI）¦Städtische Verkehrspolizei (GAI)¦Police routière municipale (GAI)¦شرطة المرور (GAI)
+Новый западный автовокзал¦Жаңы батыш автовокзалы¦New western bus station¦Yeni batı otogarı¦新西部汽车站¦Neuer westlicher Busbahnhof¦Nouvelle gare routière de l'Ouest¦محطة الحافلات الغربية الجديدة
+1000 мелочей¦1000 майда нерсе¦1000 Melochey¦1000 Meloçey¦1000 Melochey¦1000 Melochey¦1000 Melochey¦1000 Melochey
+Азия Молл¦Азия Молл¦Asia Mall¦Asia Mall¦Asia Mall¦Asia Mall¦Asia Mall¦Asia Mall
+Физприборы¦Физприборы¦Fizpribory¦Fizpribory¦Fizpribory¦Fizpribory¦Fizpribory¦Fizpribory
+// Жилые комплексы и застройщики: как их принято писать латиницей
+Грин Парк¦Грин Парк¦Green Park¦Green Park¦Green Park¦Green Park¦Green Park¦Green Park
+Тёплый Стан¦Тёплый Стан¦Teplyi Stan¦Teplyi Stan¦Teplyi Stan¦Teplyi Stan¦Teplyi Stan¦Teplyi Stan
+Заман Плюс¦Заман Плюс¦Zaman Plus¦Zaman Plus¦Zaman Plus¦Zaman Plus¦Zaman Plus¦Zaman Plus
+Кап Строй Сити¦Кап Строй Сити¦Kap Stroy City¦Kap Stroy City¦Kap Stroy City¦Kap Stroy City¦Kap Stroy City¦Kap Stroy City
+Ак ниет¦Ак ниет¦Ak Niet¦Ak Niet¦Ak Niet¦Ak Niet¦Ak Niet¦Ak Niet
+Ихлас¦Ихлас¦Ihlas¦Ihlas¦Ihlas¦Ihlas¦Ihlas¦Ihlas
+Адекс¦Адекс¦Adeks¦Adeks¦Adeks¦Adeks¦Adeks¦Adeks

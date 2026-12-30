@@ -40,7 +40,7 @@ export const StairsIcon = (p: P) => (
   <svg {...base(p)}><path d="M4 20h4v-4h4v-4h4V8h4" /></svg>
 );
 export const ArrowIcon = (p: P) => (
-  <svg {...base(p)}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+  <svg {...base(p)} data-flip><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
 export const ChevronIcon = (p: P) => (
   <svg {...base(p)}><path d="m9 6 6 6-6 6" /></svg>

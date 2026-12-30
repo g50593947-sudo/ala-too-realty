@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { useLanguage } from "./Language";
 import { SearchIcon } from "./icons";
 
 export type PickerOption = { value: string; label: string };
@@ -24,6 +25,7 @@ type Props = {
 
 /** Выбор из списка с поиском: на телефоне — шторка снизу, на компьютере — выпадающее окно */
 export function OptionPicker({ name, title, placeholder, options, defaultValue = [], counts, single, grid, id, invalid, buttonClass = "field" }: Props) {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<string[]>(defaultValue);
   const [query, setQuery] = useState("");
@@ -64,12 +66,12 @@ export function OptionPicker({ name, title, placeholder, options, defaultValue =
 
   const norm = (s: string) => s.toLowerCase().replace(/ё/g, "е");
   const words = norm(query).split(/\s+/).filter(Boolean);
-  let shown = options.filter((o) => words.every((w) => norm(o.label).includes(w)));
+  let shown = options.filter((o) => words.every((w) => norm(`${o.label} ${t(o.label)}`).includes(w)));
   // В длинных списках сначала показываем то, что есть в продаже
   if (counts && !grid && options.length > 20) shown = [...shown.filter((o) => counts[o.value]), ...shown.filter((o) => !counts[o.value])];
 
   const labels = selected.map((v) => options.find((o) => o.value === v)?.label ?? v);
-  const text = labels.length > 2 ? `Выбрано: ${labels.length}` : labels.join(", ");
+  const text = labels.length > 2 ? `Выбрано: ${labels.length}` : labels.map(t).join(", ");
 
   return (
     <div ref={rootRef} className="relative">
@@ -85,11 +87,12 @@ export function OptionPicker({ name, title, placeholder, options, defaultValue =
         data-invalid={invalid || undefined}
         onClick={() => {
           // У правого края экрана открываем окно влево, чтобы оно не вылезало
-          const left = buttonRef.current?.getBoundingClientRect().left ?? 0;
-          setAlignRight(left + 336 > document.documentElement.clientWidth);
+          const { left, right } = buttonRef.current!.getBoundingClientRect();
+          const rtl = document.documentElement.dir === "rtl";
+          setAlignRight(rtl ? right > 336 : left + 336 > document.documentElement.clientWidth);
           setOpen((v) => !v);
         }}
-        className={`${buttonClass} flex items-center justify-between gap-2 text-left data-[invalid]:border-red-400`}
+        className={`${buttonClass} flex items-center justify-between gap-2 text-start data-[invalid]:border-red-400`}
       >
         <span className={`truncate ${text ? "" : "text-graphite-500"}`}>{text || placeholder}</span>
         <svg viewBox="0 0 20 20" aria-hidden className={`h-4 w-4 shrink-0 transition ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m5 7.5 5 5 5-5" /></svg>
@@ -113,7 +116,7 @@ export function OptionPicker({ name, title, placeholder, options, defaultValue =
             {options.length > 12 && !grid && (
               <label className="relative mx-5 mb-2 block">
                 <span className="sr-only">Поиск: {title}</span>
-                <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-graphite-400" />
+                <SearchIcon className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-graphite-400" />
                 {/* 16px на телефоне, иначе iPhone увеличивает страницу при вводе */}
                 <input
                   value={query}
@@ -124,7 +127,7 @@ export function OptionPicker({ name, title, placeholder, options, defaultValue =
                     if (words.length && shown[0]) toggle(shown[0].value);
                   }}
                   placeholder="Я ищу…"
-                  className="field !py-2.5 !pl-10 !text-base sm:!text-sm"
+                  className="field !py-2.5 !ps-10 !text-base sm:!text-sm"
                 />
               </label>
             )}
@@ -150,7 +153,7 @@ export function OptionPicker({ name, title, placeholder, options, defaultValue =
                     role={single ? "radio" : "checkbox"}
                     aria-checked={on}
                     onClick={() => toggle(o.value)}
-                    className="flex w-full items-center gap-3 rounded-xl px-2 py-3 text-left text-[15px] transition hover:bg-mist-100 sm:py-2 sm:text-sm"
+                    className="flex w-full items-center gap-3 rounded-xl px-2 py-3 text-start text-[15px] transition hover:bg-mist-100 sm:py-2 sm:text-sm"
                   >
                     <span className={`flex-1 ${dim ? "text-graphite-400" : ""}`}>{o.label}</span>
                     {counts && <span className="text-xs text-graphite-400">{n}</span>}

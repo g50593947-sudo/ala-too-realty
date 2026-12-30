@@ -1,0 +1,228 @@
+// Порядок: русский ¦ кыргызский ¦ английский ¦ турецкий ¦ китайский ¦ немецкий ¦ французский ¦ арабский
+// # — любое число, * — любой текст; в переводе на них ссылаются $1, $2 по порядку. Строка без ¦ — имя, пишется латиницей
+* | City Center¦$1 | City Center¦$1 | City Center¦$1 | City Center¦$1 | City Center¦$1 | City Center¦$1 | City Center¦$1 | City Center
+City Center — купить квартиру, дом или участок в Бишкеке¦City Center — Бишкектен батир, үй же жер сатып алуу¦City Center — buy an apartment, house or land in Bishkek¦City Center — Bişkek'te daire, ev veya arsa satın alın¦City Center — 在比什凯克购买公寓、住宅或土地¦City Center — Wohnung, Haus oder Grundstück in Bischkek kaufen¦City Center — acheter un appartement, une maison ou un terrain à Bichkek¦City Center — شراء شقة أو منزل أو أرض في بيشكيك
+Перейти к содержимому¦Мазмунга өтүү¦Skip to content¦İçeriğe geç¦跳到主要内容¦Zum Inhalt springen¦Aller au contenu¦انتقل إلى المحتوى
+Каталог¦Каталог¦Listings¦İlanlar¦房源¦Angebote¦Annonces¦العقارات
+Аренда¦Ижара¦Rent¦Kiralık¦租房¦Mieten¦Location¦إيجار
+Новостройки¦Жаңы үйлөр¦New builds¦Yeni projeler¦新楼盘¦Neubau¦Neuf¦مشاريع جديدة
+Услуги¦Кызматтар¦Services¦Hizmetler¦服务¦Leistungen¦Services¦الخدمات
+Ипотека¦Ипотека¦Mortgage¦Kredi¦房贷¦Kredit¦Crédit¦التمويل
+Продать¦Сатуу¦Sell¦Satmak¦出售¦Verkaufen¦Vendre¦بيع
+Контакты¦Байланыш¦Contacts¦İletişim¦联系我们¦Kontakt¦Contact¦اتصل بنا
+сом¦сом¦som¦som¦索姆¦Som¦soms¦سوم
+# сом¦$1 сом¦$1 som¦$1 som¦$1 索姆¦$1 Som¦$1 soms¦$1 سوم
+# сом / мес.¦$1 сом / ай¦$1 som / month¦$1 som / ay¦$1 索姆/月¦$1 Som / Monat¦$1 soms / mois¦$1 سوم / شهر
+# сом / сутки¦$1 сом / сутка¦$1 som / day¦$1 som / gün¦$1 索姆/天¦$1 Som / Tag¦$1 soms / jour¦$1 سوم / يوم
+$# / мес.¦$$1 / ай¦$$1 / month¦$$1 / ay¦$$1 /月¦$$1 / Monat¦$$1 / mois¦$$1 / شهر
+$# / сутки¦$$1 / сутка¦$$1 / day¦$$1 / gün¦$$1 /天¦$$1 / Tag¦$$1 / jour¦$$1 / يوم
+Связаться¦Байланышуу¦Contact us¦Bize ulaşın¦联系我们¦Kontakt¦Nous joindre¦تواصل معنا
+Главная¦Башкы бет¦Home¦Ana sayfa¦首页¦Startseite¦Accueil¦الرئيسية
+Подобрать недвижимость¦Кыймылсыз мүлк тандоо¦Find me a property¦Bana mülk bulun¦帮我找房¦Immobilie suchen lassen¦Trouver un bien¦ابحثوا لي عن عقار
+Избранное¦Тандалмалар¦Favourites¦Favoriler¦收藏¦Favoriten¦Favoris¦المفضلة
+Валюта цен¦Баалардын валютасы¦Price currency¦Fiyat para birimi¦价格货币¦Währung¦Devise des prix¦عملة الأسعار
+Валюта цены¦Баанын валютасы¦Price currency¦Fiyat para birimi¦价格货币¦Währung¦Devise du prix¦عملة السعر
+Недвижимость в Бишкеке¦Бишкектеги мүлк¦Real estate in Bishkek¦Bişkek'te emlak¦比什凯克房地产¦Immobilien in Bischkek¦Immobilier à Bichkek¦عقارات في بيشكيك
+Найдём место, которое вы назовёте¦Биз таап беребиз:¦We'll find the place you'll call¦Size bulacağımız yer:¦我们为您找到真正的¦Wir finden den Ort, den Sie nennen:¦Trouvons le lieu que vous appellerez¦نجد لك المكان الذي تسميه
+домом¦өз үйүңүздү¦home¦yuvanız¦家¦Zuhause¦chez vous¦بيتك
+Продажа и аренда квартир, домов и новостроек. Проверяем документы и ведём сделку до ключей.¦Батирлерди, үйлөрдү жана жаңы курулуштарды сатуу жана ижарага берүү. Документтерди текшерип, ачкыч колуңузга тийгенче коштойбуз.¦Apartments, houses and new builds for sale and rent. We check the documents and guide the deal until you get the keys.¦Satılık ve kiralık daireler, evler ve yeni projeler. Belgeleri kontrol eder, anahtar teslimine kadar süreci yürütürüz.¦公寓、住宅和新楼盘的买卖与租赁。我们核查文件，全程陪同直至交钥匙。¦Wohnungen, Häuser und Neubauten zum Kauf und zur Miete. Wir prüfen die Unterlagen und begleiten Sie bis zur Schlüsselübergabe.¦Vente et location d'appartements, de maisons et de logements neufs. Nous vérifions les documents et vous accompagnons jusqu'à la remise des clés.¦بيع وتأجير الشقق والمنازل والمشاريع الجديدة. نتحقق من الوثائق ونرافقك حتى استلام المفاتيح.
+Смотреть каталог¦Каталогду көрүү¦View listings¦İlanları gör¦查看房源¦Angebote ansehen¦Voir les annonces¦تصفح العقارات
+Подобрать¦Тандап берүү¦Find a match¦Bana özel¦帮我挑选¦Passendes finden¦Trouver¦اختاروا لي
+под мои задачи¦менин талабыма¦for my needs¦seçim yapın¦合适的房源¦für meine Wünsche¦selon mes besoins¦ما يناسبني
+Поиск¦Издөө¦Search¦Arama¦搜索¦Suche¦Recherche¦بحث
+Поиск:¦Издөө:¦Search:¦Arama:¦搜索：¦Suche:¦Recherche :¦بحث:
+Говорите, слушаю¦Орусча айтыңыз, угуп жатам¦Listening… Please speak Russian¦Dinliyorum… Lütfen Rusça konuşun¦请用俄语说，我在听¦Ich höre zu… Bitte auf Russisch sprechen¦Je vous écoute… Parlez en russe¦أنا أستمع… تحدث بالروسية من فضلك
+Ищу для вас¦Сизге издеп жатам¦Searching for you¦Sizin için arıyorum¦正在为您搜索¦Ich suche für Sie¦Je cherche pour vous¦أبحث لك
+Попробуем ещё раз?¦Дагы бир аракет кылалыбы?¦Shall we try again?¦Tekrar deneyelim mi?¦再试一次？¦Noch einmal versuchen?¦On réessaie ?¦هل نحاول مرة أخرى؟
+Нет доступа к микрофону. Разрешите его для этого сайта в настройках браузера.¦Микрофонго уруксат жок. Браузердин жөндөөлөрүнөн бул сайтка уруксат бериңиз.¦No access to the microphone. Allow it for this site in your browser settings.¦Mikrofona erişim yok. Tarayıcı ayarlarından bu siteye izin verin.¦无法使用麦克风。请在浏览器设置中允许本网站使用。¦Kein Zugriff auf das Mikrofon. Erlauben Sie ihn in den Browsereinstellungen.¦Pas d'accès au micro. Autorisez-le pour ce site dans les réglages du navigateur.¦لا يمكن الوصول إلى الميكروفون. اسمح به لهذا الموقع في إعدادات المتصفح.
+Здесь голосовой ввод недоступен. Откройте сайт в Safari или Chrome.¦Бул жерде үн менен издөө иштебейт. Сайтты Safari же Chrome аркылуу ачыңыз.¦Voice input isn't available here. Open the site in Safari or Chrome.¦Burada sesli giriş kullanılamıyor. Siteyi Safari veya Chrome'da açın.¦此处无法使用语音输入。请用 Safari 或 Chrome 打开网站。¦Spracheingabe ist hier nicht verfügbar. Öffnen Sie die Seite in Safari oder Chrome.¦La saisie vocale n'est pas disponible ici. Ouvrez le site dans Safari ou Chrome.¦الإدخال الصوتي غير متاح هنا. افتح الموقع في Safari أو Chrome.
+Микрофон не найден.¦Микрофон табылган жок.¦Microphone not found.¦Mikrofon bulunamadı.¦未找到麦克风。¦Mikrofon nicht gefunden.¦Micro introuvable.¦لم يتم العثور على ميكروفون.
+Нет связи со службой распознавания. Проверьте интернет.¦Үндү таануу кызматы менен байланыш жок. Интернетти текшериңиз.¦Can't reach the speech service. Check your internet connection.¦Ses tanıma hizmetine ulaşılamıyor. İnternetinizi kontrol edin.¦无法连接语音识别服务。请检查网络。¦Keine Verbindung zur Spracherkennung. Prüfen Sie Ihr Internet.¦Service vocal injoignable. Vérifiez votre connexion.¦لا يوجد اتصال بخدمة التعرف على الصوت. تحقق من الإنترنت.
+Не расслышали. Нажмите на микрофон и скажите ещё раз.¦Укпай калдык. Микрофонду басып, дагы бир жолу айтыңыз.¦We didn't catch that. Tap the microphone and say it again.¦Duyamadık. Mikrofona dokunup tekrar söyleyin.¦没有听清。请点击麦克风再说一次。¦Nicht verstanden. Tippen Sie auf das Mikrofon und sprechen Sie erneut.¦Nous n'avons pas entendu. Touchez le micro et répétez.¦لم نسمع جيدًا. اضغط على الميكروفون وكرر.
+Например:¦Мисалы:¦For example:¦Örneğin:¦例如：¦Zum Beispiel:¦Par exemple :¦مثلًا:
+Двухкомнатная квартира в Джале¦Джалдагы эки бөлмөлүү батир¦Two-room apartment in Jal¦Cal'da iki odalı daire¦Jal 区两居室公寓¦Zweizimmerwohnung in Dschal¦Appartement de deux pièces à Djal¦شقة من غرفتين في جال
+Снять квартиру до 35 тысяч сом¦35 миң сомго чейин батир ижаралоо¦Rent an apartment up to 35,000 som¦35 bin soma kadar kiralık daire¦租 3.5 万索姆以内的公寓¦Wohnung mieten bis 35.000 Som¦Louer un appartement jusqu'à 35 000 soms¦استئجار شقة حتى 35 ألف سوم
+Дом в Кок-Жаре с мебелью¦Көк-Жардагы эмереги бар үй¦Furnished house in Kok-Jar¦Kök-Car'da eşyalı ev¦Kok-Jar 带家具的住宅¦Möbliertes Haus in Kok-Schar¦Maison meublée à Kok-Jar¦منزل مفروش في كوك جار
+Категория¦Категория¦Category¦Kategori¦类别¦Kategorie¦Catégorie¦الفئة
+Все¦Баары¦All¦Tümü¦全部¦Alle¦Tous¦الكل
+Квартиры¦Батирлер¦Apartments¦Daireler¦公寓¦Wohnungen¦Appartements¦شقق
+Дома¦Үйлөр¦Houses¦Evler¦住宅¦Häuser¦Maisons¦منازل
+Коммерческая недвижимость¦Коммерциялык мүлк¦Commercial property¦Ticari emlak¦商业地产¦Gewerbeimmobilien¦Locaux commerciaux¦عقارات تجارية
+Земельные участки¦Жер участоктору¦Land plots¦Arsalar¦土地¦Grundstücke¦Terrains¦أراضٍ
+Новостройки от застройщика¦Куруучудан жаңы үйлөр¦New builds from the developer¦Müteahhitten yeni projeler¦开发商新楼盘¦Neubau vom Bauträger¦Neuf en direct du promoteur¦مشاريع جديدة من المطور
+Аренда квартир¦Батир ижарасы¦Apartments for rent¦Kiralık daireler¦公寓出租¦Mietwohnungen¦Appartements à louer¦شقق للإيجار
+Аренда домов¦Үй ижарасы¦Houses for rent¦Kiralık evler¦住宅出租¦Häuser zur Miete¦Maisons à louer¦منازل للإيجار
+Посуточная аренда¦Суткалык ижара¦Daily rent¦Günlük kiralık¦日租¦Tagesmiete¦Location à la journée¦إيجار يومي
+Аренда квартиры¦Батир ижарасы¦Apartment for rent¦Kiralık daire¦公寓出租¦Mietwohnung¦Appartement à louer¦شقة للإيجار
+Аренда дома¦Үй ижарасы¦House for rent¦Kiralık ev¦住宅出租¦Haus zur Miete¦Maison à louer¦منزل للإيجار
+Квартира¦Батир¦Apartment¦Daire¦公寓¦Wohnung¦Appartement¦شقة
+Дом¦Үй¦House¦Ev¦住宅¦Haus¦Maison¦منزل
+Коммерческая¦Коммерциялык¦Commercial¦Ticari¦商业¦Gewerbe¦Commercial¦تجاري
+Земельный участок¦Жер участогу¦Land plot¦Arsa¦土地¦Grundstück¦Terrain¦قطعة أرض
+Новостройка¦Жаңы үй¦New build¦Yeni proje¦新楼盘¦Neubau¦Logement neuf¦مبنى جديد
+Район¦Район¦District¦Bölge¦区域¦Stadtteil¦Quartier¦المنطقة
+Весь Бишкек¦Бүт Бишкек¦All of Bishkek¦Tüm Bişkek¦全比什凯克¦Ganz Bischkek¦Tout Bichkek¦كل بيشكيك
+Комнаты¦Бөлмөлөр¦Rooms¦Oda¦房间¦Zimmer¦Pièces¦الغرف
+Комнат¦Бөлмө¦Rooms¦Oda¦房间数¦Zimmer¦Pièces¦الغرف
+Любое¦Каалаган¦Any¦Farketmez¦不限¦Beliebig¦Indifférent¦أي عدد
+Любой¦Каалаган¦Any¦Farketmez¦不限¦Beliebig¦Indifférent¦أي
+Любая¦Каалаган¦Any¦Farketmez¦不限¦Beliebig¦Indifférent¦أي
+Не важно¦Маанилүү эмес¦Any¦Farketmez¦不限¦Egal¦Indifférent¦لا يهم
+Студия¦Студия¦Studio¦Stüdyo¦单间¦Studio¦Studio¦استوديو
+1 комната¦1 бөлмө¦1 room¦1 oda¦1 室¦1 Zimmer¦1 pièce¦غرفة واحدة
+# комната¦$1 бөлмө¦$1 rooms¦$1 oda¦$1 室¦$1 Zimmer¦$1 pièces¦$1 غرفة
+# комнаты¦$1 бөлмө¦$1 rooms¦$1 oda¦$1 室¦$1 Zimmer¦$1 pièces¦$1 غرف
+# комнат¦$1 бөлмө¦$1 rooms¦$1 oda¦$1 室¦$1 Zimmer¦$1 pièces¦$1 غرف
+# комнат и более¦$1 жана андан көп бөлмө¦$1 rooms or more¦$1 oda ve üzeri¦$1 室及以上¦$1 Zimmer und mehr¦$1 pièces et plus¦$1 غرف أو أكثر
+Цена до¦Баасы чейин¦Price up to¦En fazla fiyat¦最高价格¦Preis bis¦Prix max.¦السعر حتى
+Найти¦Табуу¦Search¦Ara¦搜索¦Suchen¦Chercher¦بحث
+Категории¦Категориялар¦Categories¦Kategoriler¦类别¦Kategorien¦Catégories¦الفئات
+Что вы ищете?¦Эмне издеп жатасыз?¦What are you looking for?¦Ne arıyorsunuz?¦您在找什么？¦Was suchen Sie?¦Que cherchez-vous ?¦عمّ تبحث؟
+объект¦объект¦listing¦ilan¦套房源¦Objekt¦bien¦عقار
+объекта¦объект¦listings¦ilan¦套房源¦Objekte¦biens¦عقارات
+объектов¦объект¦listings¦ilan¦套房源¦Objekte¦biens¦عقارًا
+Популярные объекты¦Популярдуу объекттер¦Popular listings¦Popüler ilanlar¦热门房源¦Beliebte Objekte¦Biens populaires¦عقارات مميزة
+Избранные предложения, которые наши клиенты чаще всего просят показать.¦Кардарларыбыз көбүнчө көрсөтүүнү сураган сунуштар.¦The offers our clients ask to see most often.¦Müşterilerimizin en çok görmek istediği ilanlar.¦客户最常要求看的精选房源。¦Angebote, die unsere Kunden am häufigsten besichtigen möchten.¦Les biens que nos clients demandent le plus souvent à visiter.¦العروض التي يطلب عملاؤنا معاينتها أكثر من غيرها.
+Весь каталог¦Бүт каталог¦All listings¦Tüm ilanlar¦全部房源¦Alle Angebote¦Toutes les annonces¦كل العقارات
+фото¦сүрөт¦photos¦fotoğraf¦张照片¦Fotos¦photos¦صور
+эт.¦кабат¦fl.¦kat¦层¦Et.¦ét.¦طابق
+# / # эт.¦$1 / $2 кабат¦Floor $1 / $2¦Kat $1 / $2¦$1 / $2 层¦$1. / $2 Et.¦Ét. $1 / $2¦الطابق $1 من $2
+# эт.¦$1 кабат¦$1 fl.¦$1 kat¦$1 层¦$1 Et.¦$1 ét.¦$1 طوابق
+$# за м²¦1 м² үчүн $$1¦$$1 per m²¦$$1 / m²¦$$1 / m²¦$$1 pro m²¦$$1 par m²¦$$1 للمتر المربع
+# эт. в доме¦Үйдө $1 кабат¦$1 floors¦Bina $1 katlı¦共 $1 层¦$1 Etagen¦$1 étages¦$1 طوابق
+# сот.¦$1 сотка¦$1 ares¦$1 ar¦$1 公亩¦$1 Ar¦$1 ares¦$1 آر
+# м²¦$1 м²¦$1 m²¦$1 m²¦$1 m²¦$1 m²¦$1 m²¦$1 م²
+# из #¦$2 ичинен $1¦$1 of $2¦$1 / $2¦$1 / 共 $2 层¦$1 von $2¦$1 sur $2¦$1 من $2
+*, # из #¦$1, $3 ичинен $2¦$1, $2 of $3¦$1, $2 / $3¦$1，$2 / 共 $3 层¦$1, $2 von $3¦$1, $2 sur $3¦$1، $2 من $3
+Позвонить¦Чалуу¦Call¦Ara¦致电¦Anrufen¦Appeler¦اتصل
+Написать¦Жазуу¦Message¦Yaz¦发消息¦Schreiben¦Écrire¦راسلنا
+Написать нам¦Бизге жазыңыз¦Message us¦Bize yazın¦给我们留言¦Schreiben Sie uns¦Écrivez-nous¦راسلنا
+Написать в WhatsApp¦WhatsApp'ка жазуу¦Message on WhatsApp¦WhatsApp'tan yaz¦通过 WhatsApp 联系¦Per WhatsApp schreiben¦Écrire sur WhatsApp¦راسلنا على واتساب
+Написать в WhatsApp на *¦WhatsApp'ка жазуу: $1¦Message on WhatsApp: $1¦WhatsApp'tan yaz: $1¦WhatsApp：$1¦WhatsApp: $1¦WhatsApp : $1¦واتساب: $1
+Позвонить по объекту «*»¦«$1» боюнча чалуу¦Call about “$1”¦“$1” için ara¦就“$1”致电¦Anrufen wegen „$1“¦Appeler au sujet de « $1 »¦اتصل بخصوص «$1»
+Написать в WhatsApp по объекту «*»¦«$1» боюнча WhatsApp'ка жазуу¦WhatsApp about “$1”¦“$1” için WhatsApp'tan yaz¦就“$1”发送 WhatsApp¦WhatsApp wegen „$1“¦WhatsApp au sujet de « $1 »¦واتساب بخصوص «$1»
+Позвонить: *¦Чалуу: $1¦Call: $1¦Ara: $1¦致电：$1¦Anrufen: $1¦Appeler : $1¦اتصل: $1
+WhatsApp: *¦WhatsApp: $1¦WhatsApp: $1¦WhatsApp: $1¦WhatsApp：$1¦WhatsApp: $1¦WhatsApp : $1¦واتساب: $1
+Демо¦Демо¦Demo¦Demo¦演示¦Demo¦Démo¦تجريبي
+Демонстрационное объявление¦Демонстрациялык жарыя¦Demo listing¦Örnek ilan¦演示房源¦Demo-Anzeige¦Annonce de démonstration¦إعلان تجريبي
+Сдано¦Ижарага берилди¦Rented¦Kiralandı¦已出租¦Vermietet¦Loué¦مؤجَّر
+Продано¦Сатылды¦Sold¦Satıldı¦已售出¦Verkauft¦Vendu¦مباع
+Каталог недвижимости¦Кыймылсыз мүлк каталогу¦Property listings¦Emlak ilanları¦房源目录¦Immobilienangebote¦Annonces immobilières¦دليل العقارات
+в Бишкеке¦Бишкекте¦in Bishkek¦– Bişkek¦（比什凯克）¦in Bischkek¦à Bichkek¦في بيشكيك
+* в Бишкеке¦Бишкек: $1¦$1 in Bishkek¦Bişkek: $1¦比什凯克$1¦$1 in Bischkek¦$1 à Bichkek¦$1 في بيشكيك
+* в Бишкеке — купить¦Бишкек: $1 сатып алуу¦$1 in Bishkek for sale¦Bişkek: satılık $1¦比什凯克$1出售¦$1 in Bischkek kaufen¦$1 à vendre à Bichkek¦$1 للبيع في بيشكيك
+Поиск по каталогу¦Каталогдон издөө¦Search the listings¦İlanlarda ara¦搜索房源¦Angebote durchsuchen¦Rechercher dans les annonces¦البحث في العقارات
+Поиск недвижимости¦Кыймылсыз мүлк издөө¦Property search¦Emlak arama¦房产搜索¦Immobiliensuche¦Recherche immobilière¦البحث عن عقار
+Фильтры¦Чыпкалар¦Filters¦Filtreler¦筛选¦Filter¦Filtres¦التصفية
+Все категории¦Бардык категориялар¦All categories¦Tüm kategoriler¦所有类别¦Alle Kategorien¦Toutes les catégories¦كل الفئات
+Цена¦Баасы¦Price¦Fiyat¦价格¦Preis¦Prix¦السعر
+Площадь, м²¦Аянты, м²¦Area, m²¦Alan, m²¦面积，m²¦Fläche, m²¦Surface, m²¦المساحة، م²
+Этаж¦Кабат¦Floor¦Kat¦楼层¦Etage¦Étage¦الطابق
+Этажей в доме¦Үйдөгү кабаттар¦Floors in building¦Binadaki kat sayısı¦总楼层¦Etagen im Haus¦Étages de l'immeuble¦طوابق المبنى
+Ремонт¦Ремонт¦Renovation¦Tadilat¦装修¦Zustand¦État¦التشطيب
+Мебель¦Эмерек¦Furniture¦Mobilya¦家具¦Möbel¦Meubles¦الأثاث
+Серия¦Серия¦Building type¦Bina tipi¦房屋系列¦Bauserie¦Type d'immeuble¦طراز المبنى
+Серия дома¦Үйдүн сериясы¦Building type¦Bina tipi¦房屋系列¦Bauserie¦Type d'immeuble¦طراز المبنى
+Класс жилья¦Турак жайдын классы¦Housing class¦Konut sınıfı¦住宅等级¦Wohnklasse¦Standing¦فئة السكن
+Сортировка¦Иреттөө¦Sort by¦Sıralama¦排序¦Sortierung¦Trier¦الترتيب
+Сначала новые¦Алгач жаңылары¦Newest first¦Önce en yeniler¦最新优先¦Neueste zuerst¦Les plus récentes¦الأحدث أولًا
+Сначала дешевле¦Алгач арзандары¦Cheapest first¦Önce en ucuz¦价格从低到高¦Günstigste zuerst¦Prix croissant¦الأرخص أولًا
+Сначала дороже¦Алгач кымбаттары¦Most expensive first¦Önce en pahalı¦价格从高到低¦Teuerste zuerst¦Prix décroissant¦الأغلى أولًا
+По площади¦Аянты боюнча¦By area¦Alana göre¦按面积¦Nach Fläche¦Par surface¦حسب المساحة
+Не первый этаж¦Биринчи кабат эмес¦Not the ground floor¦Zemin kat olmasın¦非一楼¦Nicht Erdgeschoss¦Pas au rez-de-chaussée¦ليس الطابق الأول
+Не последний этаж¦Акыркы кабат эмес¦Not the top floor¦En üst kat olmasın¦非顶楼¦Nicht oberste Etage¦Pas au dernier étage¦ليس الطابق الأخير
+Сбросить¦Тазалоо¦Reset¦Sıfırla¦重置¦Zurücksetzen¦Réinitialiser¦إعادة ضبط
+Показать¦Көрсөтүү¦Show¦Göster¦显示¦Anzeigen¦Afficher¦عرض
+Найдено¦Табылды:¦Found¦Bulundu:¦找到¦Gefunden:¦Trouvé :¦تم العثور على
+Хлебные крошки¦Жол көрсөткүч¦Breadcrumbs¦Gezinti yolu¦当前位置¦Brotkrumen¦Fil d'Ariane¦مسار التنقل
+Поиск: ЖК, улица, район, особенности…¦Издөө: турак жай комплекси, көчө, район…¦Search: complex, street, district, features…¦Ara: site, sokak, bölge, özellik…¦搜索：小区、街道、区域、特点…¦Suche: Wohnanlage, Straße, Stadtteil…¦Résidence, rue, quartier, atouts…¦بحث: مجمع، شارع، منطقة، ميزات…
+ЖК, улица, район…¦Комплекс, көчө, район…¦Complex, street, district…¦Site, sokak, bölge…¦小区、街道、区域…¦Anlage, Straße, Stadtteil…¦Résidence, rue, quartier…¦مجمع، شارع، منطقة…
+Поиск: *¦Издөө: $1¦Search: $1¦Arama: $1¦搜索：$1¦Suche: $1¦Recherche : $1¦بحث: $1
+Район Бишкека: *¦Бишкектин району: $1¦Bishkek district: $1¦Bişkek bölgesi: $1¦比什凯克区域：$1¦Stadtteil: $1¦Quartier : $1¦منطقة بيشكيك: $1
+Район Бишкека¦Бишкектин району¦Bishkek district¦Bişkek bölgesi¦比什凯克区域¦Stadtteil von Bischkek¦Quartier de Bichkek¦منطقة بيشكيك
+Количество комнат: *¦Бөлмөлөрдүн саны: $1¦Number of rooms: $1¦Oda sayısı: $1¦房间数：$1¦Zimmeranzahl: $1¦Nombre de pièces : $1¦عدد الغرف: $1
+Количество комнат¦Бөлмөлөрдүн саны¦Number of rooms¦Oda sayısı¦房间数¦Zimmeranzahl¦Nombre de pièces¦عدد الغرف
+Цена от, $¦Баасы баштап, $¦Price from, $¦En az fiyat, $¦最低价格，$¦Preis ab, $¦Prix min., $¦السعر من، $
+Цена до, $¦Баасы чейин, $¦Price to, $¦En fazla fiyat, $¦最高价格，$¦Preis bis, $¦Prix max., $¦السعر حتى، $
+Цена от, сом¦Баасы баштап, сом¦Price from, som¦En az fiyat, som¦最低价格，索姆¦Preis ab, Som¦Prix min., soms¦السعر من، سوم
+Цена до, сом¦Баасы чейин, сом¦Price to, som¦En fazla fiyat, som¦最高价格，索姆¦Preis bis, Som¦Prix max., soms¦السعر حتى، سوم
+от¦баштап¦from¦en az¦最低¦von¦min.¦من
+до¦чейин¦to¦en çok¦最高¦bis¦max.¦إلى
+Площадь от, м²¦Аянты баштап, м²¦Area from, m²¦En az alan, m²¦最小面积，m²¦Fläche ab, m²¦Surface min., m²¦المساحة من، م²
+Площадь до, м²¦Аянты чейин, м²¦Area to, m²¦En fazla alan, m²¦最大面积，m²¦Fläche bis, m²¦Surface max., m²¦المساحة حتى، م²
+Этажей в доме от¦Үйдөгү кабаттар баштап¦Floors in building from¦Binada en az kat¦最少总楼层¦Etagen im Haus ab¦Étages min.¦طوابق المبنى من
+Этажей в доме до¦Үйдөгү кабаттар чейин¦Floors in building to¦Binada en fazla kat¦最多总楼层¦Etagen im Haus bis¦Étages max.¦طوابق المبنى حتى
+Этаж: *¦Кабат: $1¦Floor: $1¦Kat: $1¦楼层：$1¦Etage: $1¦Étage : $1¦الطابق: $1
+Ремонт: *¦Ремонт: $1¦Renovation: $1¦Tadilat: $1¦装修：$1¦Zustand: $1¦État : $1¦التشطيب: $1
+Мебель: *¦Эмерек: $1¦Furniture: $1¦Mobilya: $1¦家具：$1¦Möbel: $1¦Meubles : $1¦الأثاث: $1
+Серия: *¦Серия: $1¦Building type: $1¦Bina tipi: $1¦房屋系列：$1¦Bauserie: $1¦Type d'immeuble : $1¦طراز المبنى: $1
+Класс жилья: *¦Турак жайдын классы: $1¦Housing class: $1¦Konut sınıfı: $1¦住宅等级：$1¦Wohnklasse: $1¦Standing : $1¦فئة السكن: $1
+Класс: *¦Класс: $1¦Class: $1¦Sınıf: $1¦等级：$1¦Klasse: $1¦Standing : $1¦الفئة: $1
+Цена от # $¦Баасы $1 $ баштап¦Price from $$1¦En az $$1¦价格 $$1 起¦Preis ab $1 $¦Prix dès $1 $¦السعر من $$1
+Цена до # $¦Баасы $1 $ чейин¦Price up to $$1¦En fazla $$1¦价格不超过 $$1¦Preis bis $1 $¦Prix jusqu'à $1 $¦السعر حتى $$1
+Цена от # сом¦Баасы $1 сомдон баштап¦Price from $1 som¦En az $1 som¦价格 $1 索姆起¦Preis ab $1 Som¦Prix dès $1 soms¦السعر من $1 سوم
+Цена до # сом¦Баасы $1 сомго чейин¦Price up to $1 som¦En fazla $1 som¦价格不超过 $1 索姆¦Preis bis $1 Som¦Prix jusqu'à $1 soms¦السعر حتى $1 سوم
+Площадь от # м²¦Аянты $1 м² баштап¦Area from $1 m²¦En az $1 m²¦面积 $1 m² 起¦Fläche ab $1 m²¦Surface dès $1 m²¦المساحة من $1 م²
+Площадь до # м²¦Аянты $1 м² чейин¦Area up to $1 m²¦En fazla $1 m²¦面积不超过 $1 m²¦Fläche bis $1 m²¦Surface jusqu'à $1 m²¦المساحة حتى $1 م²
+Этажей в доме от #¦Үйдө $1 кабаттан баштап¦At least $1 floors¦En az $1 katlı bina¦总楼层 $1 起¦Haus ab $1 Etagen¦Immeuble dès $1 étages¦المبنى من $1 طوابق
+Этажей в доме до #¦Үйдө $1 кабатка чейин¦Up to $1 floors¦En fazla $1 katlı bina¦总楼层不超过 $1¦Haus bis $1 Etagen¦Immeuble jusqu'à $1 étages¦المبنى حتى $1 طوابق
+# и выше¦$1 жана андан жогору¦$1 and higher¦$1 ve üzeri¦$1 及以上¦$1 und höher¦$1 et plus¦$1 فأعلى
+Выбранные фильтры¦Тандалган чыпкалар¦Selected filters¦Seçilen filtreler¦已选筛选¦Gewählte Filter¦Filtres choisis¦عوامل التصفية المختارة
+Убрать фильтр: *¦Чыпканы алып салуу: $1¦Remove filter: $1¦Filtreyi kaldır: $1¦移除筛选：$1¦Filter entfernen: $1¦Retirer le filtre : $1¦إزالة الفلتر: $1
+Выбрано: #¦Тандалды: $1¦Selected: $1¦Seçildi: $1¦已选：$1¦Ausgewählt: $1¦Sélection : $1¦المختار: $1
+Очистить¦Тазалоо¦Clear¦Temizle¦清除¦Löschen¦Effacer¦مسح
+Я ищу…¦Издеп жатам…¦I'm looking for…¦Arıyorum…¦我在找…¦Ich suche…¦Je cherche…¦أبحث عن…
+Ничего не найдено¦Эч нерсе табылган жок¦Nothing found¦Sonuç yok¦未找到结果¦Nichts gefunden¦Aucun résultat¦لا توجد نتائج
+Готово¦Даяр¦Done¦Tamam¦完成¦Fertig¦Terminé¦تم
+Готово (#)¦Даяр ($1)¦Done ($1)¦Tamam ($1)¦完成（$1）¦Fertig ($1)¦Terminé ($1)¦تم ($1)
+По вашему запросу ничего не найдено¦Сурооңуз боюнча эч нерсе табылган жок¦Nothing matches your search¦Aramanıza uygun ilan bulunamadı¦没有符合条件的房源¦Keine passenden Angebote¦Aucun bien ne correspond à votre recherche¦لا توجد عقارات مطابقة لبحثك
+Попробуйте изменить фильтры или оставьте заявку¦Чыпкаларды өзгөртүңүз же өтүнмө калтырыңыз¦Try changing the filters or leave a request¦Filtreleri değiştirin veya talep bırakın¦请调整筛选条件或提交需求¦Ändern Sie die Filter oder senden Sie eine Anfrage¦Modifiez les filtres ou laissez une demande¦غيّر عوامل التصفية أو اترك طلبًا
+Оставьте заявку¦Өтүнмө калтырыңыз¦Leave a request¦Talep bırakın¦提交您的需求¦Senden Sie eine Anfrage¦Laissez une demande¦اترك طلبًا
+— риелтор подберёт варианты, которых ещё нет на сайте.¦— риелтор сайтта азырынча жок варианттарды тандап берет.¦— a realtor will find options that aren't on the site yet.¦— emlak danışmanı henüz sitede olmayan seçenekler bulur.¦——经纪人会为您找到网站上尚未发布的房源。¦— ein Makler findet Angebote, die noch nicht auf der Website sind.¦— un agent trouvera des biens qui ne sont pas encore sur le site.¦— وسيجد لك الوسيط خيارات غير منشورة بعد على الموقع.
+Сбросить фильтры¦Чыпкаларды тазалоо¦Reset filters¦Filtreleri sıfırla¦重置筛选¦Filter zurücksetzen¦Réinitialiser les filtres¦إعادة ضبط التصفية
+Пока нет объявлений¦Азырынча жарыя жок¦No listings yet¦Henüz ilan yok¦暂无房源¦Noch keine Angebote¦Pas encore d'annonces¦لا توجد إعلانات بعد
+Элитка¦Элитка¦Premium building¦Lüks bina¦高档住宅楼¦Gehobener Neubau¦Immeuble haut de gamme¦مبنى فاخر
+Индивидуальный проект¦Жеке долбоор¦Custom design¦Özel proje¦独立设计¦Individuelles Projekt¦Projet individuel¦تصميم خاص
+# серия¦$1-серия¦Series $1¦$1 serisi¦$1 系列¦Serie $1¦Série $1¦سلسلة $1
+# серия улучшенная¦$1-серия, жакшыртылган¦Series $1, improved¦$1 serisi, geliştirilmiş¦$1 系列（改良）¦Serie $1, verbessert¦Série $1 améliorée¦سلسلة $1 محسّنة
+Хрущёвка¦Хрущёвка¦Khrushchev-era¦Hruşçov dönemi¦赫鲁晓夫楼¦Chruschtschow-Bau¦Immeuble Khrouchtchev¦مبنى من عهد خروتشوف
+Гостиничный тип¦Мейманкана тибиндеги¦Hotel-type¦Otel tipi¦旅馆式¦Hoteltyp¦Type hôtel¦نمط فندقي
+Сталинка¦Сталинка¦Stalin-era¦Stalin dönemi¦斯大林楼¦Stalin-Bau¦Immeuble stalinien¦مبنى من عهد ستالين
+Малосемейка¦Чакан батир¦Small-family flat¦Küçük aile dairesi¦小户型¦Kleinwohnung¦Petit logement¦شقة صغيرة
+Общежитие¦Жатакана¦Dormitory¦Yurt tipi¦宿舍¦Wohnheim¦Foyer¦سكن جماعي
+Свежий ремонт¦Жаңы ремонт¦Newly renovated¦Yeni tadilatlı¦新装修¦Frisch renoviert¦Rénovation récente¦مجدد حديثًا
+Евроремонт¦Евроремонт¦European-style renovation¦Avrupa tarzı tadilat¦欧式装修¦Euro-Renovierung¦Rénovation à l'européenne¦تشطيب أوروبي
+Дизайнерский ремонт¦Дизайнердик ремонт¦Designer renovation¦Tasarım tadilat¦设计师装修¦Designer-Renovierung¦Rénovation design¦تشطيب بتصميم خاص
+Косметический ремонт¦Косметикалык ремонт¦Cosmetic renovation¦Hafif tadilat¦简单装修¦Schönheitsreparaturen¦Rafraîchi¦تجديد بسيط
+Требуется ремонт¦Ремонт талап кылынат¦Needs renovation¦Tadilat gerekli¦需要装修¦Renovierungsbedürftig¦À rénover¦يحتاج إلى تجديد
+Старый ремонт¦Эски ремонт¦Old renovation¦Eski tadilat¦旧装修¦Ältere Renovierung¦Rénovation ancienne¦تشطيب قديم
+ПСО (под самоотделку)¦ПСО (өзү бүтүрүү үчүн)¦Shell condition (unfinished)¦Kaba inşaat¦毛坯房¦Rohbau zum Selbstausbau¦Brut, à aménager¦بدون تشطيب
+С мебелью полностью¦Толук эмереги менен¦Fully furnished¦Tam eşyalı¦家具齐全¦Voll möbliert¦Entièrement meublé¦مفروش بالكامل
+С мебелью частично¦Жарым-жартылай эмереги менен¦Partly furnished¦Kısmen eşyalı¦部分家具¦Teilmöbliert¦Partiellement meublé¦مفروش جزئيًا
+Без мебели¦Эмерексиз¦Unfurnished¦Eşyasız¦无家具¦Unmöbliert¦Non meublé¦غير مفروش
+Цокольный¦Цоколдук кабат¦Basement level¦Bodrum kat¦半地下层¦Souterrain¦Rez-de-jardin¦طابق نصف سفلي
+Пентхаус¦Пентхаус¦Penthouse¦Çatı katı¦顶层豪宅¦Penthouse¦Penthouse¦بنتهاوس
+Мансарда¦Мансарда¦Attic¦Çatı arası¦阁楼¦Mansarde¦Mansarde¦علّية
+Эконом¦Эконом¦Economy¦Ekonomik¦经济型¦Economy¦Économique¦اقتصادي
+Комфорт¦Комфорт¦Comfort¦Konfor¦舒适型¦Komfort¦Confort¦مريح
+Комфорт+¦Комфорт+¦Comfort+¦Konfor+¦舒适型+¦Komfort+¦Confort+¦مريح+
+Бизнес¦Бизнес¦Business¦Business¦商务型¦Business¦Affaires¦رجال أعمال
+Премиум¦Премиум¦Premium¦Premium¦高端¦Premium¦Premium¦ممتاز
+City Center — на главную¦City Center — башкы бетке¦City Center — to the home page¦City Center — ana sayfa¦City Center——返回首页¦City Center — zur Startseite¦City Center — accueil¦City Center — إلى الرئيسية
+Главное меню¦Башкы меню¦Main menu¦Ana menü¦主菜单¦Hauptmenü¦Menu principal¦القائمة الرئيسية
+Открыть меню¦Менюну ачуу¦Open menu¦Menüyü aç¦打开菜单¦Menü öffnen¦Ouvrir le menu¦افتح القائمة
+Закрыть меню¦Менюну жабуу¦Close menu¦Menüyü kapat¦关闭菜单¦Menü schließen¦Fermer le menu¦أغلق القائمة
+Мобильное меню¦Мобилдик меню¦Mobile menu¦Mobil menü¦移动菜单¦Mobiles Menü¦Menu mobile¦قائمة الجوال
+Язык сайта¦Сайттын тили¦Site language¦Site dili¦网站语言¦Sprache¦Langue du site¦لغة الموقع
+Сейчас на картинке *. Сменить время суток¦Күндүн убактысын алмаштыруу¦Change the time of day¦Günün saatini değiştir¦切换昼夜¦Tageszeit wechseln¦Changer le moment de la journée¦تغيير وقت اليوم
+Сменить время суток¦Күндүн убактысын алмаштыруу¦Change the time of day¦Günün saatini değiştir¦切换昼夜¦Tageszeit wechseln¦Changer le moment de la journée¦تغيير وقت اليوم
+Голосовой поиск¦Үн менен издөө¦Voice search¦Sesli arama¦语音搜索¦Sprachsuche¦Recherche vocale¦بحث صوتي
+Закрыть¦Жабуу¦Close¦Kapat¦关闭¦Schließen¦Fermer¦إغلاق
+Сказать ещё раз¦Дагы бир жолу айтуу¦Say it again¦Tekrar söyle¦再说一次¦Noch einmal sprechen¦Répéter¦كرر مرة أخرى
+Категории недвижимости¦Кыймылсыз мүлк категориялары¦Property categories¦Emlak kategorileri¦房产类别¦Immobilienkategorien¦Catégories de biens¦فئات العقارات
+Районы с объектами¦Объекттери бар райондор¦Districts with listings¦İlan olan bölgeler¦有房源的区域¦Stadtteile mit Angeboten¦Quartiers avec des annonces¦مناطق بها عقارات
+Добавить в избранное¦Тандалмаларга кошуу¦Add to favourites¦Favorilere ekle¦加入收藏¦Zu Favoriten hinzufügen¦Ajouter aux favoris¦أضف إلى المفضلة
+Убрать из избранного¦Тандалмалардан алып салуу¦Remove from favourites¦Favorilerden çıkar¦取消收藏¦Aus Favoriten entfernen¦Retirer des favoris¦إزالة من المفضلة
+В избранное¦Тандалмаларга¦Add to favourites¦Favorilere ekle¦加入收藏¦Zu Favoriten¦Aux favoris¦أضف إلى المفضلة
+В избранном¦Тандалмаларда¦In favourites¦Favorilerde¦已收藏¦In Favoriten¦Dans les favoris¦في المفضلة
+Подробнее¦Кененирээк¦Details¦Ayrıntılar¦详情¦Details¦Détails¦التفاصيل

@@ -127,14 +127,14 @@ export default async function HomePage() {
                 <Link data-tilt href={`/obekty/${p.slug}`} className="group block overflow-hidden rounded-3xl border border-white/10 bg-white/5 transition duration-500 hover:-translate-y-1.5 hover:border-brand-500/60 hover:bg-white/10">
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Image src={p.images[0]} alt={p.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition duration-700 group-hover:scale-105" />
-                    {p.isDemo && <span className="absolute left-3 top-3 rounded-full bg-graphite-950/75 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider">Демо</span>}
+                    {p.isDemo && <span className="absolute start-3 top-3 rounded-full bg-graphite-950/75 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider">Демо</span>}
                   </div>
                   <div className="p-5">
                     <p className="text-sm text-brand-400">{p.complex}</p>
                     <h3 className="mt-1 font-semibold">{p.title}</h3>
                     <div className="mt-4 flex items-end justify-between gap-3">
                       <Price p={p} className="font-serif text-2xl text-mist-50" secondaryClassName="!text-mist-100/50" />
-                      <span className="text-right text-sm text-mist-100/60">Сдача:<br />{p.completion}</span>
+                      <span className="text-end text-sm text-mist-100/60">Сдача:<br />{p.completion}</span>
                     </div>
                   </div>
                 </Link>
@@ -178,7 +178,7 @@ export default async function HomePage() {
             <SectionHeading light eyebrow="Почему мы" title="Работаем так, как хотели бы, чтобы работали с нами" />
             <div className="grid grid-cols-2 gap-8">
               {ADVANTAGES.map((a) => (
-                <Reveal key={a.label} from="left" className="border-l border-brand-500/50 pl-5">
+                <Reveal key={a.label} from="left" className="border-s border-brand-500/50 ps-5">
                   <p className="font-serif text-4xl font-medium text-brand-300 md:text-5xl"><CountUp value={a.value} /></p>
                   <p className="mt-2 text-sm text-mist-100/70">{a.label}</p>
                 </Reveal>

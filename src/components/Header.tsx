@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NAV, SITE } from "@/lib/site";
+import { LanguageList, LanguageMenu } from "./Language";
 import { CurrencyToggle } from "./Price";
 import { useApp } from "./Providers";
 import { CloseIcon, HeartIcon, MenuIcon, PhoneIcon } from "./icons";
@@ -37,7 +38,7 @@ export function Header() {
         overHero ? "bg-transparent text-white" : "border-b border-graphite-900/5 bg-mist-50/90 text-graphite-900 shadow-sm backdrop-blur-md"
       }`}
     >
-      <div className="container flex h-[72px] items-center justify-between gap-4">
+      <div className="container flex h-[72px] items-center justify-between gap-2 sm:gap-4">
         <Logo light={overHero} />
 
         <nav aria-label="Главное меню" className="hidden items-center gap-1 xl:flex">
@@ -53,12 +54,13 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center sm:gap-2">
+          <LanguageMenu className="max-[344px]:hidden" />
           <CurrencyToggle className="hidden sm:inline-flex" />
           <Link href="/izbrannoe" aria-label="Избранное" className="relative grid h-10 w-10 place-items-center rounded-full transition hover:text-brand-500">
             <HeartIcon className="h-[22px] w-[22px]" />
             {ready && favorites.length > 0 && (
-              <span key={favorites.length} className="absolute right-0.5 top-0.5 grid animate-pop h-[18px] min-w-[18px] place-items-center rounded-full bg-brand-500 px-1 text-[11px] font-bold text-white">
+              <span key={favorites.length} className="absolute end-0.5 top-0.5 grid animate-pop h-[18px] min-w-[18px] place-items-center rounded-full bg-brand-500 px-1 text-[11px] font-bold text-white">
                 {favorites.length}
               </span>
             )}
@@ -89,7 +91,7 @@ export function Header() {
       >
         <nav aria-label="Мобильное меню" className="container flex h-full flex-col gap-1 overflow-y-auto py-6">
           {[{ href: "/", label: "Главная" }, ...NAV, { href: "/podbor", label: "Подобрать недвижимость" }, { href: "/izbrannoe", label: "Избранное" }].map((item, i) => (
-            <Link key={item.href} href={item.href} style={{ transitionDelay: open ? `${60 + i * 40}ms` : "0ms" }} className={`flex items-center justify-between border-b border-graphite-900/10 py-4 font-serif text-2xl transition duration-500 ${open ? "translate-x-0 opacity-100" : "-translate-x-6 opacity-0"}`}>
+            <Link key={item.href} href={item.href} style={{ transitionDelay: open ? `${60 + i * 40}ms` : "0ms" }} className={`flex items-center justify-between border-b border-graphite-900/10 py-4 font-serif text-2xl transition duration-500 ${open ? "translate-x-0 opacity-100" : "-translate-x-6 opacity-0 rtl:translate-x-6"}`}>
               {item.label}
             </Link>
           ))}
@@ -97,6 +99,8 @@ export function Header() {
             <span className="text-sm text-graphite-500">Валюта цен</span>
             <CurrencyToggle />
           </div>
+          <p className="mt-6 text-sm text-graphite-500">Язык сайта</p>
+          <div className="mt-3"><LanguageList grid onPick={() => setOpen(false)} /></div>
           <a href={SITE.phoneHref} className="btn-brand mt-6">
             <PhoneIcon className="h-4 w-4" /> {SITE.phone}
           </a>

@@ -20,9 +20,9 @@ export function PropertyMeta({ p, className = "" }: { p: PropertyView; className
       {p.floorType && !p.floor ? (
         <li className="inline-flex items-center gap-1.5"><StairsIcon className="h-4 w-4 text-brand-600" />{p.floorType}</li>
       ) : p.floor ? (
-        <li className="inline-flex items-center gap-1.5"><StairsIcon className="h-4 w-4 text-brand-600" />{p.floor}{p.floorsTotal ? ` / ${p.floorsTotal}` : ""} эт.</li>
+        <li className="inline-flex items-center gap-1.5"><StairsIcon className="h-4 w-4 text-brand-600" />{`${p.floor}${p.floorsTotal ? ` / ${p.floorsTotal}` : ""} эт.`}</li>
       ) : p.floorsTotal && (p.type === "house" || p.type === "rent_house") ? (
-        <li className="inline-flex items-center gap-1.5"><StairsIcon className="h-4 w-4 text-brand-600" />{p.floorsTotal} эт.</li>
+        <li className="inline-flex items-center gap-1.5"><StairsIcon className="h-4 w-4 text-brand-600" />{`${p.floorsTotal} эт.`}</li>
       ) : null}
     </ul>
   );
@@ -47,7 +47,7 @@ export function PropertyCard({ p, priority = false }: { p: PropertyView; priorit
         {/* Второе фото проявляется при наведении */}
         {p.images[1] && <Image src={p.images[1]} alt="" fill sizes={sizes} className="scale-105 object-cover opacity-0 transition duration-700 group-hover:scale-100 group-hover:opacity-100 max-lg:hidden" />}
         <span className="absolute inset-0 bg-gradient-to-t from-graphite-950/85 via-graphite-950/5 to-graphite-950/20" />
-        <span className="absolute left-3 top-3 flex max-w-[75%] flex-wrap gap-1.5">
+        <span className="absolute start-3 top-3 flex max-w-[75%] flex-wrap gap-1.5">
           <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-graphite-900 backdrop-blur">{type?.label}</span>
           {p.status === "sold" && <span className="rounded-full bg-brand-500 px-3 py-1 text-xs font-semibold text-white">{isRent(p.type) ? "Сдано" : "Продано"}</span>}
           {p.isDemo && <DemoBadge />}
@@ -57,7 +57,7 @@ export function PropertyCard({ p, priority = false }: { p: PropertyView; priorit
           {p.images.length > 1 && <span className="shrink-0 rounded-full bg-graphite-950/45 px-2.5 py-1 text-xs backdrop-blur">{p.images.length} фото</span>}
         </div>
       </div>
-      <div className="absolute right-5 top-5 z-10"><FavoriteButton id={p.id} /></div>
+      <div className="absolute end-5 top-5 z-10"><FavoriteButton id={p.id} /></div>
 
       <div className="flex flex-1 flex-col px-3 pb-2.5 pt-4">
         <h3 className="line-clamp-2 text-[17px] font-semibold leading-snug text-graphite-900">

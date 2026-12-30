@@ -3,6 +3,7 @@ import "./fonts.css";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import { MotionFx } from "@/components/MotionFx";
+import { LanguageProvider } from "@/components/Language";
 import { Providers } from "@/components/Providers";
 import { IMG } from "@/lib/images";
 
@@ -47,8 +48,10 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru">
+    <html lang="ru" suppressHydrationWarning>
       <head>
+        {/* Выбран другой язык: прячем русский текст, пока не готов перевод, но не дольше 2,5 секунд */}
+        <script dangerouslySetInnerHTML={{ __html: `try{var l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("ala-too:lang"),r=document.documentElement;if(/^(ky|en|tr|zh|de|fr|ar)$/.test(l)&&location.pathname.indexOf("/admin")){r.classList.add("i18n-wait");setTimeout(function(){r.classList.remove("i18n-wait")},2500)}}catch(e){}` }} />
         {["cormorant-cyrillic", "manrope-cyrillic"].map((f) => <link key={f} rel="preload" href={`/fonts/${f}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />)}
       </head>
       <body>
@@ -56,13 +59,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <style>{`[class*="opacity-0"],.words>span{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
           Перейти к содержимому
         </a>
         <MotionFx />
-        <Providers>
-          {children}
-        </Providers>
+        <LanguageProvider>
+          <Providers>
+            {children}
+          </Providers>
+        </LanguageProvider>
       </body>
     </html>
   );

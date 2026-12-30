@@ -63,8 +63,8 @@ function FiltersForm({ params, facets, activeCount, onReset }: Props & { onReset
       <div className="flex flex-wrap gap-2 lg:flex-nowrap">
         <label className="relative min-w-0 flex-1 max-lg:basis-full">
           <span className="sr-only">Поиск по каталогу</span>
-          <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-graphite-400" />
-          <input name="q" defaultValue={params.q} placeholder="Поиск: ЖК, улица, район, особенности…" className="field !pl-11" />
+          <SearchIcon className="pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-graphite-400" />
+          <input name="q" defaultValue={params.q} placeholder="Поиск: ЖК, улица, район, особенности…" className="field !ps-11" />
         </label>
         <VoiceSearch className="!h-12 !w-12" />
         <button type="button" onClick={() => setMobileOpen((v) => !v)} className="btn-outline flex-1 !px-4 lg:hidden" aria-expanded={mobileOpen} aria-controls="filters-panel">

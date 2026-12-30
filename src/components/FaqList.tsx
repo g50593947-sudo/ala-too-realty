@@ -7,7 +7,7 @@ export function FaqList({ items }: { items: readonly { q: string; a: string }[] 
             {f.q}
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-graphite-900/15 text-xl leading-none transition group-open:rotate-45 group-open:border-brand-500 group-open:text-brand-600" aria-hidden>+</span>
           </summary>
-          <p className="pb-5 pr-12 leading-relaxed text-graphite-600">{f.a}</p>
+          <p className="pb-5 pe-12 leading-relaxed text-graphite-600">{f.a}</p>
         </details>
       ))}
     </div>

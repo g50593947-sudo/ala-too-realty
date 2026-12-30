@@ -296,6 +296,18 @@
   to { opacity: 0; transform: rotate(var(--a)) translateY(-64px) scale(0.3); }
 }
 
+/* Перевод: страница появляется сразу на выбранном языке */
+.i18n-wait body { visibility: hidden; }
+/* Арабский читается справа налево, но сцена города, лента, ползунки, логотип и телефоны остаются как были */
+[lang="ar"] :is(.eyebrow, .filter-label, .hero-label, .footer-title, .uppercase) { letter-spacing: 0; }
+[dir="rtl"] :is(.bk, .ticker, .range, .gallery-nav) { direction: ltr; }
+[dir="rtl"] :is(input[type="tel"], input[type="email"], input[type="number"]) { direction: ltr; text-align: right; }
+[dir="rtl"] [data-flip] { scale: -1 1; }
+[dir="rtl"] .bk + button { right: auto; left: 1.25rem; }
+[dir="rtl"] .scroll-line { transform-origin: right; }
+/* Китайским и арабским буквам нужно больше высоты строки */
+:is([lang="zh"], [lang="ar"]) h2.words { line-height: 1.3; }
+
 /* Блоки выезжают сбоку и не должны расширять страницу на телефоне */
 main { overflow-x: clip; }
 
