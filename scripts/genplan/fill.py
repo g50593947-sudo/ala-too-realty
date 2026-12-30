@@ -13,7 +13,7 @@ c=(z==21); fr=uniform_filter(c.astype(np.float32),21); z[c&(fr>.93)]=27
 unk=z==0
 d,i=distance_transform_edt(unk,return_indices=True)
 m=unk&(d<=14); f=z[i[0],i[1]]; z[m]=f[m]
-z[:1045]=0; z[12460:,:1782]=0
+z[:967]=0; z[12607:,:1898]=0; z[:,10792:]=0
 np.save("z1.npy",z); print(time.time()-t)
 u,c=np.unique(z,return_counts=True); print({int(a):round(b/z.size*100,2) for a,b in zip(u,c)})
 pal=np.zeros((256,3),np.uint8); pal[1:27]=Z; pal[200]=(60,60,60); pal[0]=(255,0,255); pal[27]=(0,0,255)

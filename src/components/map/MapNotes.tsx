@@ -42,7 +42,7 @@ export function MapNotes() {
       <Reveal><section className="mt-16 grid gap-6 lg:grid-cols-2">
         <div className="rounded-3xl bg-white p-6 shadow-card md:p-8">
           <h2 className="font-serif text-3xl">Свежие изменения</h2>
-          <p className="mt-3 text-graphite-600">На карте чертёж, который опубликован на сайте мэрии: он утверждён 25 апреля 2026 года. 27 октября 2026 года Кабинет министров изменил генплан (постановление № 721). По сообщениям СМИ, изменения коснулись этих мест:</p>
+          <p className="mt-3 text-graphite-600">На карте новый чертёж: с изменениями от 27 октября 2026 года (постановление № 721). Он опубликован в СМИ. На сайте мэрии пока лежит прежний, апрельский. Мы сравнили оба чертежа, изменились эти места:</p>
           <ul className="mt-4 space-y-3">
             {GENPLAN_CHANGES.map((c) => (
               <li key={c} className="flex gap-3 text-graphite-700"><span aria-hidden className="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand-500" /><span>{c}</span></li>

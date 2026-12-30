@@ -1,6 +1,6 @@
 from tiles import *
 import shutil,sys
-OUT="out"; V="2026-04"; Q=52
+OUT="out"; V="2026-10"; Q=52
 z1=None
 def cover(z):
     c=np.array([[0,0,1],[W,0,1],[0,H,1],[W,H,1]]).T; e=A@c; mx,my=U2M.transform(e[0],e[1]); s=2*R/2**z

@@ -4,7 +4,7 @@ from scipy.ndimage import gaussian_filter,map_coordinates
 from concurrent.futures import ThreadPoolExecutor
 from pyproj import Transformer
 U2M=Transformer.from_crs(32643,3857,always_xy=True); M2U=Transformer.from_crs(3857,32643,always_xy=True)
-W,H=21591,35433
+W,H=21890,35276
 def plan(x,y,w,h):
     out=np.full((h,w,3),255,np.uint8)
     for ty in range(max(0,y//1024),min(H-1,y+h-1)//1024+1):
