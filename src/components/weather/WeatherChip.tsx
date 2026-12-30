@@ -33,16 +33,18 @@ export function WeatherChip({ weather, className = "" }: { weather: Weather | nu
   }, []);
   const [h, m] = (time ?? "--:--").split(":");
   const night = time !== null && (Number(h) < 6 || Number(h) >= 20);
+  const airport = weather?.source === "airport";
   return (
-    <div title={weather ? "Погода по данным аэропорта «Манас»" : undefined} className={`flex h-11 items-center gap-2 rounded-full border border-white/25 bg-graphite-950/35 px-3 text-sm md:gap-2.5 md:px-4 text-white backdrop-blur ${className}`}>
+    <div title={weather ? (airport ? "Погода по данным аэропорта «Манас»" : "Погода в центре Бишкека, данные MET Norway") : undefined} className={`flex h-11 items-center gap-2 rounded-full border border-white/25 bg-graphite-950/35 px-3 text-sm md:gap-2.5 md:px-4 text-white backdrop-blur ${className}`}>
       <span className="text-white/80 max-sm:hidden">Бишкек</span>
       <span data-no-t dir="ltr" className="font-semibold tabular-nums">{h}<span className="wx-colon">:</span>{m}</span>
       {weather && (
         <>
           <span aria-hidden className="h-4 w-px bg-white/30" />
+          {airport && <span className="text-white/80">Аэропорт</span>}
           <Icon kind={weather.kind} night={night} />
           <span data-no-t dir="ltr" className="font-semibold tabular-nums">{`${weather.temp > 0 ? "+" : weather.temp < 0 ? "−" : ""}${Math.abs(weather.temp)}°`}</span>
-          <span className="truncate text-white/80">{weather.label}</span>
+          <span className={`truncate text-white/80 ${airport ? "max-sm:hidden" : ""}`}>{weather.label}</span>
           {weather.wind > 0 && <span className="hidden text-white/60 xl:inline">{`ветер ${weather.wind} м/с`}</span>}
         </>
       )}

@@ -55,7 +55,8 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container flex flex-col gap-3 pb-24 pt-6 text-xs text-mist-100/50 md:flex-row md:items-center md:justify-between md:pb-6 md:pe-28">
           <p>© {new Date().getFullYear()} {SITE.name}. Объявления с пометкой «Демо», отзывы и карточки риелторов являются примерами.</p>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <span className="inline-flex gap-1.5"><a href="https://api.met.no/" target="_blank" rel="noopener noreferrer" className="hover:text-mist-100">Погода: MET Norway</a><a data-no-t dir="ltr" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="hover:text-mist-100">(CC BY 4.0)</a></span>
             <Link href="/politika" className="hover:text-mist-100">Политика конфиденциальности</Link>
             <Link href="/admin" className="hover:text-mist-100" rel="nofollow">Вход для сотрудников</Link>
           </div>

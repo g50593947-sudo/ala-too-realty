@@ -1,7 +1,7 @@
 // Погода и время на главной
 Погода по данным аэропорта «Манас»¦«Манас» аэропортунун маалыматы боюнча аба ырайы¦Weather reported by Manas airport¦Manas Havalimanı verilerine göre hava durumu¦天气数据来自玛纳斯机场¦Wetterdaten vom Flughafen Manas¦Météo relevée à l'aéroport de Manas¦الطقس وفق بيانات مطار ماناس
 Ясно¦Ачык¦Clear¦Açık¦晴¦Klar¦Dégagé¦صافٍ
-Малооблачно¦Аз булуттуу¦Partly cloudy¦Az bulutlu¦少云¦Leicht bewölkt¦Peu nuageux¦غائم جزئيًا
+Малооблачно¦Аз булуттуу¦Mostly clear¦Az bulutlu¦少云¦Leicht bewölkt¦Peu nuageux¦صافٍ غالبًا
 Облачно¦Булуттуу¦Cloudy¦Bulutlu¦多云¦Bewölkt¦Nuageux¦غائم
 Пасмурно¦Бүркөк¦Overcast¦Kapalı¦阴¦Bedeckt¦Couvert¦ملبّد بالغيوم
 Туман¦Туман¦Fog¦Sis¦雾¦Nebel¦Brouillard¦ضباب
@@ -17,3 +17,7 @@
 Гроза¦Чагылган¦Thunderstorm¦Fırtına¦雷雨¦Gewitter¦Orage¦عاصفة رعدية
 ветер # м/с¦шамал $1 м/с¦wind $1 m/s¦rüzgâr $1 m/s¦风速 $1 米/秒¦Wind $1 m/s¦vent $1 m/s¦الرياح $1 م/ث
 Бишкек¦Бишкек¦Bishkek¦Bişkek¦比什凯克¦Bischkek¦Bichkek¦بيشكيك
+Погода в центре Бишкека, данные MET Norway¦Бишкектин борборундагы аба ырайы, MET Norway маалыматы¦Weather in central Bishkek, data from MET Norway¦Bişkek merkezinde hava, MET Norway verileri¦比什凯克市中心天气，数据来自 MET Norway¦Wetter im Zentrum von Bischkek, Daten von MET Norway¦Météo au centre de Bichkek, données MET Norway¦الطقس في وسط بيشكيك، بيانات MET Norway
+Погода: MET Norway¦Аба ырайы: MET Norway¦Weather: MET Norway¦Hava durumu: MET Norway¦天气：MET Norway¦Wetter: MET Norway¦Météo : MET Norway¦الطقس: MET Norway
+С прояснениями¦Ачык-булуттуу¦Partly cloudy¦Parçalı bulutlu¦多云间晴¦Teils bewölkt¦Éclaircies¦غائم جزئيًا
+Аэропорт¦Аэропорт¦Airport¦Havalimanı¦机场¦Flughafen¦Aéroport¦المطار
