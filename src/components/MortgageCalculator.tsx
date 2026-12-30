@@ -107,7 +107,7 @@ export function MortgageCalculator({ defaultPrice = 90000, compact = false }: { 
       <div className="flex flex-col justify-between aurora rounded-3xl bg-graphite-950 p-7 text-mist-50">
         <div>
           <p className="text-sm text-mist-100/60">Ежемесячный платёж</p>
-          <p className="mt-1 font-serif text-5xl font-medium text-brand-400" ><span aria-hidden className="tabular-nums">{fmt(shownMonthly)}</span><span className="sr-only" aria-live="polite">{fmt(monthly)}</span></p>
+          <p className="mt-1 text-4xl font-bold tracking-tight text-brand-400" ><span aria-hidden className="tabular-nums">{fmt(shownMonthly)}</span><span className="sr-only" aria-live="polite">{fmt(monthly)}</span></p>
           <div aria-hidden className="mt-5 flex h-2.5 gap-1 overflow-hidden rounded-full"><span className="rounded-full bg-brand-500 transition-[width] duration-500" style={{ width: `${(loan / total) * 100}%` }} /><span className="flex-1 rounded-full bg-sun" /></div>
           <dl className="mt-7 space-y-3 text-sm">
             <div className="flex justify-between gap-4 border-b border-white/10 pb-3"><dt className="text-mist-100/60"><i className="me-2 inline-block h-2 w-2 rounded-full bg-brand-500" />Сумма кредита</dt><dd className="font-semibold">{fmt(loan)}</dd></div>
@@ -117,7 +117,7 @@ export function MortgageCalculator({ defaultPrice = 90000, compact = false }: { 
         </div>
         <div className="mt-8">
           <Link href="/kontakty#forma" className="btn-brand w-full">Получить консультацию по ипотеке</Link>
-          <p className="mt-3 text-xs leading-relaxed text-mist-100/50">Расчёт предварительный, аннуитетный платёж. Точные условия зависят от банка и вашей кредитной истории.</p>
+          <p className="mt-3 text-xs leading-relaxed text-mist-100/70">Расчёт предварительный, аннуитетный платёж. Точные условия зависят от банка и вашей кредитной истории.</p>
         </div>
       </div>
     </div>

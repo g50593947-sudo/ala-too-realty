@@ -26,13 +26,13 @@ export function AdminNav({ newLeads, mobile = false }: { newLeads: number; mobil
           target={blank ? "_blank" : undefined}
           aria-current={on ? "page" : undefined}
           className={mobile
-            ? `relative flex flex-col items-center gap-1 rounded-2xl py-2 text-[11px] font-semibold transition duration-300 active:scale-90 ${on ? "text-sun" : "text-mist-100/60"}`
+            ? `relative flex flex-col items-center gap-1 rounded-2xl py-2 text-xs font-semibold transition duration-300 active:scale-90 ${on ? "text-sun" : "text-mist-100/60"}`
             : `group relative flex items-center gap-3 rounded-2xl h-12 px-4 text-[15px] font-medium transition duration-300 ${on ? "text-white" : "text-mist-100/70 hover:translate-x-1 hover:bg-white/5 hover:text-white"}`}
         >
           <Icon className="h-[22px] w-[22px] shrink-0" />
           {label}
           {!!badge && (
-            <span key={badge} className={`grid h-5 min-w-5 animate-pop place-items-center rounded-full bg-red-500 px-1.5 text-[11px] font-bold text-white ${mobile ? "absolute right-[22%] top-0.5" : "ml-auto"}`}>{badge}</span>
+            <span key={badge} className={`grid h-5 min-w-5 animate-pop place-items-center rounded-full bg-red-500 px-1.5 text-xs font-bold text-white ${mobile ? "absolute right-[22%] top-0.5" : "ml-auto"}`}>{badge}</span>
           )}
         </Link>
       ))}

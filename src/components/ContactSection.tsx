@@ -26,7 +26,7 @@ export function ContactSection({ withMap = true }: { withMap?: boolean }) {
                 <li key={label} className="group"><Reveal delay={i * 80} from="left" className="flex gap-4">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 text-brand-400 transition duration-500 group-hover:scale-110 group-hover:bg-brand-500 group-hover:text-white"><Icon className="h-5 w-5" /></span>
                   <span>
-                    <span className="block text-xs uppercase tracking-wider text-mist-100/50">{label}</span>
+                    <span className="block text-xs uppercase tracking-wider text-mist-100/70">{label}</span>
                     {href ? (
                       <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="mt-0.5 block font-medium hover:text-brand-300">{value}</a>
                     ) : (
@@ -39,12 +39,12 @@ export function ContactSection({ withMap = true }: { withMap?: boolean }) {
               <li className="flex gap-4">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 text-brand-400 transition duration-500 group-hover:scale-110 group-hover:bg-brand-500 group-hover:text-white"><ClockIcon className="h-5 w-5" /></span>
                 <span>
-                  <span className="block text-xs uppercase tracking-wider text-mist-100/50">График работы</span>
+                  <span className="block text-xs uppercase tracking-wider text-mist-100/70">График работы</span>
                   {SITE.schedule.map((s) => <span key={s.days} className="mt-0.5 block font-medium">{s.days}: {s.hours}</span>)}
                 </span>
               </li>
             </ul>
-            <p className="mt-8 text-xs text-mist-100/40">Электронная почта указана для примера.</p>
+            <p className="mt-8 text-xs text-mist-100/70">Электронная почта указана для примера.</p>
           </div>
           <Reveal from="right"><div id="forma" className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 md:p-10">
             <h3 className="font-serif text-3xl">Обратная связь</h3>

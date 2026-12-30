@@ -30,7 +30,7 @@ export function PropertyMeta({ p, className = "" }: { p: PropertyView; className
 
 export function DemoBadge({ className = "" }: { className?: string }) {
   return (
-    <span className={`rounded-full bg-graphite-950/75 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-mist-50 backdrop-blur ${className}`} title="Демонстрационное объявление">
+    <span className={`rounded-full bg-graphite-950/75 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-mist-50 backdrop-blur ${className}`} title="Демонстрационное объявление">
       Демо
     </span>
   );
@@ -53,8 +53,8 @@ export function PropertyCard({ p, priority = false }: { p: PropertyView; priorit
           {p.isDemo && <DemoBadge />}
         </span>
         <div className="absolute inset-x-4 bottom-3.5 flex items-end justify-between gap-3 text-white">
-          <Price p={p} className="font-serif text-[30px] font-semibold leading-none" secondaryClassName="mt-1.5 !text-white/75" />
-          {p.images.length > 1 && <span className="shrink-0 rounded-full bg-graphite-950/45 px-2.5 py-1 text-xs backdrop-blur">{p.images.length} фото</span>}
+          <Price p={p} className="font-sans tabular-nums tracking-tight text-[26px] font-bold leading-none" secondaryClassName="mt-1.5 !text-white/75" />
+          {p.images.length > 1 && <span className="shrink-0 rounded-full bg-graphite-950/70 px-2.5 py-1 text-xs backdrop-blur">{p.images.length} фото</span>}
         </div>
       </div>
       <div className="absolute end-5 top-5 z-10"><FavoriteButton id={p.id} /></div>

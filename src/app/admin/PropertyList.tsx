@@ -77,7 +77,7 @@ export function PropertyList({ rows }: { rows: Row[] }) {
                 </span>
               </Link>
               <div className="flex items-center justify-between gap-4 px-1 md:justify-end md:px-0">
-                <span className="whitespace-nowrap font-serif text-2xl font-semibold">{r.price}</span>
+                <span className="whitespace-nowrap font-sans tabular-nums tracking-tight text-xl font-bold">{r.price}</span>
                 <span className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold ${s.tone}`}><span className={`h-2 w-2 rounded-full ${s.dot} ${r.status === "active" ? "animate-pulse" : ""}`} />{s.label}</span>
               </div>
               <div className="flex gap-2 max-md:[&>*]:flex-1 max-md:[&_button]:w-full">

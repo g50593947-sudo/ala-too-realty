@@ -67,7 +67,7 @@ export function FavoritesList() {
           </Link>
           <div className="p-5">
             <div className="flex items-start justify-between gap-3">
-              <Price p={p} className="font-serif text-2xl font-semibold" />
+              <Price p={p} className="font-sans tabular-nums tracking-tight text-[22px] font-bold" />
               <FavoriteButton id={p.id} />
             </div>
             <h2 className="mt-2 font-semibold"><Link href={`/obekty/${p.slug}`} className="hover:text-brand-700">{p.title}</Link></h2>

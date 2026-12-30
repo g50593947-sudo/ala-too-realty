@@ -144,7 +144,7 @@ export function PropertyPageView({ p, similar }: { p: Property; similar: Propert
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-2xl bg-white p-6 shadow-card">
               <p className="text-sm text-graphite-500">{p.type === "daily" ? "Цена за сутки" : rent ? "Аренда в месяц" : "Стоимость"}</p>
-              <Price p={p} className="font-serif text-4xl font-semibold text-graphite-950" />
+              <Price p={p} className="font-sans tabular-nums tracking-tight text-[32px] font-bold leading-tight text-graphite-950" />
               {showM2 && <p className="mt-2 text-sm text-graphite-500">{`$${formatNumber(Math.round(p.priceUsd / p.area))} за м²`}</p>}
               <PriceElsewhere usd={p.priceUsd} kgs={p.priceKgs} />
               <div className="mt-6 grid gap-2">
@@ -171,7 +171,7 @@ export function PropertyPageView({ p, similar }: { p: Property; similar: Propert
                     <p className="text-sm text-mist-100/60">{agent.role}</p>
                   </div>
                 </div>
-                <p className="mt-4 text-xs text-mist-100/40">Карточка риелтора — пример</p>
+                <p className="mt-4 text-xs text-mist-100/70">Карточка риелтора — пример</p>
               </div>
             )}
           </aside>

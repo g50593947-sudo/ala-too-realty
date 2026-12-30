@@ -60,7 +60,7 @@ export function Header() {
           <Link href="/izbrannoe" aria-label="Избранное" className="relative grid h-10 w-10 place-items-center rounded-full transition hover:text-brand-500">
             <HeartIcon className="h-[22px] w-[22px]" />
             {ready && favorites.length > 0 && (
-              <span key={favorites.length} className="absolute end-0.5 top-0.5 grid animate-pop h-[18px] min-w-[18px] place-items-center rounded-full bg-brand-500 px-1 text-[11px] font-bold text-white">
+              <span key={favorites.length} className="absolute end-0.5 top-0.5 grid animate-pop h-[18px] min-w-[18px] place-items-center rounded-full bg-brand-500 px-1 text-xs font-bold text-white">
                 {favorites.length}
               </span>
             )}

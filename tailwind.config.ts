@@ -11,6 +11,8 @@ export default {
         brand: { 300: "#A9C4FF", 400: "#7BA2FF", 500: "#2F62F2", 600: "#2451D6", 700: "#1C41B0" },
         sun: "#FFC93C",
       },
+      // Мельче 13 px на сайте ничего нет: подписи должны читаться и без очков
+      fontSize: { xs: ["13px", "18px"] },
       fontFamily: {
         serif: ["var(--font-serif)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],

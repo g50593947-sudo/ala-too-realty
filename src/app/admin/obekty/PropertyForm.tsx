@@ -188,7 +188,7 @@ export function PropertyForm({ property, agents, rate }: { property?: PropertyVi
               <li key={src + i} className="relative aspect-[4/3] animate-pop overflow-hidden rounded-xl bg-mist-200">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={src} alt={`Фото ${i + 1}`} loading="lazy" className="h-full w-full object-cover" />
-                {i === 0 && <span className="absolute bottom-1.5 left-1.5 rounded-full bg-brand-500 px-2 py-0.5 text-[11px] font-bold text-white">Обложка</span>}
+                {i === 0 && <span className="absolute bottom-1.5 left-1.5 rounded-full bg-brand-500 px-2 py-0.5 text-xs font-bold text-white">Обложка</span>}
               </li>
             ))}
           </ul>

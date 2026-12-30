@@ -50,7 +50,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
             <>
               <Icon className={`h-6 w-6 transition duration-500 group-hover:scale-125 ${hot ? "text-white" : "text-brand-500"}`} />
               <span>
-                <span className="block font-serif text-4xl font-semibold leading-none sm:text-5xl"><CountUp value={String(value)} time={900} /></span>
+                <span className="block text-3xl font-bold leading-none tracking-tight sm:text-4xl"><CountUp value={String(value)} time={900} /></span>
                 <span className={`mt-1.5 block text-xs sm:text-sm ${hot ? "text-white/85" : "text-graphite-500"}`}>{label}</span>
               </span>
             </>

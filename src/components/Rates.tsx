@@ -111,10 +111,10 @@ export function RatesSection() {
                   <button type="button" onClick={() => pick(c.code)} aria-pressed={from === c.code} className={`group h-full w-full rounded-3xl border p-4 text-start transition duration-500 hover:-translate-y-1 md:p-5 ${from === c.code ? "border-brand-400 bg-brand-500/25" : "border-white/10 bg-white/5 hover:border-brand-500/60 hover:bg-white/10"}`}>
                     <span className="flex items-center justify-between">
                       <span key={from === c.code ? "on" : "off"} data-no-t aria-hidden className={`coin ${from === c.code ? "coin-flip" : ""}`}>{c.sign}</span>
-                      <span className="text-xs font-semibold text-mist-100/50" data-no-t>{c.code}</span>
+                      <span className="text-xs font-semibold text-mist-100/70" data-no-t>{c.code}</span>
                     </span>
                     <span className="mt-4 block text-xs text-mist-100/60">{c.name}{c.per > 1 && <span data-no-t dir="ltr"> × {c.per}</span>}</span>
-                    <span className="mt-1 flex items-baseline gap-1.5"><Rolling value={show(values[c.code] * c.per)} className={`font-serif font-medium ${i === 0 ? "text-5xl" : "text-3xl"}`} /> <small className="text-xs text-mist-100/60">сом</small></span>
+                    <span className="mt-1 flex items-baseline gap-1.5"><Rolling value={show(values[c.code] * c.per)} className={`font-bold tracking-tight ${i === 0 ? "text-4xl" : "text-2xl"}`} /> <small className="text-xs text-mist-100/60">сом</small></span>
                   </button>
                 </Reveal>
               </li>
@@ -137,10 +137,10 @@ export function RatesSection() {
             </div>
             <p className="text-sm text-mist-100/60" id="kurs-res">Это примерно</p>
             <div className="mt-2 flex items-center justify-between gap-2">
-              <output aria-labelledby="kurs-res" htmlFor="kurs-sum kurs-from kurs-to" className="min-w-0 overflow-hidden font-serif text-[clamp(1.6rem,7vw,2.5rem)] font-medium leading-tight text-sun lg:text-4xl"><Rolling value={show(result)} /></output>
+              <output aria-labelledby="kurs-res" htmlFor="kurs-sum kurs-from kurs-to" className="min-w-0 overflow-hidden text-[clamp(1.4rem,6vw,2rem)] font-bold leading-tight tracking-tight text-sun"><Rolling value={show(result)} /></output>
               {select("kurs-to", "В какую валюту", to, (v) => { if (v === from) setFrom(to); setTo(v); })}
             </div>
-            <p className="mt-6 text-xs leading-relaxed text-mist-100/50">{`Курс на ${date}. `}<span>Лира и дирхам обновляются раз в неделю. В банках и обменниках курс может немного отличаться.</span></p>
+            <p className="mt-6 text-xs leading-relaxed text-mist-100/70">{`Курс на ${date}. `}<span>Лира и дирхам обновляются раз в неделю. В банках и обменниках курс может немного отличаться.</span></p>
           </Reveal>
         </div>
       </div>
