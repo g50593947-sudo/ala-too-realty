@@ -100,3 +100,12 @@ export const KeyIcon = (p: P) => (
 export const MicIcon = (p: P) => (
   <svg {...base(p)}><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7" /></svg>
 );
+export const LayersIcon = (p: P) => (
+  <svg {...base(p)}><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12.5 9 5 9-5M3 17l9 5 9-5" /></svg>
+);
+export const LocateIcon = (p: P) => (
+  <svg {...base(p)}><circle cx="12" cy="12" r="6.5" /><circle cx="12" cy="12" r="1.5" fill="currentColor" /><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22" /></svg>
+);
+export const PlotIcon = (p: P) => (
+  <svg {...base(p)}><path d="m4 7 9-3 7 6-3 9-11 1L4 7Z" /><path d="m4 7 13 12M13 4 6 20" strokeOpacity=".35" /></svg>
+);

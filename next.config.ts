@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   experimental: { serverActions: { bodySizeLimit: "50mb" } },
   async headers() {
     return [
+      // Картинки генплана не меняются: новая редакция получает новую папку
+      { source: "/genplan/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       {
         source: "/:path*",
         headers: [

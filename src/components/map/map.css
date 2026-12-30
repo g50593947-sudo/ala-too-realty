@@ -1,0 +1,30 @@
+.city-map { background: #e9edf5; font: inherit; }
+.city-map.leaflet-container { outline-offset: -3px; }
+.city-map .leaflet-tile { transition: opacity .25s; }
+/* Подложка тише, чтобы цвета зон читались */
+.city-map .base-tiles { filter: saturate(.55) brightness(1.04); transition: filter .4s; }
+.city-map.with-plan .base-tiles { filter: grayscale(1) contrast(.7) brightness(1.28); }
+.city-map .plan-tiles, .city-map .plots-tiles { animation: fade .5s ease-out backwards; }
+.city-map .plan-tiles { mix-blend-mode: multiply; }
+.city-map .leaflet-interactive.picked { animation: plot-in .6s cubic-bezier(.2,.7,.2,1) backwards; }
+@keyframes plot-in { from { stroke-dasharray: 4 14; fill-opacity: 0; } }
+
+.map-pin { display: grid !important; place-items: center; }
+.map-pin b {
+  position: absolute; bottom: 7px; white-space: nowrap; border-radius: 99px; padding: 5px 11px;
+  background: #2f62f2; color: #fff; font: 700 13px/18px var(--font-sans), sans-serif;
+  box-shadow: 0 0 0 2px #fff, 0 8px 20px -6px rgba(11,16,32,.55); transition: transform .25s, background .25s;
+}
+.map-pin b::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; margin-left: -5px; rotate: 45deg; background: inherit; border-radius: 2px; }
+.map-pin:hover b, .map-pin:focus-visible b { transform: translateY(-3px) scale(1.06); background: #1c41b0; }
+
+.map-dot { position: relative; }
+.map-dot::before, .map-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; }
+.map-dot::before { background: #131a2e; box-shadow: 0 0 0 3px #fff, 0 3px 10px rgba(11,16,32,.5); }
+.map-dot::after { border: 2px solid #2f62f2; animation: map-ping 1.8s ease-out infinite; }
+@keyframes map-ping { from { transform: scale(1); opacity: .9; } to { transform: scale(3.4); opacity: 0; } }
+
+.zone-hatch { background-image: repeating-linear-gradient(135deg, rgba(74,84,112,.45) 0 2px, transparent 2px 6px); }
+@media (prefers-reduced-motion: reduce) {
+  .city-map .plan-tiles, .city-map .plots-tiles, .city-map .picked, .map-dot::after { animation: none !important; }
+}

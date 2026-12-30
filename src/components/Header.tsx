@@ -65,8 +65,8 @@ export function Header() {
               </span>
             )}
           </Link>
-          <a href={SITE.phoneHref} className="btn-brand hidden !py-2.5 md:inline-flex">
-            <PhoneIcon className="h-4 w-4" /> Связаться
+          <a href={SITE.phoneHref} aria-label="Связаться" className="btn-brand hidden !py-2.5 md:inline-flex xl:max-[1535px]:!px-3.5">
+            <PhoneIcon className="h-4 w-4" /> <span className="xl:max-[1535px]:hidden">Связаться</span>
           </a>
           <button
             type="button"

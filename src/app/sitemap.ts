@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const items = await prisma.property.findMany({ where: { status: { not: "hidden" } }, select: { slug: true, updatedAt: true } });
-  const pages = ["", "/katalog", "/ipoteka", "/prodat", "/podbor", "/kontakty", "/politika"];
+  const pages = ["", "/katalog", "/karta", "/ipoteka", "/prodat", "/podbor", "/kontakty", "/politika"];
   return [
     ...pages.map((p) => ({ url: `${SITE.url}${p}`, changeFrequency: "weekly" as const, priority: p === "" ? 1 : 0.7 })),
     ...PROPERTY_TYPES.map((t) => ({ url: `${SITE.url}/katalog/${t.slug}`, changeFrequency: "daily" as const, priority: 0.8 })),

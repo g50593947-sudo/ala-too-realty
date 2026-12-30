@@ -314,6 +314,7 @@
 [lang="ar"] :is(.eyebrow, .filter-label, .hero-label, .footer-title, .uppercase) { letter-spacing: 0; }
 [dir="rtl"] :is(.bk, .ticker, .range, .gallery-nav) { direction: ltr; }
 [dir="rtl"] :is(input[type="tel"], input[type="email"], input[type="number"]) { direction: ltr; text-align: right; }
+[dir="rtl"] { --dir: -1; }
 [dir="rtl"] [data-flip] { scale: -1 1; }
 [dir="rtl"] .bk + button { right: auto; left: 1.25rem; }
 [dir="rtl"] .scroll-line { transform-origin: right; }

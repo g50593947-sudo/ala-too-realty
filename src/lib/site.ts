@@ -241,6 +241,7 @@ export const NAV = [
   { href: "/katalog/arenda-kvartir", label: "Аренда" },
   { href: "/katalog/novostroyki", label: "Новостройки" },
   { href: "/#uslugi", label: "Услуги" },
+  { href: "/karta", label: "Карта" },
   { href: "/ipoteka", label: "Ипотека" },
   { href: "/prodat", label: "Продать" },
   { href: "/kontakty", label: "Контакты" },

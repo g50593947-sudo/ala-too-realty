@@ -14,7 +14,7 @@ import { MapEmbed } from "./MapEmbed";
 import { LeadForm } from "./LeadForm";
 import { PropertyCard, PropertyMeta } from "./PropertyCard";
 import { MortgageCalculator } from "./MortgageCalculator";
-import { PhoneIcon, PinIcon, WhatsAppIcon } from "./icons";
+import { LayersIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./icons";
 
 /** Страница объекта. С сервера приходят только данные, чтобы она не собиралась дважды */
 export function PropertyPageView({ p, similar }: { p: Property; similar: Property[] }) {
@@ -112,6 +112,7 @@ export function PropertyPageView({ p, similar }: { p: Property; similar: Propert
               <h2 className="font-serif text-3xl">Расположение</h2>
               <p className="mt-2 text-graphite-600">{p.district}, {p.address}. Точный адрес сообщим при записи на просмотр.</p>
               <MapEmbed lat={p.lat} lng={p.lng} title={`Расположение объекта: ${p.title}`} className="mt-5 [&>iframe]:h-[380px]" />
+              <Link href={`/karta?lat=${p.lat}&lng=${p.lng}`} className="btn-outline mt-4"><LayersIcon className="h-5 w-5" /> Генплан и кадастр этого района</Link>
             </section></Reveal>
 
             {!rent && p.type !== "commercial" && (
