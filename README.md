@@ -4,7 +4,7 @@
 
 # City Center
 
-**Сайт агентства недвижимости в Бишкеке**
+**Сайт агентства недвижимости в Бишкеке**<br>
 Продажа и аренда · 8 языков · голосовой поиск · живой курс валют · ипотечный калькулятор · панель администратора
 
 ### [Открыть сайт → alatoorealty.freeddns.org](https://alatoorealty.freeddns.org)
@@ -16,7 +16,7 @@
 ![Prisma](https://img.shields.io/badge/Prisma-6-131416?logo=prisma&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-база-131416?logo=sqlite&logoColor=white)
 
-<img src="docs/screenshots/home.jpg" alt="Главная страница" width="100%">
+<img src="docs/screenshots/main-page.jpg" alt="Главная страница" width="100%">
 
 </div>
 
@@ -42,26 +42,21 @@
 
 ## Скриншоты
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/catalog.jpg" alt="Каталог с фильтрами"><p align="center"><sub>Каталог с фильтрами</sub></p></td>
-    <td width="50%"><img src="docs/screenshots/property.jpg" alt="Страница объекта"><p align="center"><sub>Страница объекта</sub></p></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/rates.jpg" alt="Курс валют и конвертер"><p align="center"><sub>Курс валют и конвертер</sub></p></td>
-    <td width="50%"><img src="docs/screenshots/mortgage.jpg" alt="Ипотечный калькулятор"><p align="center"><sub>Ипотечный калькулятор</sub></p></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/english.jpg" alt="Сайт на английском"><p align="center"><sub>Сайт на английском</sub></p></td>
-    <td width="50%">
-      <table><tr>
-        <td><img src="docs/screenshots/mobile-home.jpg" alt="Главная на телефоне"></td>
-        <td><img src="docs/screenshots/mobile-catalog.jpg" alt="Каталог на телефоне"></td>
-      </tr></table>
-      <p align="center"><sub>На телефоне</sub></p>
-    </td>
-  </tr>
-</table>
+<div align="center">
+
+**Каталог с фильтрами и страница объекта**
+
+<img src="docs/screenshots/catalog-filters.jpg" alt="Каталог с фильтрами" width="49%"> <img src="docs/screenshots/property-page.jpg" alt="Страница объекта" width="49%">
+
+**Курс валют с конвертером и ипотечный калькулятор**
+
+<img src="docs/screenshots/exchange-rates.jpg" alt="Курс валют и конвертер" width="49%"> <img src="docs/screenshots/mortgage-calculator.jpg" alt="Ипотечный калькулятор" width="49%">
+
+**Сайт на английском и на телефоне**
+
+<img src="docs/screenshots/main-page-en.jpg" alt="Сайт на английском" width="49%"> <img src="docs/screenshots/phone-main.jpg" alt="Главная на телефоне" width="23%"> <img src="docs/screenshots/phone-catalog.jpg" alt="Каталог на телефоне" width="23%">
+
+</div>
 
 **Стек:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 3, Prisma 6, SQLite, Docker, Traefik.
 
