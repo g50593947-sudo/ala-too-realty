@@ -2,6 +2,8 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import "./bishkek.css";
+import type { Weather } from "@/lib/weather";
+import { WeatherLayer } from "../weather/WeatherLayer";
 import { SkyFrame } from "./SkyFrame";
 
 /*
@@ -325,9 +327,9 @@ function Ride({ y, w, h, back = false, time, delay, children }: { y: number; w: 
 const starRnd = rng(991);
 const STARS = Array.from({ length: 90 }, (_, i) => ({ x: r1(starRnd() * 1600), y: r1(starRnd() * 560), r: r1(0.6 + starRnd() * 1.3), g: i % 3 }));
 
-export function BishkekScene({ toggle = true }: { toggle?: boolean }) {
+export function BishkekScene({ toggle = true, weather }: { toggle?: boolean; weather?: Weather | null }) {
   return (
-    <SkyFrame toggle={toggle}>
+    <SkyFrame toggle={toggle} wx={weather?.kind}>
       <div className="bk-sky bk-sky-day" />
       <div className="bk-sky bk-sky-evening" />
       <div className="bk-sky bk-sky-night" />
@@ -405,6 +407,7 @@ export function BishkekScene({ toggle = true }: { toggle?: boolean }) {
           <Ride y={600} w={56} h={20} time={27} delay={1}><Car color="#3E5C86" /></Ride>
         </div>
       </div>
+      {weather && <WeatherLayer weather={weather} />}
     </SkyFrame>
   );
 }

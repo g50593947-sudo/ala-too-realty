@@ -22,6 +22,8 @@ import { AgentCard } from "@/components/AgentCard";
 import { FaqList } from "@/components/FaqList";
 import { ArrowIcon, ServiceIcon, StarIcon } from "@/components/icons";
 import { RatesSection, RatesStrip } from "@/components/Rates";
+import { WeatherChip } from "@/components/weather/WeatherChip";
+import type { Weather } from "@/lib/weather";
 import { Price } from "@/components/Price";
 
 type Props = {
@@ -29,16 +31,18 @@ type Props = {
   newbuilds: PropertyView[];
   agents: Agent[];
   counts: Record<string, number>;
+  weather: Weather | null;
   districts: { district: string; count: number }[];
 };
 
 /** Главная страница. Сервер присылает только данные: готовая разметка приходила частями, и React иногда собирал страницу дважды */
-export function HomeView({ featured, newbuilds, agents, counts, districts }: Props) {
+export function HomeView({ featured, newbuilds, agents, counts, districts, weather }: Props) {
   return (
     <>
       {/* Главный экран: живой Бишкек */}
-      <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-graphite-950 pb-[300px] pt-28 text-white md:justify-center md:pb-60 md:pt-32">
-        <BishkekScene />
+      <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-graphite-950 pb-[300px] pt-[88px] text-white md:justify-center md:pb-60 md:pt-32">
+        <BishkekScene weather={weather} />
+        <WeatherChip weather={weather} className="mx-5 mb-5 max-w-[calc(100%-112px)] self-start md:absolute md:end-[84px] md:top-[88px] md:m-0 md:max-w-none" />
         <div className="container">
           <div className="max-w-3xl">
             <p className="eyebrow animate-fade-up !text-sun">Недвижимость в Бишкеке</p>

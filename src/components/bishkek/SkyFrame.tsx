@@ -18,7 +18,7 @@ const BOOT = `(function(e){var h=(new Date().getUTCHours()+6)%24;e.dataset.sky=h
 const useIsoLayout = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** Рамка сцены: время суток по Бишкеку, параллакс за мышкой и пауза, когда сцены не видно */
-export function SkyFrame({ children, toggle }: { children: React.ReactNode; toggle: boolean }) {
+export function SkyFrame({ children, toggle, wx }: { children: React.ReactNode; toggle: boolean; wx?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [sky, setSky] = useState<Sky | null>(null);
 
@@ -50,7 +50,7 @@ export function SkyFrame({ children, toggle }: { children: React.ReactNode; togg
   const Icon = ICON[sky ?? "evening"];
   return (
     <>
-      <div ref={ref} className="bk" data-sky="evening" aria-hidden suppressHydrationWarning>
+      <div ref={ref} className="bk" data-sky="evening" data-wx={wx} aria-hidden suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
         {children}
         <div className="bk-scrim" />

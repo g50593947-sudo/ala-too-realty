@@ -1,0 +1,19 @@
+// Погода и время на главной
+Погода по данным аэропорта «Манас»¦«Манас» аэропортунун маалыматы боюнча аба ырайы¦Weather reported by Manas airport¦Manas Havalimanı verilerine göre hava durumu¦天气数据来自玛纳斯机场¦Wetterdaten vom Flughafen Manas¦Météo relevée à l'aéroport de Manas¦الطقس وفق بيانات مطار ماناس
+Ясно¦Ачык¦Clear¦Açık¦晴¦Klar¦Dégagé¦صافٍ
+Малооблачно¦Аз булуттуу¦Partly cloudy¦Az bulutlu¦少云¦Leicht bewölkt¦Peu nuageux¦غائم جزئيًا
+Облачно¦Булуттуу¦Cloudy¦Bulutlu¦多云¦Bewölkt¦Nuageux¦غائم
+Пасмурно¦Бүркөк¦Overcast¦Kapalı¦阴¦Bedeckt¦Couvert¦ملبّد بالغيوم
+Туман¦Туман¦Fog¦Sis¦雾¦Nebel¦Brouillard¦ضباب
+Местами туман¦Айрым жерде туман¦Patchy fog¦Yer yer sis¦局部有雾¦Stellenweise Nebel¦Brouillard épars¦ضباب متفرق
+Дымка¦Мунарык¦Haze¦Puslu¦薄雾¦Dunst¦Brume¦شبورة
+Небольшой дождь¦Аз жамгыр¦Light rain¦Hafif yağmur¦小雨¦Leichter Regen¦Pluie faible¦مطر خفيف
+Дождь¦Жамгыр¦Rain¦Yağmur¦雨¦Regen¦Pluie¦مطر
+Сильный дождь¦Катуу жамгыр¦Heavy rain¦Kuvvetli yağmur¦大雨¦Starker Regen¦Forte pluie¦مطر غزير
+Небольшой снег¦Аз кар¦Light snow¦Hafif kar¦小雪¦Leichter Schnee¦Neige faible¦ثلج خفيف
+Снег¦Кар¦Snow¦Kar¦雪¦Schnee¦Neige¦ثلج
+Сильный снег¦Калың кар¦Heavy snow¦Yoğun kar¦大雪¦Starker Schnee¦Forte neige¦ثلج كثيف
+Мокрый снег¦Нымдуу кар¦Sleet¦Sulu kar¦雨夹雪¦Schneeregen¦Neige fondue¦ثلج ممزوج بالمطر
+Гроза¦Чагылган¦Thunderstorm¦Fırtına¦雷雨¦Gewitter¦Orage¦عاصفة رعدية
+ветер # м/с¦шамал $1 м/с¦wind $1 m/s¦rüzgâr $1 m/s¦风速 $1 米/秒¦Wind $1 m/s¦vent $1 m/s¦الرياح $1 م/ث
+Бишкек¦Бишкек¦Bishkek¦Bişkek¦比什凯克¦Bischkek¦Bichkek¦بيشكيك
