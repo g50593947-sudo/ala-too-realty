@@ -368,7 +368,12 @@ dialog.ask::backdrop {
   animation: fade 0.25s;
 }
 
+/* ИИ-поиск: звёздочка мерцает, пока подбираются объекты */
+.ai-think { animation: ai-think 1.4s ease-in-out infinite; }
+@keyframes ai-think { 50% { transform: rotate(45deg) scale(.8); opacity: .6; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .ai-think { animation: none; }
   .roll > span,
   .coin { transition: none !important; }
   .coin-flip,

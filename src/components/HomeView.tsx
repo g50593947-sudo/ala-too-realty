@@ -12,6 +12,7 @@ import { CountUp } from "@/components/CountUp";
 import { DistrictTicker } from "@/components/DistrictTicker";
 import { HomeStory } from "@/components/HomeStory";
 import { Tunduk } from "@/components/Tunduk";
+import { AiSearch } from "@/components/AiSearch";
 import { HeroSearch } from "@/components/HeroSearch";
 import { PropertyCard } from "@/components/PropertyCard";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -59,8 +60,9 @@ export function HomeView({ featured, newbuilds, agents, counts, districts, weath
           </div>
         </div>
       </section>
-      <div className="container relative z-10 -mt-9 animate-fade-up [animation-delay:480ms]">
+      <div className="container relative z-10 -mt-9 flex animate-fade-up flex-col [animation-delay:480ms]">
         <HeroSearch />
+        <AiSearch className="max-md:order-first max-md:mb-3 md:mt-3" />
         <RatesStrip />
       </div>
 

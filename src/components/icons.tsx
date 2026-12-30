@@ -100,6 +100,9 @@ export const KeyIcon = (p: P) => (
 export const MicIcon = (p: P) => (
   <svg {...base(p)}><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7" /></svg>
 );
+export const SparkIcon = (p: P) => (
+  <svg {...base(p)}><path d="M11 4c.7 4.4 2.6 6.3 7 7-4.4.7-6.3 2.6-7 7-.7-4.4-2.6-6.3-7-7 4.4-.7 6.3-2.6 7-7Z" /><path d="M19 3v4M17 5h4M19 17v3M17.5 18.5h3" /></svg>
+);
 export const LayersIcon = (p: P) => (
   <svg {...base(p)}><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12.5 9 5 9-5M3 17l9 5 9-5" /></svg>
 );

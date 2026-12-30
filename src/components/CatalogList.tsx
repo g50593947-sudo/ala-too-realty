@@ -6,6 +6,7 @@ import type { Facets } from "@/lib/options";
 import type { CatalogParams, PropertyView } from "@/lib/properties";
 import { PROPERTY_TYPES, typeBySlug } from "@/lib/site";
 import { plural } from "@/lib/format";
+import { AiSearch } from "./AiSearch";
 import { CatalogFilters } from "./CatalogFilters";
 import { PropertyCard } from "./PropertyCard";
 import { Reveal } from "./Reveal";
@@ -32,6 +33,7 @@ export function CatalogList({ params, items, facets }: { params: CatalogParams; 
           ))}
         </div>
 
+        <AiSearch className="mt-6" />
         <div className="mt-6"><CatalogFilters params={params} facets={facets} activeCount={active.length} /></div>
 
         {active.length > 0 && (
