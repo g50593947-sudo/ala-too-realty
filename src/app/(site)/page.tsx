@@ -1,13 +1,10 @@
 import { prisma } from "@/lib/prisma";
-import { getByType, getFeatured, type PropertyView } from "@/lib/properties";
+import { forCard, getByType, getFeatured } from "@/lib/properties";
 import { FAQ } from "@/lib/content";
 import { HomeView } from "@/components/HomeView";
 
 // Всегда читаем настоящую базу: при сборке есть только демо-данные
 export const dynamic = "force-dynamic";
-
-/** Карточкам не нужны полные описания, лишнее в браузер не отправляем */
-const forCard = (p: PropertyView): PropertyView => ({ ...p, description: "", features: [], agent: null });
 
 export default async function HomePage() {
   const [featured, newbuilds, agents, counts, districts] = await Promise.all([

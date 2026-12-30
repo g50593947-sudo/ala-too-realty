@@ -150,6 +150,9 @@ export async function getFacets(tip?: string): Promise<Facets> {
   return f;
 }
 
+/** Карточкам не нужны полные описания, лишнее в браузер не отправляем */
+export const forCard = (p: PropertyView): PropertyView => ({ ...p, description: "", features: [], agent: null });
+
 export async function getFeatured(limit = 6) {
   const items = await prisma.property.findMany({
     where: { status: "active", featured: true },
