@@ -1,6 +1,8 @@
+"use client";
+
 import Link from "next/link";
 
-/** Бегущая строка районов, где сейчас есть объекты */
+/** Бегущая строка районов, где сейчас есть объекты. Собирается в браузере: серверный вариант приходил частями, и React пересобирал всю страницу */
 export function DistrictTicker({ items }: { items: { district: string; count: number }[] }) {
   if (items.length < 3) return null;
   const row = Array.from({ length: Math.ceil(12 / items.length) }, () => items).flat();
