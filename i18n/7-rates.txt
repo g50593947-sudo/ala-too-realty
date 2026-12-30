@@ -1,0 +1,23 @@
+// Курс валют
+Курс валют¦Валюта курсу¦Exchange rates¦Döviz kurları¦汇率¦Wechselkurse¦Taux de change¦أسعار الصرف
+Курс валют: открыть конвертер¦Валюта курсу: конвертерди ачуу¦Exchange rates: open the converter¦Döviz kurları: çeviriciyi aç¦汇率：打开换算器¦Wechselkurse: Rechner öffnen¦Taux de change : ouvrir le convertisseur¦أسعار الصرف: افتح المحوّل
+Нацбанк КР, #¦КР Улуттук банкы, $1¦National Bank, $1¦Merkez Bankası, $1¦央行，$1¦Nationalbank, $1¦Banque nationale, $1¦البنك الوطني، $1
+Узнайте цену в своей валюте¦Бааны өз валютаңызда билиңиз¦See the price in your currency¦Fiyatı kendi para biriminizde görün¦用您的货币查看价格¦Der Preis in Ihrer Währung¦Le prix dans votre monnaie¦اعرف السعر بعملتك
+Официальный курс Национального банка Кыргызстана. Нажмите на валюту, и она появится в конвертере.¦Кыргызстандын Улуттук банкынын расмий курсу. Валютаны бассаңыз, ал конвертерде пайда болот.¦Official rate of the National Bank of Kyrgyzstan. Tap a currency to use it in the converter.¦Kırgızistan Merkez Bankası resmî kuru. Bir para birimine dokunun, çeviricide görünsün.¦吉尔吉斯斯坦国家银行官方汇率。点击货币即可在换算器中使用。¦Offizieller Kurs der Nationalbank Kirgisistans. Tippen Sie auf eine Währung, um sie im Rechner zu nutzen.¦Taux officiel de la Banque nationale du Kirghizistan. Touchez une devise pour l'utiliser dans le convertisseur.¦السعر الرسمي للبنك الوطني في قيرغيزستان. اضغط على عملة لتظهر في المحوّل.
+Доллар США¦АКШ доллары¦US dollar¦ABD doları¦美元¦US-Dollar¦Dollar américain¦دولار أمريكي
+Евро¦Евро¦Euro¦Euro¦欧元¦Euro¦Euro¦يورو
+Российский рубль¦Россия рубли¦Russian rouble¦Rus rublesi¦俄罗斯卢布¦Russischer Rubel¦Rouble russe¦روبل روسي
+Казахстанский тенге¦Казакстан теңгеси¦Kazakhstani tenge¦Kazakistan tengesi¦哈萨克斯坦坚戈¦Kasachischer Tenge¦Tenge kazakh¦تينغ كازاخستاني
+Китайский юань¦Кытай юаны¦Chinese yuan¦Çin yuanı¦人民币¦Chinesischer Yuan¦Yuan chinois¦يوان صيني
+Турецкая лира¦Түрк лирасы¦Turkish lira¦Türk lirası¦土耳其里拉¦Türkische Lira¦Livre turque¦ليرة تركية
+Дирхам ОАЭ¦БАЭ дирхамы¦UAE dirham¦BAE dirhemi¦阿联酋迪拉姆¦VAE-Dirham¦Dirham des EAU¦درهم إماراتي
+Конвертер¦Конвертер¦Converter¦Çevirici¦换算器¦Rechner¦Convertisseur¦محوّل العملات
+У меня есть¦Менде бар¦I have¦Bende olan¦我有¦Ich habe¦J'ai¦لديّ
+Это примерно¦Бул болжол менен¦That's about¦Yaklaşık¦约合¦Das sind etwa¦Soit environ¦ما يعادل تقريبًا
+Из какой валюты¦Кайсы валютадан¦From currency¦Kaynak para birimi¦原货币¦Ausgangswährung¦Devise de départ¦من عملة
+В какую валюту¦Кайсы валютага¦To currency¦Hedef para birimi¦目标货币¦Zielwährung¦Devise d'arrivée¦إلى عملة
+Поменять валюты местами¦Валюталарды алмаштыруу¦Swap currencies¦Para birimlerini değiştir¦交换货币¦Währungen tauschen¦Inverser les devises¦تبديل العملتين
+Курс на #.¦$1 карата курс.¦Rate as of $1.¦$1 tarihli kur.¦$1 汇率。¦Kurs vom $1.¦Taux du $1.¦السعر بتاريخ $1.
+Лира и дирхам обновляются раз в неделю. В банках и обменниках курс может немного отличаться.¦Лира менен дирхам жумасына бир жаңырат. Банктарда жана алмаштыруу жайларында курс бир аз айырмаланышы мүмкүн.¦Lira and dirham are updated weekly. Rates at banks and exchange offices may differ slightly.¦Lira ve dirhem haftada bir güncellenir. Banka ve döviz bürolarındaki kur biraz farklı olabilir.¦里拉和迪拉姆每周更新一次。银行和兑换点的汇率可能略有不同。¦Lira und Dirham werden wöchentlich aktualisiert. Banken und Wechselstuben können leicht abweichen.¦Livre et dirham sont mis à jour chaque semaine. Les banques et bureaux de change peuvent différer légèrement.¦تُحدَّث الليرة والدرهم أسبوعيًا. قد يختلف السعر قليلًا في البنوك ومكاتب الصرافة.
+В другой валюте¦Башка валютада¦In another currency¦Başka para biriminde¦其他货币¦In anderer Währung¦Dans une autre devise¦بعملة أخرى
+Валюта пересчёта¦Эсептөө валютасы¦Conversion currency¦Çevrilecek para birimi¦换算货币¦Umrechnungswährung¦Devise de conversion¦عملة التحويل

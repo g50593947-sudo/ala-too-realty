@@ -4,7 +4,7 @@ import { startTransition, useActionState, useState, useEffect, useRef } from "re
 import Link from "next/link";
 import type { Agent } from "@prisma/client";
 import type { PropertyView } from "@/lib/properties";
-import { DISTRICTS, USD_KGS_RATE, isRent, typeByValue } from "@/lib/site";
+import { DISTRICTS, isRent, typeByValue } from "@/lib/site";
 import { FLOOR_TYPES, FURNITURE, HOUSING_CLASSES, REPAIRS, SERIES, hasField, type SpecField } from "@/lib/options";
 import { TypeOptions } from "@/components/TypeOptions";
 import { OptionPicker } from "@/components/OptionPicker";
@@ -58,7 +58,7 @@ const ROOMS: [number, string][] = [[0, "Студия"], ...Array.from({ length: 
 const FLOORS = Array.from({ length: 40 }, (_, i): [number, string] => [i + 1, String(i + 1)]);
 const DISTRICT_OPTIONS = DISTRICTS.map((d) => ({ value: d, label: d }));
 
-export function PropertyForm({ property, agents }: { property?: PropertyView; agents: Agent[] }) {
+export function PropertyForm({ property, agents, rate }: { property?: PropertyView; agents: Agent[]; rate: number }) {
   const [state, action, pending] = useActionState<PropertyFormState, FormData>(savePropertyAction, {});
   const e = state.errors ?? {};
   const p = property;
@@ -123,7 +123,7 @@ export function PropertyForm({ property, agents }: { property?: PropertyView; ag
           <OptionPicker id="f-district" name="district" title="Район Бишкека" placeholder="Выберите район" options={DISTRICT_OPTIONS} defaultValue={p ? [p.district] : []} single invalid={!!e.district} buttonClass="admin-input" />
         </Field>
         <Field errors={e} name="address" label="Адрес *"><input id="f-address" name="address" defaultValue={p?.address} className="admin-input" aria-invalid={inv("address")} /></Field>
-        <Field errors={e} name="priceUsd" label={unit ? `Цена за ${unit === "мес." ? "месяц" : "сутки"} *` : "Цена *"} hint={`Вторая валюта считается сама по курсу ${USD_KGS_RATE} сом за $1`}>
+        <Field errors={e} name="priceUsd" label={unit ? `Цена за ${unit === "мес." ? "месяц" : "сутки"} *` : "Цена *"} hint={`Вторая валюта считается сама по курсу Нацбанка: ${rate.toLocaleString("ru-RU")} сом за $1`}>
           <div className="flex gap-2">
             <input id="f-priceUsd" name="price" type="number" min={1} step="any" inputMode="numeric" defaultValue={p?.priceKgs ?? p?.priceUsd} className="admin-input min-w-0 flex-1" aria-invalid={inv("priceUsd")} />
             <select name="currency" aria-label="Валюта цены" value={currency} onChange={(ev) => setPicked(ev.target.value)} className="admin-input !w-24 shrink-0">

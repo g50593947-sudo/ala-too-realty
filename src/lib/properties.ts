@@ -1,7 +1,8 @@
 import "server-only";
 import type { Prisma, Property, Agent } from "@prisma/client";
 import { prisma } from "./prisma";
-import { PROPERTY_TYPES, USD_KGS_RATE, typeBySlug, typeByValue } from "./site";
+import { getRates } from "./rates";
+import { PROPERTY_TYPES, typeBySlug, typeByValue } from "./site";
 import { translit } from "./translit";
 import { TOP_FLOOR, type Facets } from "./options";
 
@@ -103,8 +104,9 @@ export async function searchProperties(params: CatalogParams) {
   let items = (await prisma.property.findMany({ where, orderBy })).map(toView);
 
   if (inKgs) {
+    const rate = (await getRates()).values.USD;
     items = items.filter((p) => {
-      const kgs = p.priceKgs ?? p.priceUsd * USD_KGS_RATE;
+      const kgs = p.priceKgs ?? p.priceUsd * rate;
       return kgs >= (priceFrom ?? 0) && kgs <= (priceTo ?? Infinity);
     });
   }

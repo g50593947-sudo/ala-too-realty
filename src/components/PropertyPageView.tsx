@@ -7,6 +7,7 @@ import { SITE, isRent, propertyCode, propertyPhones, typeByValue, whatsappLink }
 import { floorLabel, formatNumber } from "@/lib/format";
 import { Gallery } from "./Gallery";
 import { Reveal } from "./Reveal";
+import { PriceElsewhere } from "./Rates";
 import { Price } from "./Price";
 import { FavoriteButton } from "./FavoriteButton";
 import { MapEmbed } from "./MapEmbed";
@@ -145,6 +146,7 @@ export function PropertyPageView({ p, similar }: { p: Property; similar: Propert
               <p className="text-sm text-graphite-500">{p.type === "daily" ? "Цена за сутки" : rent ? "Аренда в месяц" : "Стоимость"}</p>
               <Price p={p} className="font-serif text-4xl font-semibold text-graphite-950" />
               {showM2 && <p className="mt-2 text-sm text-graphite-500">{`$${formatNumber(Math.round(p.priceUsd / p.area))} за м²`}</p>}
+              <PriceElsewhere usd={p.priceUsd} kgs={p.priceKgs} />
               <div className="mt-6 grid gap-2">
                 {phones.map(({ phone, href }) => (
                   <a key={href} href={href} className="btn-brand"><PhoneIcon className="h-4 w-4" />Позвонить {phone}</a>

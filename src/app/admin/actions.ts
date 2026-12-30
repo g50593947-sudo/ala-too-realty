@@ -1,6 +1,6 @@
 "use server";
 
-import { USD_KGS_RATE } from "@/lib/site";
+import { getRates } from "@/lib/rates";
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -105,7 +105,7 @@ export async function savePropertyAction(_: PropertyFormState, fd: FormData): Pr
     type: fd.get("type"),
     district: String(fd.get("district") ?? ""),
     address: fd.get("address"),
-    priceUsd: inKgs ? Math.max(1, Math.round(amount / USD_KGS_RATE)) : amount,
+    priceUsd: inKgs ? Math.max(1, Math.round(amount / (await getRates()).values.USD)) : amount,
     priceKgs: inKgs ? amount : null,
     rooms: optional(fd.get("rooms")),
     area: fd.get("area"),

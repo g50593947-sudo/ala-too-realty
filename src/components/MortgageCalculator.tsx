@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { formatPrice } from "@/lib/format";
+import { useRates } from "./Rates";
 import { useApp } from "./Providers";
 
 function Slider({ id, label, value, min, max, step, onChange, display }: {
@@ -63,6 +64,7 @@ function useTween(target: number) {
 
 export function MortgageCalculator({ defaultPrice = 90000, compact = false }: { defaultPrice?: number; compact?: boolean }) {
   const { currency } = useApp();
+  const kgsRate = useRates().values.USD;
   const [price, setPrice] = useState(defaultPrice);
   const [downPct, setDownPct] = useState(30);
   const [rate, setRate] = useState(14);
@@ -78,7 +80,7 @@ export function MortgageCalculator({ defaultPrice = 90000, compact = false }: { 
   }, [price, downPct, rate, years]);
 
   const shownMonthly = useTween(monthly);
-  const fmt = (usd: number) => formatPrice(Math.round(usd), currency);
+  const fmt = (usd: number) => formatPrice(Math.round(usd), currency, kgsRate);
   const maxPrice = Math.max(1_000_000, defaultPrice * 2);
 
   return (

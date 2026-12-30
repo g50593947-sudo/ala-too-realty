@@ -83,7 +83,7 @@ npm start               # http://localhost:3000
 | `AUTH_SECRET` | Секрет для подписи сессий администратора, не короче 32 символов. Сгенерировать: `openssl rand -base64 48` |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Учётная запись администратора. Создаётся или обновляется командой `npm run db:seed` |
 | `NEXT_PUBLIC_SITE_URL` | Адрес сайта для sitemap, canonical-ссылок и Open Graph |
-| `NEXT_PUBLIC_USD_KGS_RATE` | Курс: сколько сомов в 1 долларе |
+| `NEXT_PUBLIC_USD_KGS_RATE` | Запасной курс доллара: нужен, только если Нацбанк недоступен. Обычно курс берётся с nbkr.kg раз в час |
 
 После изменения `NEXT_PUBLIC_*` переменных пересоберите проект (`npm run build`).
 

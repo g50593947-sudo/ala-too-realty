@@ -21,6 +21,7 @@ import { ContactSection } from "@/components/ContactSection";
 import { AgentCard } from "@/components/AgentCard";
 import { FaqList } from "@/components/FaqList";
 import { ArrowIcon, ServiceIcon, StarIcon } from "@/components/icons";
+import { RatesSection, RatesStrip } from "@/components/Rates";
 import { Price } from "@/components/Price";
 
 type Props = {
@@ -56,6 +57,7 @@ export function HomeView({ featured, newbuilds, agents, counts, districts }: Pro
       </section>
       <div className="container relative z-10 -mt-9 animate-fade-up [animation-delay:480ms]">
         <HeroSearch />
+        <RatesStrip />
       </div>
 
       {/* Категории */}
@@ -230,6 +232,8 @@ export function HomeView({ featured, newbuilds, agents, counts, districts }: Pro
           </div>
         </div>
       </section>
+
+      <RatesSection />
 
       {/* Ипотека */}
       <section id="ipoteka" className="py-20 md:py-28">
